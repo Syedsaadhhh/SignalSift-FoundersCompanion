@@ -27,7 +27,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 # No .env loading here: a visitor's run only ever uses keys pasted in this session.
 
-st.set_page_config(page_title="SignalSift: did you ask them to say yes?", page_icon=str(ROOT / "assets" / "favicon.svg"), layout="wide", initial_sidebar_state="collapsed")
+st.set_page_config(page_title="SignalSift: did you ask them to say yes?", page_icon=str(ROOT / "assets" / "brand" / "signalsift_logo_512.png"), layout="wide", initial_sidebar_state="collapsed")
 
 from signalsift.checkpoint import ALL_SEGMENTS, decision_check, options, socratic_questions  # noqa: E402
 from signalsift.constants import LEAN_NO_EVIDENCE, QUOTE_THRESHOLD, VERSION  # noqa: E402
@@ -995,7 +995,7 @@ def topbar(state: dict | None) -> None:
     if state is not None:
         chips += pill("Demo replay · 0 AI calls" if state.get("mode") == "cached" else ("Offline rules" if state.get("mode") == "heuristic" else "Live run"), "ss-pill-neutral")
         chips += " " + pill(f"Active time {fmt_time(s['review_time_s'])}", "ss-pill-neutral")
-    h(f'<div class="ss-topbar"><div class="ss-brand"><div class="ss-brand-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#14161A"/><path d="M14 17h36L37 34v11l-10 5V34L14 17Z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M23 24h18" stroke="#B4690E" stroke-width="4" stroke-linecap="round"/></svg></div>'
+    h(f'<div class="ss-topbar"><div class="ss-brand"><div class="ss-brand-mark"><svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" rx="46" fill="#14161A"/><g fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round"><path d="M34 178 L168 150" stroke-width="7"/><path d="M152 144 L170 150 L158 164" stroke-width="7"/><path d="M96 120 L88 164" stroke-width="12"/><path d="M106 120 L117 140 L123 157" stroke-width="12"/><path d="M113 80 L128 46" stroke-width="10"/><path d="M90 82 L78 110" stroke-width="10"/><path d="M70 114 V109 a3 3 0 0 1 3 -3 h10 a3 3 0 0 1 3 3 V114" stroke-width="4"/><path d="M118 18 q-8 0 -8 7 q0 7 9 8" stroke-width="3.5"/><path d="M138 18 q8 0 8 7 q0 7 -9 8" stroke-width="3.5"/></g><g fill="#FFFFFF"><circle cx="97" cy="59" r="13"/><path d="M86 76 Q101 70 116 76 L110 124 Q101 127 92 124 Z"/><rect x="62" y="113" width="32" height="22" rx="4"/><path d="M117 14 H139 V22 Q139 36 128 37 Q117 36 117 22 Z"/><rect x="125.5" y="36" width="5" height="5"/><rect x="120" y="40" width="16" height="4" rx="1.5"/></g><rect x="63" y="122" width="30" height="2" fill="#14161A"/></svg></div>'
       f'<div><div class="ss-brand-name">SignalSift</div><div class="ss-brand-tag">The decision step after your discovery calls</div></div></div>'
       f'<div class="ss-chips">{chips}</div></div>')
 

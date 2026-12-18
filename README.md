@@ -1,4 +1,6 @@
-﻿# SignalSift
+﻿<img src="assets/brand/signalsift_lockup_light.png" alt="SignalSift" width="360">
+
+# SignalSift
 
 **Your customers said yes. Did you ask them to?**
 
