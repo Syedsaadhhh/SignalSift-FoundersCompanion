@@ -1,0 +1,4002 @@
+[
+ {
+  "id": "ciq-0001",
+  "question": "To start, tell me how [product] first became part of your work or routine.",
+  "use_case": "churn",
+  "stage": "warm-up",
+  "intent": "Learn the original context and the job they hoped it would do.",
+  "follow_up_probe": "What were you hoping it would help with at the time?",
+  "bias_note": "Avoid asking what they loved about it at first, which assumes a positive start.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0002",
+  "question": "In your own words, what did you use [product] for when it was still part of your day?",
+  "use_case": "churn",
+  "stage": "warm-up",
+  "intent": "Capture their description of the job without internal feature names.",
+  "follow_up_probe": "Can you give me an example from a time when you still used it regularly?",
+  "bias_note": "Do not introduce feature names before they do.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0003",
+  "question": "Walk me through a typical time you used [product], back when it was still in your routine.",
+  "use_case": "churn",
+  "stage": "warm-up",
+  "intent": "Reconstruct an ordinary session as a baseline before the decision to leave.",
+  "follow_up_probe": "What did you do first in that session?",
+  "bias_note": "Avoid calling it their favorite workflow, which steers toward praise.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0004",
+  "question": "When you first signed up for [product], what problem were you trying to solve?",
+  "use_case": "churn",
+  "stage": "warm-up",
+  "intent": "Recover the original trigger for adopting the product.",
+  "follow_up_probe": "What had you been doing about that problem before then?",
+  "bias_note": "Do not ask why they chose this product over better options.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0005",
+  "question": "Who else, if anyone, used [product] with you or relied on what you did in it?",
+  "use_case": "churn",
+  "stage": "warm-up",
+  "intent": "Map the social context around the account before they left.",
+  "follow_up_probe": "How did their use affect yours?",
+  "bias_note": "Avoid asking whether the team depended on the product, which plants importance.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0006",
+  "question": "Tell me about the stretch of time you used [product] before you started thinking about leaving.",
+  "use_case": "churn",
+  "stage": "warm-up",
+  "intent": "Establish how long and in what conditions they used it before doubt appeared.",
+  "follow_up_probe": "What was going on in your work or life during that period?",
+  "bias_note": "Do not offer time ranges for them to pick from.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0007",
+  "question": "Walk me through the period leading up to your decision to cancel or stop using [product].",
+  "use_case": "churn",
+  "stage": "core",
+  "intent": "Get a chronological story of leaving, not a single reason.",
+  "follow_up_probe": "What was happening in the weeks just before that decision?",
+  "bias_note": "Do not ask what we did wrong, which assumes fault and invites a complaint list.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0008",
+  "question": "When did you first start thinking about leaving, and what was going on at that time?",
+  "use_case": "churn",
+  "stage": "core",
+  "intent": "Pinpoint the first doubt and the situation around it.",
+  "follow_up_probe": "What, if anything, had changed right around then?",
+  "bias_note": "Avoid suggesting a cause such as price, bugs, or a missing feature.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0009",
+  "question": "What had changed, compared with when you first signed up?",
+  "use_case": "churn",
+  "stage": "core",
+  "intent": "Surface changes in the product, the team, or the job itself.",
+  "follow_up_probe": "Which of those changes mattered most in the decision to leave?",
+  "bias_note": "Do not list possible changes for them to confirm.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0010",
+  "question": "Tell me about the moment you actually decided to cancel or not renew.",
+  "use_case": "churn",
+  "stage": "core",
+  "intent": "Separate the first doubt from the final decision.",
+  "follow_up_probe": "Where were you, and what had just happened?",
+  "bias_note": "Avoid asking if a specific email, bill, or bug caused it.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0011",
+  "question": "What were you trying to get done that was no longer working well?",
+  "use_case": "churn",
+  "stage": "core",
+  "intent": "Tie churn to a failed job rather than a vague dislike.",
+  "follow_up_probe": "How did you handle that job while you were still on [product]?",
+  "bias_note": "Do not assume the product failed; the job or the context may have changed.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0012",
+  "question": "What did you try inside [product] before you left?",
+  "use_case": "churn",
+  "stage": "core",
+  "intent": "Learn what repair attempts they made and where those stalled.",
+  "follow_up_probe": "What happened when you tried that?",
+  "bias_note": "Avoid asking why they did not contact support, which sounds like blame.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0013",
+  "question": "Who else, if anyone, was part of the decision to stop using [product], and what did they care about?",
+  "use_case": "churn",
+  "stage": "core",
+  "intent": "Find other stakeholders who influenced the cancellation.",
+  "follow_up_probe": "How did that conversation go?",
+  "bias_note": "Do not assume it was only their personal choice or only a manager's choice.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0014",
+  "question": "What, if anything, almost made you stay?",
+  "use_case": "churn",
+  "stage": "core",
+  "intent": "Learn the nearest retainable value and the missed recovery moment.",
+  "follow_up_probe": "When would that have needed to happen to change the decision?",
+  "bias_note": "Skip asking whether a discount would have kept them, which turns this into a negotiation.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0015",
+  "question": "After you left, what did you do instead, including another tool, a spreadsheet, or nothing?",
+  "use_case": "churn",
+  "stage": "core",
+  "intent": "See the real replacement, including non-product workarounds.",
+  "follow_up_probe": "How did you settle on that approach?",
+  "bias_note": "Do not name competing products or ask which competitor they joined.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0016",
+  "question": "What does your current approach do that [product] did not, from your point of view?",
+  "use_case": "churn",
+  "stage": "core",
+  "intent": "Understand the replacement in their words, including tradeoffs they accept.",
+  "follow_up_probe": "What, if anything, do you miss from the old way?",
+  "bias_note": "Avoid asking how much better the new tool is.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0017",
+  "question": "Was there a particular event or week that pushed the decision, or did it build up over time?",
+  "use_case": "churn",
+  "stage": "core",
+  "intent": "Distinguish a trigger event from gradual fade.",
+  "follow_up_probe": "Tell me more about that stretch of time.",
+  "bias_note": "This offers two paths; do not add a third suggested cause. Let them describe it.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0018",
+  "question": "Tell me about a time you reached out for help, or thought about reaching out, before you left.",
+  "use_case": "churn",
+  "stage": "core",
+  "intent": "Learn whether support, docs, or silence played a role.",
+  "follow_up_probe": "What did you need in that moment, and what did you get?",
+  "bias_note": "Do not ask why they didn't try harder to get help.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0019",
+  "question": "How did the cancellation or offboarding itself go, from your point of view?",
+  "use_case": "churn",
+  "stage": "core",
+  "intent": "Understand friction or surprise in the exit process.",
+  "follow_up_probe": "What, if anything, was harder than you expected?",
+  "bias_note": "Avoid asking if the process felt unfair or punitive.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0020",
+  "question": "What would have needed to be different for you to stay, and when would that have needed to happen?",
+  "use_case": "churn",
+  "stage": "core",
+  "intent": "Find a concrete, timed condition for retention, if one existed.",
+  "follow_up_probe": "Was that something you told anyone at the time?",
+  "bias_note": "Do not offer fixes or promises during the interview.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0021",
+  "question": "If you moved your work somewhere else, walk me through how you made that switch.",
+  "use_case": "churn",
+  "stage": "core",
+  "intent": "See switching costs, data export, and habit change.",
+  "follow_up_probe": "What took the most time or caused the most doubt during the move?",
+  "bias_note": "Avoid asking if switching was easy, which leads the answer.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0022",
+  "question": "What did you expect [product] to be like by the time you left, that it was not?",
+  "use_case": "churn",
+  "stage": "core",
+  "intent": "Uncover expectation gaps that grew after signup.",
+  "follow_up_probe": "Where did that expectation come from?",
+  "bias_note": "Do not suggest that marketing overpromised.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0023",
+  "question": "Tell me about any parts of [product] you never got around to using.",
+  "use_case": "churn",
+  "stage": "core",
+  "intent": "See unused value, setup burden, or a job mismatch.",
+  "follow_up_probe": "What kept those parts out of your routine?",
+  "bias_note": "Avoid asking if they failed to adopt key features.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0024",
+  "question": "Tell me about the last time [product] really helped you, if there was one, before you left.",
+  "use_case": "churn",
+  "stage": "core",
+  "intent": "Find whether useful moments had already faded or still existed near the end.",
+  "follow_up_probe": "What made that time different from later ones?",
+  "bias_note": "Do not force a success story if they say there was not one.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0025",
+  "question": "How did the value you got from [product] change over the time you used it?",
+  "use_case": "churn",
+  "stage": "core",
+  "intent": "Trace value fade, value shift, or a sudden drop.",
+  "follow_up_probe": "When did you first notice that change?",
+  "bias_note": "Avoid asking when they started getting less than they paid for.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0026",
+  "question": "If this was a team or company account, what was changing in the organization around the time you left?",
+  "use_case": "churn",
+  "stage": "core",
+  "intent": "Catch org changes, budget cycles, or role changes that look like product churn.",
+  "follow_up_probe": "How did those changes affect the decision?",
+  "bias_note": "Do not assume a reorg or budget cut; let them name the change.",
+  "audience": "B2B"
+ },
+ {
+  "id": "ciq-0027",
+  "question": "Walk me through what happened at renewal time, if you reached one.",
+  "use_case": "churn",
+  "stage": "core",
+  "intent": "Understand the renewal moment as a decision point, including who owned it.",
+  "follow_up_probe": "Who had to approve the renewal, and what did they ask?",
+  "bias_note": "Do not ask if the price increase caused the non-renewal.",
+  "audience": "B2B"
+ },
+ {
+  "id": "ciq-0028",
+  "question": "What role, if any, did cost or billing play in the decision to leave?",
+  "use_case": "churn",
+  "stage": "core",
+  "intent": "Allow price to appear only if it was real, without planting it as the reason.",
+  "follow_up_probe": "When did cost first come up in the discussion?",
+  "bias_note": "Do not ask whether the product was too expensive.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0029",
+  "question": "Tell me about any workarounds you had built around [product] before you cancelled.",
+  "use_case": "churn",
+  "stage": "core",
+  "intent": "See whether workarounds delayed churn or signaled that the job had already moved.",
+  "follow_up_probe": "When did you start using that workaround?",
+  "bias_note": "Avoid calling the workarounds a sign they should have left sooner.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0030",
+  "question": "If you paused, downgraded, or used the product less before cancelling, walk me through that period.",
+  "use_case": "churn",
+  "stage": "core",
+  "intent": "Catch soft churn and reduced use as a stage before the formal exit.",
+  "follow_up_probe": "What were you using during that quieter period?",
+  "bias_note": "Do not treat a pause as already a cancellation.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0031",
+  "question": "What almost made you leave earlier than you did, and what kept you from leaving then?",
+  "use_case": "churn",
+  "stage": "core",
+  "intent": "Find earlier risk moments and the temporary reasons they stayed.",
+  "follow_up_probe": "What changed between that earlier moment and the final decision?",
+  "bias_note": "Avoid suggesting they should have left sooner.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0032",
+  "question": "How did you first hear about other ways to get this job done, if you looked?",
+  "use_case": "churn",
+  "stage": "core",
+  "intent": "Learn how alternatives entered the picture, including word of mouth and search.",
+  "follow_up_probe": "What did you look at, and what did you skip?",
+  "bias_note": "Do not name other products for them to react to.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0033",
+  "question": "Tell me about the last time something went wrong in [product] before you left.",
+  "use_case": "churn",
+  "stage": "core",
+  "intent": "Get a critical incident near the end, if one exists, without assuming a bug caused churn.",
+  "follow_up_probe": "What did you do after that?",
+  "bias_note": "Do not ask them to rank bugs or say the product was unreliable.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0034",
+  "question": "If someone new joined or left your team, how did that affect your use of [product]?",
+  "use_case": "churn",
+  "stage": "core",
+  "intent": "See whether champion loss or a new stakeholder drove the exit.",
+  "follow_up_probe": "Who took over the work, if anyone did?",
+  "bias_note": "Do not assume a missing champion is the reason.",
+  "audience": "B2B"
+ },
+ {
+  "id": "ciq-0035",
+  "question": "What did you tell other people, if anyone, about your decision to leave?",
+  "use_case": "churn",
+  "stage": "core",
+  "intent": "Hear the language they used with colleagues or friends, which is often franker.",
+  "follow_up_probe": "How did those people respond?",
+  "bias_note": "Avoid asking if they warned others not to sign up.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0036",
+  "question": "You mentioned a moment of doubt. Walk me through that day in as much detail as you can.",
+  "use_case": "churn",
+  "stage": "probe",
+  "intent": "Slow down a key moment so the sequence and context are clear.",
+  "follow_up_probe": "What happened immediately before and after that?",
+  "bias_note": "Do not interpret the moment for them or suggest what it meant.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0037",
+  "question": "When you say it was no longer working, what does 'working' mean in this case?",
+  "use_case": "churn",
+  "stage": "probe",
+  "intent": "Unpack a vague evaluation into observable outcomes.",
+  "follow_up_probe": "Can you point to a specific task that failed or slowed down?",
+  "bias_note": "Do not supply a definition of success for them.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0038",
+  "question": "If you compared options, what criteria did you actually use, as opposed to a formal list?",
+  "use_case": "churn",
+  "stage": "probe",
+  "intent": "Separate stated criteria from the ones that decided the outcome.",
+  "follow_up_probe": "Which criterion ended up mattering more than you expected?",
+  "bias_note": "Do not hand them a list of criteria to rank.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0039",
+  "question": "Tell me about a time you almost reached out to the company before you cancelled, if you did.",
+  "use_case": "churn",
+  "stage": "probe",
+  "intent": "Learn about unspoken issues and barriers to asking for help.",
+  "follow_up_probe": "What stopped you, or what would you have said?",
+  "bias_note": "Avoid asking why they stayed silent, which sounds like blame.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0040",
+  "question": "Looking only at your own work, what got easier after you left, and what got harder?",
+  "use_case": "churn",
+  "stage": "probe",
+  "intent": "Get a balanced picture of life after churn, including losses.",
+  "follow_up_probe": "Which of those changes showed up first?",
+  "bias_note": "Do not ask only what got better after they switched.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0041",
+  "question": "How did legal, security, or procurement, if they were involved, show up in the decision to leave?",
+  "use_case": "churn",
+  "stage": "probe",
+  "intent": "Catch compliance or vendor-review factors that product teams often miss.",
+  "follow_up_probe": "At what point did those groups enter the conversation?",
+  "bias_note": "Do not suggest that legal blocked the renewal.",
+  "audience": "B2B"
+ },
+ {
+  "id": "ciq-0042",
+  "question": "If money had not been part of the discussion at all, how do you think the decision would have gone?",
+  "use_case": "churn",
+  "stage": "probe",
+  "intent": "Test whether price was the real driver or a convenient final reason.",
+  "follow_up_probe": "What makes you say that?",
+  "bias_note": "Use this only after they have already mentioned cost. Do not introduce price yourself.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0043",
+  "question": "What would have had to be true three months earlier for this to have gone differently?",
+  "use_case": "churn",
+  "stage": "probe",
+  "intent": "Move the 'what would have changed your mind' question to a concrete earlier date.",
+  "follow_up_probe": "Was anyone in a position to make that happen then?",
+  "bias_note": "Do not promise that the product will now do that thing.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0044",
+  "question": "When you used [product] less and less, what filled that time or that job instead?",
+  "use_case": "churn",
+  "stage": "probe",
+  "intent": "Track displacement: the job often moved before the formal cancel.",
+  "follow_up_probe": "When did that other approach become the default?",
+  "bias_note": "Do not assume they had already picked a new product.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0045",
+  "question": "How did this product fit, or not fit, with the other apps or habits in your day toward the end?",
+  "use_case": "churn",
+  "stage": "probe",
+  "intent": "See habit conflict, notification fatigue, or a simpler personal workaround.",
+  "follow_up_probe": "What did a normal day look like at that point?",
+  "bias_note": "Avoid asking if they were overwhelmed by too many apps.",
+  "audience": "B2C"
+ },
+ {
+  "id": "ciq-0046",
+  "question": "If you could say one thing to the people who build [product], based on your experience leaving, what would it be?",
+  "use_case": "churn",
+  "stage": "wrap-up",
+  "intent": "Give them a final unfiltered message, in their words.",
+  "follow_up_probe": "What makes that the thing you would want them to hear?",
+  "bias_note": "Do not frame this as a complaint form or a request for a refund.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0047",
+  "question": "What part of leaving [product] did we not get to that still feels important to you?",
+  "use_case": "churn",
+  "stage": "wrap-up",
+  "intent": "Catch missing factors the guide did not anticipate.",
+  "follow_up_probe": "What else from that period still stands out?",
+  "bias_note": "Do not fill silence with suggested reasons.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0048",
+  "question": "Looking back, what do you wish you had known at the start that you know now?",
+  "use_case": "churn",
+  "stage": "wrap-up",
+  "intent": "Surface expectation gaps that could inform onboarding or packaging.",
+  "follow_up_probe": "When did you first learn that?",
+  "bias_note": "Avoid asking if they regret signing up.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0049",
+  "question": "What would you tell a colleague or friend who was considering [product] today?",
+  "use_case": "churn",
+  "stage": "wrap-up",
+  "intent": "Hear the honest recommendation language they use with peers.",
+  "follow_up_probe": "What would you tell them to watch for?",
+  "bias_note": "Do not ask them to give a star rating or a yes-or-no recommendation.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0050",
+  "question": "To start, walk me through how this buying decision first got started.",
+  "use_case": "win-loss",
+  "stage": "warm-up",
+  "intent": "Recover the trigger that opened a search or evaluation.",
+  "follow_up_probe": "What problem were you trying to solve at the time?",
+  "bias_note": "This is not a sales follow-up. Do not ask why they did not choose you.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0051",
+  "question": "In your own words, what were you shopping for, and what would a good outcome have looked like?",
+  "use_case": "win-loss",
+  "stage": "warm-up",
+  "intent": "Get their definition of the job and of success, before options appear.",
+  "follow_up_probe": "How would you have known the decision was a good one?",
+  "bias_note": "Do not restate your product category for them.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0052",
+  "question": "When did you first realize you might need to make a change or a purchase?",
+  "use_case": "win-loss",
+  "stage": "warm-up",
+  "intent": "Find the originating event or buildup that created urgency.",
+  "follow_up_probe": "What was going on in your work or life at that moment?",
+  "bias_note": "Avoid asking if a competitor or a crisis forced the search.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0053",
+  "question": "Who first raised the idea of looking at options, and what prompted them?",
+  "use_case": "win-loss",
+  "stage": "warm-up",
+  "intent": "Identify the initiator versus later approvers.",
+  "follow_up_probe": "How did other people react when it first came up?",
+  "bias_note": "Do not assume a single economic buyer from the start.",
+  "audience": "B2B"
+ },
+ {
+  "id": "ciq-0054",
+  "question": "Before you looked at any options, how were you getting this job done?",
+  "use_case": "win-loss",
+  "stage": "warm-up",
+  "intent": "Establish the status quo, including 'nothing' or informal workarounds.",
+  "follow_up_probe": "What was frustrating or slow about that approach?",
+  "bias_note": "Do not call the old way outdated.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0055",
+  "question": "How much time did you have to make the decision, and what set that timing?",
+  "use_case": "win-loss",
+  "stage": "warm-up",
+  "intent": "Understand deadline pressure, budget cycles, or a soft timeline.",
+  "follow_up_probe": "What would have happened if you had waited?",
+  "bias_note": "Do not suggest they rushed or took too long.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0056",
+  "question": "Which options did you look at, and how did you first hear about each one?",
+  "use_case": "win-loss",
+  "stage": "core",
+  "intent": "Map the consideration set and the real discovery channels.",
+  "follow_up_probe": "Which options dropped out early, and why?",
+  "bias_note": "Do not add products they did not mention, and do not name competitors for them.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0057",
+  "question": "Walk me through the steps you actually took to evaluate your options.",
+  "use_case": "win-loss",
+  "stage": "core",
+  "intent": "See the real process, including informal checks, not the ideal process.",
+  "follow_up_probe": "What did you do first, and what came after that?",
+  "bias_note": "Avoid asking if they ran a formal RFP unless they bring it up.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0058",
+  "question": "Who else was involved in this decision, and what did each person care about?",
+  "use_case": "win-loss",
+  "stage": "core",
+  "intent": "Reveal the buying group and conflicting criteria.",
+  "follow_up_probe": "Where did people agree, and where did they not?",
+  "bias_note": "Do not reduce the group to a single decision maker too early.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0059",
+  "question": "What criteria actually decided it, in the end?",
+  "use_case": "win-loss",
+  "stage": "core",
+  "intent": "Separate the criteria that were discussed from the ones that closed the decision.",
+  "follow_up_probe": "Which criterion ended up mattering more than you expected at the start?",
+  "bias_note": "Do not hand them a list of features or price, support, and ease of use to rank.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0060",
+  "question": "Was there a moment the decision almost went the other way? Tell me about that.",
+  "use_case": "win-loss",
+  "stage": "core",
+  "intent": "Find the tipping point and the near-miss path.",
+  "follow_up_probe": "What happened next after that moment?",
+  "bias_note": "Do not suggest a specific thing that almost changed their mind.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0061",
+  "question": "If you chose one option, what made that the one you went with?",
+  "use_case": "win-loss",
+  "stage": "core",
+  "intent": "Hear the winning rationale in their language, whether the win was you, someone else, or nothing.",
+  "follow_up_probe": "Can you walk me through the moment you felt settled?",
+  "bias_note": "Do not praise the choice or argue with it.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0062",
+  "question": "If you did not choose [product], what would have had to be different for the decision to go the other way?",
+  "use_case": "win-loss",
+  "stage": "core",
+  "intent": "Get a concrete counterfactual for a loss, timed and specific.",
+  "follow_up_probe": "When would that have needed to be true?",
+  "bias_note": "Do not offer a concession or a new price during this interview.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0063",
+  "question": "If you did choose [product], what nearly stopped you?",
+  "use_case": "win-loss",
+  "stage": "core",
+  "intent": "Find residual risk and objections that almost produced a loss.",
+  "follow_up_probe": "How did you get past that concern?",
+  "bias_note": "Do not turn remaining concerns into a troubleshooting session.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0064",
+  "question": "What information was hard to find or hard to compare while you were deciding?",
+  "use_case": "win-loss",
+  "stage": "core",
+  "intent": "Surface gaps in packaging, pricing clarity, proof, or docs that slow a decision.",
+  "follow_up_probe": "How did you work around that gap?",
+  "bias_note": "Avoid asking if the website was confusing.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0065",
+  "question": "Tell me about any demo, trial, or hands-on look you did, if you did one.",
+  "use_case": "win-loss",
+  "stage": "core",
+  "intent": "Learn what a live or trial experience changed in the evaluation.",
+  "follow_up_probe": "What did you try to do in that session, and what happened?",
+  "bias_note": "Do not ask if the demo was impressive. Frank interviews are not product demos.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0066",
+  "question": "What did you read, watch, or ask other people about before you decided?",
+  "use_case": "win-loss",
+  "stage": "core",
+  "intent": "Find social proof, reviews, peers, and advisors that actually mattered.",
+  "follow_up_probe": "Which of those sources changed your thinking?",
+  "bias_note": "Do not prompt them with review sites or specific publications.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0067",
+  "question": "If you also considered doing nothing or delaying, what kept that option alive?",
+  "use_case": "win-loss",
+  "stage": "core",
+  "intent": "Treat 'no decision' as a real alternative in win-loss work.",
+  "follow_up_probe": "What would have had to happen for you to wait?",
+  "bias_note": "Do not frame delay as indecision or a failure to buy.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0068",
+  "question": "Walk me through how budget and approval worked for this decision.",
+  "use_case": "win-loss",
+  "stage": "core",
+  "intent": "Understand money path, sign-off, and whether budget existed before the search.",
+  "follow_up_probe": "Who could say no, and late in the process did anyone new appear?",
+  "bias_note": "Do not ask if the price was too high.",
+  "audience": "B2B"
+ },
+ {
+  "id": "ciq-0069",
+  "question": "How did security, legal, or procurement review, if it happened, affect the outcome?",
+  "use_case": "win-loss",
+  "stage": "core",
+  "intent": "Catch late-stage process risks that can flip a verbal win.",
+  "follow_up_probe": "What questions did they ask, and what was hard to answer?",
+  "bias_note": "Do not blame those teams for a loss.",
+  "audience": "B2B"
+ },
+ {
+  "id": "ciq-0070",
+  "question": "How did price appear in the decision, if it appeared at all?",
+  "use_case": "win-loss",
+  "stage": "core",
+  "intent": "Allow cost to enter only as they experienced it, including confusion, not just the number.",
+  "follow_up_probe": "When did you first feel you understood what it would cost?",
+  "bias_note": "Do not ask them to justify the price or to guess a fair price.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0071",
+  "question": "Tell me about a concern that came up late, after you thought the decision was nearly made.",
+  "use_case": "win-loss",
+  "stage": "core",
+  "intent": "Find late objections, new stakeholders, or last-minute risks.",
+  "follow_up_probe": "How was that concern handled?",
+  "bias_note": "Do not treat late concerns as bad faith.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0072",
+  "question": "What did the sales or signup process feel like from your side, compared with what you needed?",
+  "use_case": "win-loss",
+  "stage": "core",
+  "intent": "Learn about pace, pressure, clarity, and effort to buy, without grading a salesperson.",
+  "follow_up_probe": "Where did it help, and where did it get in the way?",
+  "bias_note": "Do not ask if the salesperson was pushy.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0073",
+  "question": "If you asked for a reference, a case, or a proof point, what were you trying to confirm?",
+  "use_case": "win-loss",
+  "stage": "core",
+  "intent": "See which risks they still needed to reduce and what evidence counted.",
+  "follow_up_probe": "What would have been more useful than what you got?",
+  "bias_note": "Do not offer to send more proof in this conversation.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0074",
+  "question": "How did you compare implementation effort, switching cost, or time to value?",
+  "use_case": "win-loss",
+  "stage": "core",
+  "intent": "Surface hidden costs that often beat feature lists.",
+  "follow_up_probe": "What estimates did you trust, and which felt uncertain?",
+  "bias_note": "Do not claim a short setup time or promise speed.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0075",
+  "question": "If you had an internal champion for one option, what did that person do?",
+  "use_case": "win-loss",
+  "stage": "core",
+  "intent": "Understand advocacy inside the buying group.",
+  "follow_up_probe": "Where did they get stuck?",
+  "bias_note": "Do not assume every deal has a champion.",
+  "audience": "B2B"
+ },
+ {
+  "id": "ciq-0076",
+  "question": "What would you have needed to see or hear to feel sure earlier than you did?",
+  "use_case": "win-loss",
+  "stage": "core",
+  "intent": "Find the missing proof or clarity that stretched the cycle.",
+  "follow_up_probe": "At what stage would that have helped most?",
+  "bias_note": "Do not invent a case study or statistic to fill the gap.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0077",
+  "question": "If more than one option seemed close, what finally separated them?",
+  "use_case": "win-loss",
+  "stage": "core",
+  "intent": "Isolate the last distinguishing factor in a tight comparison.",
+  "follow_up_probe": "Had that factor been on your list at the beginning?",
+  "bias_note": "Do not suggest brand, price, or support as the separator.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0078",
+  "question": "Tell me about any internal debate or disagreement during the decision.",
+  "use_case": "win-loss",
+  "stage": "core",
+  "intent": "Reveal conflict that a single 'winner reason' would hide.",
+  "follow_up_probe": "How was the disagreement resolved?",
+  "bias_note": "Do not take sides or ask who was right.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0079",
+  "question": "If you bought this for yourself, what almost made you put the decision off?",
+  "use_case": "win-loss",
+  "stage": "core",
+  "intent": "Find hesitation in a personal purchase: timing, money, trust, or fit.",
+  "follow_up_probe": "What did you do in that pause?",
+  "bias_note": "Do not offer a discount to reopen the sale.",
+  "audience": "B2C"
+ },
+ {
+  "id": "ciq-0080",
+  "question": "After you decided, what was the first thing you needed to happen next?",
+  "use_case": "win-loss",
+  "stage": "core",
+  "intent": "Connect the buying decision to onboarding expectations and early proof.",
+  "follow_up_probe": "Did that happen the way you hoped?",
+  "bias_note": "This is still a win-loss interview; do not turn it into a support ticket.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0081",
+  "question": "You mentioned a criterion that decided it. Can you show me that through a specific moment or example?",
+  "use_case": "win-loss",
+  "stage": "probe",
+  "intent": "Turn an abstract criterion into a story.",
+  "follow_up_probe": "What did you see or hear that made that criterion feel settled?",
+  "bias_note": "Do not rephrase their criterion into your product language.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0082",
+  "question": "If you had to explain the decision to a colleague who was not in the room, what would you say?",
+  "use_case": "win-loss",
+  "stage": "probe",
+  "intent": "Get the short, honest account they use with peers.",
+  "follow_up_probe": "What would you leave out of that explanation, and why?",
+  "bias_note": "Avoid asking for a one-line slogan or a quote for marketing.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0083",
+  "question": "Who could have vetoed the decision, and did anyone come close?",
+  "use_case": "win-loss",
+  "stage": "probe",
+  "intent": "Identify hidden power and near-blocks in the committee.",
+  "follow_up_probe": "What would have triggered a veto?",
+  "bias_note": "Do not ask them to criticize those people.",
+  "audience": "B2B"
+ },
+ {
+  "id": "ciq-0084",
+  "question": "Looking back, what information did you trust the most, and what did you discount?",
+  "use_case": "win-loss",
+  "stage": "probe",
+  "intent": "See which evidence types actually moved belief.",
+  "follow_up_probe": "Where did that trust come from?",
+  "bias_note": "Do not push them to endorse a case study or review.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0085",
+  "question": "If the option you chose had been unavailable, what would you have done?",
+  "use_case": "win-loss",
+  "stage": "probe",
+  "intent": "Test the strength of preference and the real second path, including doing nothing.",
+  "follow_up_probe": "How close was that backup path?",
+  "bias_note": "Do not name a substitute for them.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0086",
+  "question": "Tell me about a question you asked that never got a clear answer.",
+  "use_case": "win-loss",
+  "stage": "probe",
+  "intent": "Find unanswered questions that created risk or delay.",
+  "follow_up_probe": "How did you decide anyway?",
+  "bias_note": "Do not answer the question now as if this were a sales call.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0087",
+  "question": "How did this evaluation compare with how your team usually buys tools like this?",
+  "use_case": "win-loss",
+  "stage": "probe",
+  "intent": "See whether this cycle was typical or exceptional.",
+  "follow_up_probe": "What was different this time?",
+  "bias_note": "Do not assume they have a standard procurement process.",
+  "audience": "B2B"
+ },
+ {
+  "id": "ciq-0088",
+  "question": "When you say something was a risk, what bad outcome did you have in mind?",
+  "use_case": "win-loss",
+  "stage": "probe",
+  "intent": "Unpack 'risk' into a concrete feared result.",
+  "follow_up_probe": "Had you seen that kind of outcome before?",
+  "bias_note": "Do not minimize the risk or reassure them.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0089",
+  "question": "Walk me through the last conversation you had before the decision was final.",
+  "use_case": "win-loss",
+  "stage": "probe",
+  "intent": "Recover the closing discussion while it is still specific.",
+  "follow_up_probe": "Who spoke, and what was still unresolved going in?",
+  "bias_note": "Do not ask if someone closed them.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0090",
+  "question": "If you were advising another team making a similar decision, what would you tell them to look at closely?",
+  "use_case": "win-loss",
+  "stage": "wrap-up",
+  "intent": "Collect transferable lessons from the evaluation.",
+  "follow_up_probe": "What would you tell them to ignore?",
+  "bias_note": "Do not steer them toward recommending [product].",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0091",
+  "question": "Which step of the evaluation did we skip over that still matters to the outcome?",
+  "use_case": "win-loss",
+  "stage": "wrap-up",
+  "intent": "Catch missing stakeholders, criteria, or events.",
+  "follow_up_probe": "What else from the process still stands out?",
+  "bias_note": "Do not fill the gap with a suggested reason for the win or loss.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0092",
+  "question": "Looking back, what do you wish had been clearer at the start of the evaluation?",
+  "use_case": "win-loss",
+  "stage": "wrap-up",
+  "intent": "Find packaging, pricing, or process clarity that would have helped any vendor.",
+  "follow_up_probe": "When did that lack of clarity first get in the way?",
+  "bias_note": "Avoid asking if the website failed them.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0093",
+  "question": "What will you use to judge, a few months from now, whether this was the right decision?",
+  "use_case": "win-loss",
+  "stage": "wrap-up",
+  "intent": "Learn their post-purchase success criteria, useful for later follow-up research.",
+  "follow_up_probe": "What would make you doubt the decision later?",
+  "bias_note": "Do not promise that those outcomes will happen.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0094",
+  "question": "To start, what were you hoping to get done the day you signed up for [product]?",
+  "use_case": "onboarding",
+  "stage": "warm-up",
+  "intent": "Recover the first-session job, which often differs from the marketing category.",
+  "follow_up_probe": "What made that the moment you signed up?",
+  "bias_note": "Do not ask if they were excited to get started.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0095",
+  "question": "Before you created an account, what did you already know about [product], and where did that come from?",
+  "use_case": "onboarding",
+  "stage": "warm-up",
+  "intent": "See pre-signup expectations and sources.",
+  "follow_up_probe": "What did you still feel unsure about?",
+  "bias_note": "Do not test them on marketing claims.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0096",
+  "question": "Walk me through what you did in the first session, from the moment you arrived.",
+  "use_case": "onboarding",
+  "stage": "warm-up",
+  "intent": "Get a step-by-step first-use story.",
+  "follow_up_probe": "What did you click or try first, and why that?",
+  "bias_note": "Do not walk them through the official onboarding path.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0097",
+  "question": "Who else, if anyone, were you setting this up for, or with?",
+  "use_case": "onboarding",
+  "stage": "warm-up",
+  "intent": "Find whether first use is personal, for a team, or on someone else's behalf.",
+  "follow_up_probe": "How did that change what you needed to accomplish first?",
+  "bias_note": "Do not assume a single-user setup.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0098",
+  "question": "What did a successful first day or first week need to look like for you?",
+  "use_case": "onboarding",
+  "stage": "warm-up",
+  "intent": "Hear their definition of time-to-value, in their words.",
+  "follow_up_probe": "How would you know you had gotten there?",
+  "bias_note": "Do not quote a time-to-value target.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0099",
+  "question": "What else were you using, or considering, around the time you signed up?",
+  "use_case": "onboarding",
+  "stage": "warm-up",
+  "intent": "Place onboarding in a competitive or substitute context, including old habits.",
+  "follow_up_probe": "Did you try more than one thing in the same period?",
+  "bias_note": "Do not name other products.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0100",
+  "question": "Where did you first get stuck, if you did, and what were you trying to do then?",
+  "use_case": "onboarding",
+  "stage": "core",
+  "intent": "Locate the first friction in the actual job, not in a generic setup checklist.",
+  "follow_up_probe": "What did you try in order to get unstuck?",
+  "bias_note": "Avoid asking if the interface was confusing.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0101",
+  "question": "What did you expect to see or be able to do right away, and what did you see instead?",
+  "use_case": "onboarding",
+  "stage": "core",
+  "intent": "Surface expectation gaps in the first screen or first task.",
+  "follow_up_probe": "Where do you think that expectation came from?",
+  "bias_note": "Do not apologize or explain the design in the interview.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0102",
+  "question": "Was there a moment you almost gave up? Tell me what happened.",
+  "use_case": "onboarding",
+  "stage": "core",
+  "intent": "Find abandonment risk while the memory is fresh.",
+  "follow_up_probe": "What made you continue, or what made you stop?",
+  "bias_note": "Do not ask if it was too hard.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0103",
+  "question": "Tell me about the first time you got a result that felt useful, if you reached that point.",
+  "use_case": "onboarding",
+  "stage": "core",
+  "intent": "Identify the first value moment, or learn that it never came.",
+  "follow_up_probe": "What made that result feel useful?",
+  "bias_note": "Do not force a success if they have not had one yet.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0104",
+  "question": "What setup or information did you have to gather before you could do anything useful?",
+  "use_case": "onboarding",
+  "stage": "core",
+  "intent": "See hidden prerequisites: data, teammates, permissions, or content.",
+  "follow_up_probe": "What was hardest to get together?",
+  "bias_note": "Do not call the setup lightweight or simple.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0105",
+  "question": "How did you figure out what to do next when it was not obvious?",
+  "use_case": "onboarding",
+  "stage": "core",
+  "intent": "Learn which help paths they actually use: trial and error, docs, search, a person.",
+  "follow_up_probe": "What did you try first?",
+  "bias_note": "Do not ask why they did not read the docs.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0106",
+  "question": "If you invited or needed someone else, how did that part go?",
+  "use_case": "onboarding",
+  "stage": "core",
+  "intent": "Understand multiplayer setup friction: invites, roles, waiting, buy-in.",
+  "follow_up_probe": "What did that other person need before they could help?",
+  "bias_note": "Do not assume they wanted to invite a team.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0107",
+  "question": "Tell me about any instruction, checklist, or message you noticed during setup.",
+  "use_case": "onboarding",
+  "stage": "core",
+  "intent": "See which guidance was seen, ignored, helpful, or in the way.",
+  "follow_up_probe": "What did you do with that information?",
+  "bias_note": "Do not ask them to rate the onboarding emails.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0108",
+  "question": "What did you skip, and what made you skip it?",
+  "use_case": "onboarding",
+  "stage": "core",
+  "intent": "Find optional steps, ignored tours, and work they postponed.",
+  "follow_up_probe": "Did you come back to it later?",
+  "bias_note": "Do not treat skipping as user error.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0109",
+  "question": "If you had a trial, a free plan, or a time limit, how did that affect what you tried first?",
+  "use_case": "onboarding",
+  "stage": "core",
+  "intent": "Learn how plan limits shape first-week behavior.",
+  "follow_up_probe": "What did you feel you had to prove to yourself before that period ended?",
+  "bias_note": "Do not upsell a paid plan in this interview.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0110",
+  "question": "What almost stopped you from finishing setup?",
+  "use_case": "onboarding",
+  "stage": "core",
+  "intent": "Isolate blockers: permissions, integrations, empty states, trust, time.",
+  "follow_up_probe": "How did you handle that?",
+  "bias_note": "Do not offer to fix it live unless this is a support conversation, which it is not.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0111",
+  "question": "Walk me through connecting [product] to anything else you already use, if you tried to.",
+  "use_case": "onboarding",
+  "stage": "core",
+  "intent": "Understand integration and import as a make-or-break first-week job.",
+  "follow_up_probe": "Where did that stall?",
+  "bias_note": "Do not claim that integrations are easy.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0112",
+  "question": "If someone at work had to approve access, a card, or an install, how did that affect your first week?",
+  "use_case": "onboarding",
+  "stage": "core",
+  "intent": "Catch IT, security, or budget gates that stall onboarding after signup.",
+  "follow_up_probe": "What did you do while you waited?",
+  "bias_note": "Do not blame their IT team.",
+  "audience": "B2B"
+ },
+ {
+  "id": "ciq-0113",
+  "question": "How did your first session compare with the picture you had before you signed up?",
+  "use_case": "onboarding",
+  "stage": "core",
+  "intent": "Compare pre-signup story to lived first use.",
+  "follow_up_probe": "What matched, and what did not?",
+  "bias_note": "Do not argue with their picture of the product.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0114",
+  "question": "Tell me about a point where you were not sure if you were doing it right.",
+  "use_case": "onboarding",
+  "stage": "core",
+  "intent": "Find confidence gaps, missing feedback, and fear of making a mistake.",
+  "follow_up_probe": "What would have helped you feel sure?",
+  "bias_note": "Do not reassure them that there is no wrong way.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0115",
+  "question": "What did you look up, or try to look up, while you were getting started?",
+  "use_case": "onboarding",
+  "stage": "core",
+  "intent": "See the questions first-time users actually search for.",
+  "follow_up_probe": "Did you find what you needed?",
+  "bias_note": "Do not send them a help article during the interview.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0116",
+  "question": "If you came back for a second session, what did you do then, and how did it feel different from the first?",
+  "use_case": "onboarding",
+  "stage": "core",
+  "intent": "Understand return-to-product behavior and whether value compounded.",
+  "follow_up_probe": "What made you come back?",
+  "bias_note": "If they did not come back, stay with that and do not imply they should have.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0117",
+  "question": "What would have helped you get to a first useful result faster?",
+  "use_case": "onboarding",
+  "stage": "core",
+  "intent": "Collect concrete aids, timed to the first job, not a feature wishlist.",
+  "follow_up_probe": "Is that based on something that slowed you down? Tell me about that.",
+  "bias_note": "Do not pitch a new onboarding feature.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0118",
+  "question": "Tell me about any moment you felt you had to start over, redo a step, or throw work away.",
+  "use_case": "onboarding",
+  "stage": "core",
+  "intent": "Catch costly mistakes, lost progress, and unclear save states.",
+  "follow_up_probe": "What caused that, from your point of view?",
+  "bias_note": "Do not apologize on behalf of the product in a way that stops the story.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0119",
+  "question": "How did you decide that setup was 'done enough' to start real work?",
+  "use_case": "onboarding",
+  "stage": "core",
+  "intent": "Learn their personal definition of complete onboarding.",
+  "follow_up_probe": "What was still unfinished when you started anyway?",
+  "bias_note": "Do not imply they onboarded incorrectly.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0120",
+  "question": "Where were you, and what else was going on, the first time you opened [product]?",
+  "use_case": "onboarding",
+  "stage": "core",
+  "intent": "Place first use in a real-life context: phone, commute, evening, work break.",
+  "follow_up_probe": "How much attention did you feel you could give it then?",
+  "bias_note": "Do not assume a quiet desktop session.",
+  "audience": "B2C"
+ },
+ {
+  "id": "ciq-0121",
+  "question": "How did you explain [product] to a teammate in the first week, if you did?",
+  "use_case": "onboarding",
+  "stage": "core",
+  "intent": "Hear early mental models and the language they use internally.",
+  "follow_up_probe": "What was hard to explain?",
+  "bias_note": "Do not correct their explanation.",
+  "audience": "B2B"
+ },
+ {
+  "id": "ciq-0122",
+  "question": "If you set up a workspace, project, or profile, what choices were hard to make at the start?",
+  "use_case": "onboarding",
+  "stage": "core",
+  "intent": "Find premature configuration, jargon, or irreversible-feeling choices.",
+  "follow_up_probe": "What did you wish you could decide later?",
+  "bias_note": "Do not walk them through the recommended settings.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0123",
+  "question": "Tell me about the first error, empty screen, or unexpected message you hit, if you hit one.",
+  "use_case": "onboarding",
+  "stage": "core",
+  "intent": "Get a critical incident from early use.",
+  "follow_up_probe": "What did you do next?",
+  "bias_note": "Do not ask them to reproduce a bug in this conversation.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0124",
+  "question": "When you say you got stuck, what did you believe the product was asking you to do at that point?",
+  "use_case": "onboarding",
+  "stage": "probe",
+  "intent": "Recover their in-the-moment mental model, which often explains the stall.",
+  "follow_up_probe": "What made you think that?",
+  "bias_note": "Do not tell them what the screen was actually asking.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0125",
+  "question": "Walk me through that stuck moment slowly, including what you tried that did not work.",
+  "use_case": "onboarding",
+  "stage": "probe",
+  "intent": "Get failed attempts, not only the final workaround.",
+  "follow_up_probe": "How many times did you try before you changed approach?",
+  "bias_note": "Do not skip to the solution.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0126",
+  "question": "If you asked another person for help, what did you ask them, and what did they say?",
+  "use_case": "onboarding",
+  "stage": "probe",
+  "intent": "See social help and the exact language of the confusion.",
+  "follow_up_probe": "Could they solve it?",
+  "bias_note": "Do not suggest they should have contacted official support.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0127",
+  "question": "What would 'a first useful result' have been, in concrete terms, for your situation?",
+  "use_case": "onboarding",
+  "stage": "probe",
+  "intent": "Force specificity: a file, a conversation, a report, a finished task.",
+  "follow_up_probe": "Did you reach that, a partial version of it, or something else?",
+  "bias_note": "Do not substitute your team's idea of an aha moment.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0128",
+  "question": "Which parts of getting started felt necessary, and which felt like extra work?",
+  "use_case": "onboarding",
+  "stage": "probe",
+  "intent": "Separate required effort from perceived busywork.",
+  "follow_up_probe": "What would you have delayed if you could have?",
+  "bias_note": "Do not defend required steps.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0129",
+  "question": "Who else needed to change how they work for your setup to stick, and have they?",
+  "use_case": "onboarding",
+  "stage": "probe",
+  "intent": "See organizational adoption risk during onboarding, not only individual setup.",
+  "follow_up_probe": "What have you had to do to get them involved?",
+  "bias_note": "Do not tell them to drive internal adoption a certain way.",
+  "audience": "B2B"
+ },
+ {
+  "id": "ciq-0130",
+  "question": "If you could redo the first session, what would you do differently, and what would you want the product to do differently?",
+  "use_case": "onboarding",
+  "stage": "probe",
+  "intent": "Split user-learned tactics from product changes without blaming the user.",
+  "follow_up_probe": "What do you know now that you did not know then?",
+  "bias_note": "Do not imply they used it wrong.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0131",
+  "question": "How much time did you think setup would take, and how did that compare with what happened?",
+  "use_case": "onboarding",
+  "stage": "probe",
+  "intent": "Quantify expectation versus experience without a satisfaction score.",
+  "follow_up_probe": "Where did the extra time, if there was any, go?",
+  "bias_note": "Do not claim setup is quick.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0132",
+  "question": "Tell me about a decision you postponed because you were not ready to make it during setup.",
+  "use_case": "onboarding",
+  "stage": "probe",
+  "intent": "Find forced early choices and incomplete configuration.",
+  "follow_up_probe": "Has that decision come back, and how?",
+  "bias_note": "Do not push them to finish setup in the interview.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0133",
+  "question": "What would you tell a new person on day one that you wish someone had told you?",
+  "use_case": "onboarding",
+  "stage": "wrap-up",
+  "intent": "Collect peer advice that can inform guides, without turning it into official documentation in the moment.",
+  "follow_up_probe": "When did you learn that yourself?",
+  "bias_note": "Do not immediately add their advice to a script as if it were validated for everyone.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0134",
+  "question": "What moment from your first days with [product] did we not talk about that still sits with you?",
+  "use_case": "onboarding",
+  "stage": "wrap-up",
+  "intent": "Catch skipped first-week issues: billing, invites, imports, trust.",
+  "follow_up_probe": "What else from those first sessions still stands out?",
+  "bias_note": "Do not suggest answers.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0135",
+  "question": "Looking at where you are now, what is still unfinished from those first days?",
+  "use_case": "onboarding",
+  "stage": "wrap-up",
+  "intent": "See lingering onboarding debt after they appear 'activated.'",
+  "follow_up_probe": "What keeps that from getting done?",
+  "bias_note": "Do not assign them homework.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0136",
+  "question": "How will you decide, after a few more uses, whether [product] is worth continuing?",
+  "use_case": "onboarding",
+  "stage": "wrap-up",
+  "intent": "Learn early retention criteria from the new user's point of view.",
+  "follow_up_probe": "What would make you stop?",
+  "bias_note": "Do not ask them to commit to staying.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0137",
+  "question": "To start, tell me about the last time you tried to [job], the job that [feature] is meant to help with.",
+  "use_case": "feature-adoption",
+  "stage": "warm-up",
+  "intent": "Ground the conversation in the job, before naming the feature as the topic.",
+  "follow_up_probe": "What did you do, and what tool or method did you use?",
+  "bias_note": "Do not open by asking why they are not using the feature.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0138",
+  "question": "In your own words, how do you usually get [job] done today?",
+  "use_case": "feature-adoption",
+  "stage": "warm-up",
+  "intent": "Document the current method, including workarounds, so later questions have a baseline.",
+  "follow_up_probe": "What do you like about that method, and what do you work around?",
+  "bias_note": "Do not describe the feature and ask if it would be better.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0139",
+  "question": "When [job] comes up in your work or day, what usually triggers it?",
+  "use_case": "feature-adoption",
+  "stage": "warm-up",
+  "intent": "Understand frequency, triggers, and context of the job.",
+  "follow_up_probe": "How often does that happen, in your own terms?",
+  "bias_note": "Do not suggest that they should do this job inside the product.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0140",
+  "question": "Who else is involved when you do [job], and what do they need from you?",
+  "use_case": "feature-adoption",
+  "stage": "warm-up",
+  "intent": "Map collaborators who would also have to change for a feature to stick.",
+  "follow_up_probe": "What happens if their part is late or missing?",
+  "bias_note": "Do not assume the feature is a solo task.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0141",
+  "question": "What does a good outcome look like when [job] goes well?",
+  "use_case": "feature-adoption",
+  "stage": "warm-up",
+  "intent": "Hear success criteria in their language, not the feature's intended metric.",
+  "follow_up_probe": "What does a poor outcome look like?",
+  "bias_note": "Do not substitute your product's success metric.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0142",
+  "question": "How long have you been doing [job] this way, and what did you do before?",
+  "use_case": "feature-adoption",
+  "stage": "warm-up",
+  "intent": "See how entrenched the current method is.",
+  "follow_up_probe": "What made you settle on the current way?",
+  "bias_note": "Do not call the current way old-fashioned.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0143",
+  "question": "Had you heard that this was possible in [product]? If you had, how did you first find out?",
+  "use_case": "feature-adoption",
+  "stage": "core",
+  "intent": "Separate awareness gaps from evaluation or usage gaps.",
+  "follow_up_probe": "Where were you when you first heard about it?",
+  "bias_note": "Do not quiz them on the release announcement.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0144",
+  "question": "If you have tried [feature], walk me through what happened the first time.",
+  "use_case": "feature-adoption",
+  "stage": "core",
+  "intent": "Get a first-use story for the feature, including stalls and surprises.",
+  "follow_up_probe": "Where did it go wrong, fall short, or work as you hoped?",
+  "bias_note": "Do not ask if they loved it.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0145",
+  "question": "If you have not tried [feature], what have you been using instead?",
+  "use_case": "feature-adoption",
+  "stage": "core",
+  "intent": "Respect non-use and learn the incumbent method.",
+  "follow_up_probe": "What would you need to know or see before you tried something new?",
+  "bias_note": "Do not try to convert them to the feature in this interview.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0146",
+  "question": "What would [feature] have to do for you to switch from your current way of doing [job]?",
+  "use_case": "feature-adoption",
+  "stage": "core",
+  "intent": "Find the switching threshold in concrete outcomes, not interest.",
+  "follow_up_probe": "Who else would need to change how they work for that to stick?",
+  "bias_note": "Do not ask if they would use it if it were easier.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0147",
+  "question": "Tell me about a time you started to try [feature] and then went back to your old method.",
+  "use_case": "feature-adoption",
+  "stage": "core",
+  "intent": "Study abandoned adoption attempts, which often reveal the real barrier.",
+  "follow_up_probe": "What sent you back?",
+  "bias_note": "If they never tried, accept that and move on. Do not push a trial.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0148",
+  "question": "When you looked at [feature], what did you think it was for?",
+  "use_case": "feature-adoption",
+  "stage": "core",
+  "intent": "Capture mental models and misread purpose.",
+  "follow_up_probe": "What made you think that?",
+  "bias_note": "Do not correct their understanding during the interview.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0149",
+  "question": "What setup, permission, or data did you need before [feature] was useful?",
+  "use_case": "feature-adoption",
+  "stage": "core",
+  "intent": "Find hidden prerequisites that block adoption after awareness.",
+  "follow_up_probe": "Which of those was hardest to get?",
+  "bias_note": "Do not claim the feature works out of the box.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0150",
+  "question": "How does [feature] fit with the rest of how you already use [product]?",
+  "use_case": "feature-adoption",
+  "stage": "core",
+  "intent": "See whether the feature feels like a natural next step or a separate product.",
+  "follow_up_probe": "Where does it break the flow you already have?",
+  "bias_note": "Do not assume they are power users of the rest of the product.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0151",
+  "question": "Tell me about the last time [job] went badly with your current method.",
+  "use_case": "feature-adoption",
+  "stage": "core",
+  "intent": "Use a critical incident to test whether the job is painful enough to switch.",
+  "follow_up_probe": "What did you do after that?",
+  "bias_note": "Do not jump in with how the feature would have prevented it.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0152",
+  "question": "If you use [feature] sometimes but not always, what determines whether you use it?",
+  "use_case": "feature-adoption",
+  "stage": "core",
+  "intent": "Learn situational adoption, not a binary used/not used story.",
+  "follow_up_probe": "Tell me about a time you chose not to use it even though you could have.",
+  "bias_note": "Do not treat occasional use as failure.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0153",
+  "question": "What worries you, if anything, about relying on [feature] for [job]?",
+  "use_case": "feature-adoption",
+  "stage": "core",
+  "intent": "Surface trust, quality, control, and risk concerns.",
+  "follow_up_probe": "Have you seen something that created that worry, or is it a possibility you want to avoid?",
+  "bias_note": "Do not dismiss the worry or promise it is unfounded.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0154",
+  "question": "How did you learn to use [feature], if you did, and what was missing from that learning?",
+  "use_case": "feature-adoption",
+  "stage": "core",
+  "intent": "Understand education paths: in-product, peers, docs, trial and error.",
+  "follow_up_probe": "What took longer than you expected to understand?",
+  "bias_note": "Do not ask why they did not watch the tutorial.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0155",
+  "question": "If this feature needs other people on your team to use it too, how has that gone?",
+  "use_case": "feature-adoption",
+  "stage": "core",
+  "intent": "Catch multiplayer adoption blockers: training, habits, incentives.",
+  "follow_up_probe": "Who has adopted it, and who has not?",
+  "bias_note": "Do not ask them to sell it to their team.",
+  "audience": "B2B"
+ },
+ {
+  "id": "ciq-0156",
+  "question": "What do you still do by hand, or in a spreadsheet, even though [feature] exists?",
+  "use_case": "feature-adoption",
+  "stage": "core",
+  "intent": "Find partial adoption and the jobs the feature does not yet cover.",
+  "follow_up_probe": "What makes the manual way feel safer or faster?",
+  "bias_note": "Do not scold them for using a spreadsheet.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0157",
+  "question": "Tell me about a result you got from [feature] that you then had to fix or redo.",
+  "use_case": "feature-adoption",
+  "stage": "core",
+  "intent": "Learn quality gaps that quietly kill repeat use.",
+  "follow_up_probe": "What did you have to change, and how long did that take?",
+  "bias_note": "Do not ask them to file a bug here.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0158",
+  "question": "How do you decide whether a new part of [product] is worth learning?",
+  "use_case": "feature-adoption",
+  "stage": "core",
+  "intent": "Understand their personal adoption filter, which applies beyond this one feature.",
+  "follow_up_probe": "Tell me about a time you decided it was not worth it.",
+  "bias_note": "Do not imply they resist change.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0159",
+  "question": "If you saw a message, tooltip, or email about [feature], what did you do with it?",
+  "use_case": "feature-adoption",
+  "stage": "core",
+  "intent": "Measure whether announcements create action or get ignored, and why.",
+  "follow_up_probe": "What do you usually do with messages like that?",
+  "bias_note": "Do not ask them to recall a specific campaign word for word.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0160",
+  "question": "What would make you trust [feature] enough to use it on something that matters?",
+  "use_case": "feature-adoption",
+  "stage": "core",
+  "intent": "Find the trust-building evidence they need for high-stakes use.",
+  "follow_up_probe": "What would be a safe first use, from your point of view?",
+  "bias_note": "Do not tell them it is already trustworthy.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0161",
+  "question": "Compared with your current method, what would you expect to gain, and what would you expect to lose, if you switched?",
+  "use_case": "feature-adoption",
+  "stage": "core",
+  "intent": "Surface tradeoffs, including losses they will not accept.",
+  "follow_up_probe": "Which loss would be hardest to accept?",
+  "bias_note": "Do not sell only the gains.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0162",
+  "question": "Tell me about anyone you asked, or watched, before deciding whether to use [feature].",
+  "use_case": "feature-adoption",
+  "stage": "core",
+  "intent": "Find social proof and internal experts who gate adoption.",
+  "follow_up_probe": "What did you take from that?",
+  "bias_note": "Do not name a customer story for them.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0163",
+  "question": "When you open [product], what do you usually come to do, and where does [feature] sit in that habit?",
+  "use_case": "feature-adoption",
+  "stage": "core",
+  "intent": "See whether the feature is on the main path or hidden from habitual use.",
+  "follow_up_probe": "How would you even start it, from the place you normally begin?",
+  "bias_note": "Do not give them a navigation lesson mid-interview.",
+  "audience": "B2C"
+ },
+ {
+  "id": "ciq-0164",
+  "question": "If [feature] changes a report, a handoff, or a record someone else uses, how does that affect your willingness to try it?",
+  "use_case": "feature-adoption",
+  "stage": "core",
+  "intent": "Understand downstream risk as an adoption barrier in teams.",
+  "follow_up_probe": "Who would notice if something went wrong?",
+  "bias_note": "Do not minimize downstream impact.",
+  "audience": "B2B"
+ },
+ {
+  "id": "ciq-0165",
+  "question": "What naming or wording around [feature] made sense, and what did not?",
+  "use_case": "feature-adoption",
+  "stage": "core",
+  "intent": "Catch language that hides the feature or misleads about what it does.",
+  "follow_up_probe": "What would you have called it?",
+  "bias_note": "Do not test a new name as if this were a branding survey with only one option.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0166",
+  "question": "If you tried [feature] on a real piece of work, how did that compare with trying it on a sample or a test?",
+  "use_case": "feature-adoption",
+  "stage": "core",
+  "intent": "Distinguish sandbox success from production use.",
+  "follow_up_probe": "What showed up only on the real work?",
+  "bias_note": "Do not assume they had a safe test environment.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0167",
+  "question": "When you went back to the old method, walk me through that decision as it happened.",
+  "use_case": "feature-adoption",
+  "stage": "probe",
+  "intent": "Slow down the abandonment moment.",
+  "follow_up_probe": "What had you just seen or felt?",
+  "bias_note": "Do not argue that they should have given it more time.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0168",
+  "question": "You said you need it to do [outcome]. What would count as proof that it can?",
+  "use_case": "feature-adoption",
+  "stage": "probe",
+  "intent": "Turn a requirement into a test they would actually trust.",
+  "follow_up_probe": "Have you already seen a hint of that proof, or not yet?",
+  "bias_note": "Do not provide a demo during the interview.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0169",
+  "question": "Which parts of [job] feel like a poor fit for [feature], and which parts feel like a good fit?",
+  "use_case": "feature-adoption",
+  "stage": "probe",
+  "intent": "Find job-to-feature match and mismatch at a granular level.",
+  "follow_up_probe": "Can you give an example of each?",
+  "bias_note": "Do not stretch the feature to cover the poor-fit parts in this conversation.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0170",
+  "question": "If a teammate asked whether they should start using [feature], what would you tell them?",
+  "use_case": "feature-adoption",
+  "stage": "probe",
+  "intent": "Hear honest peer advice, including caveats.",
+  "follow_up_probe": "What would you tell them to watch out for?",
+  "bias_note": "Do not request a testimonial.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0171",
+  "question": "What would have to be true about quality, speed, or control for this to become your default?",
+  "use_case": "feature-adoption",
+  "stage": "probe",
+  "intent": "Define the default-use bar, which is higher than a one-time trial bar.",
+  "follow_up_probe": "Which of those matters most in your situation?",
+  "bias_note": "Do not ask them to pick from a list of adjectives.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0172",
+  "question": "Who would object if you changed how [job] is done, and what would they worry about?",
+  "use_case": "feature-adoption",
+  "stage": "probe",
+  "intent": "Map political and process resistance around a feature rollout.",
+  "follow_up_probe": "Have you already heard that objection?",
+  "bias_note": "Do not coach them on change management.",
+  "audience": "B2B"
+ },
+ {
+  "id": "ciq-0173",
+  "question": "Tell me about the most recent time [job] appeared. Did [feature] even come to mind?",
+  "use_case": "feature-adoption",
+  "stage": "probe",
+  "intent": "Test top-of-mind presence in a real recent incident.",
+  "follow_up_probe": "If it did not, what did you reach for instead, and why that?",
+  "bias_note": "Do not treat forgotten features as user failure.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0174",
+  "question": "What would make you try [feature] once, even if you were not ready to switch fully?",
+  "use_case": "feature-adoption",
+  "stage": "probe",
+  "intent": "Find a safe experiment they would actually run.",
+  "follow_up_probe": "What kind of work would you use for that first try?",
+  "bias_note": "Do not assign them an experiment.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0175",
+  "question": "If [feature] disappeared tomorrow, what, if anything, would change in how you do [job]?",
+  "use_case": "feature-adoption",
+  "stage": "probe",
+  "intent": "Measure actual dependence versus polite interest.",
+  "follow_up_probe": "What would you fall back to?",
+  "bias_note": "Do not prompt them to say they would be disappointed.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0176",
+  "question": "What should a product team understand about doing [job] the way you do it today, before they ask people to switch?",
+  "use_case": "feature-adoption",
+  "stage": "wrap-up",
+  "intent": "Collect context that feature teams often skip.",
+  "follow_up_probe": "What do they usually get wrong about this job?",
+  "bias_note": "Do not defend the feature roadmap.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0177",
+  "question": "Is there anything about [feature] or about how you do [job] that I should have asked?",
+  "use_case": "feature-adoption",
+  "stage": "wrap-up",
+  "intent": "Catch constraints, adjacent jobs, or past attempts the guide missed.",
+  "follow_up_probe": "What else still stands out?",
+  "bias_note": "Do not fill silence with a suggested benefit.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0178",
+  "question": "If you tried [feature] again in a month, what would you want to be different by then?",
+  "use_case": "feature-adoption",
+  "stage": "wrap-up",
+  "intent": "Hear a practical improvement bar from someone who already has context.",
+  "follow_up_probe": "How would you notice that it had changed?",
+  "bias_note": "Do not promise those changes.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0179",
+  "question": "Looking ahead, when is the next natural time [job] will come up for you?",
+  "use_case": "feature-adoption",
+  "stage": "wrap-up",
+  "intent": "Find a real upcoming occasion that could be a natural test, without assigning one.",
+  "follow_up_probe": "What will you likely use then, based on how things stand today?",
+  "bias_note": "Do not book a follow-up trial in this interview.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0180",
+  "question": "To start, tell me how you currently get [job] done, and what that costs you in money, time, or effort.",
+  "use_case": "pricing",
+  "stage": "warm-up",
+  "intent": "Anchor pricing research in current spend and current work, not hypothetical willingness.",
+  "follow_up_probe": "What do you already pay for, including tools, people, or hours?",
+  "bias_note": "Do not ask how much they would pay for a new product.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0181",
+  "question": "When [job] comes up, what is at stake if it goes well or badly?",
+  "use_case": "pricing",
+  "stage": "warm-up",
+  "intent": "Understand the value of the job before talking about price.",
+  "follow_up_probe": "Can you give a recent example?",
+  "bias_note": "Do not translate their stakes into a dollar figure for them.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0182",
+  "question": "Who, if anyone, cares about what this costs, besides you?",
+  "use_case": "pricing",
+  "stage": "warm-up",
+  "intent": "Find budget owners, partners, or household decision makers early.",
+  "follow_up_probe": "What do they usually ask when cost comes up?",
+  "bias_note": "Do not assume a formal budget exists.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0183",
+  "question": "Walk me through the last time you paid for something to help with [job], or decided not to.",
+  "use_case": "pricing",
+  "stage": "warm-up",
+  "intent": "Get a real past purchase decision as the basis for later questions.",
+  "follow_up_probe": "What made you go ahead, or hold back?",
+  "bias_note": "Do not use that past price as a quoted willingness-to-pay number.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0184",
+  "question": "How do you usually decide whether a tool or service is worth what it costs?",
+  "use_case": "pricing",
+  "stage": "warm-up",
+  "intent": "Learn their personal or team evaluation method for price.",
+  "follow_up_probe": "Tell me about a time that method led you to say no.",
+  "bias_note": "Do not introduce a pricing model for them to react to yet.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0185",
+  "question": "How does buying something like this typically get paid for on your team?",
+  "use_case": "pricing",
+  "stage": "warm-up",
+  "intent": "Map budget source, cycle, and informal versus formal purchase paths.",
+  "follow_up_probe": "What is a straightforward purchase, and what needs a longer process?",
+  "bias_note": "Do not ask for their exact budget number in the warm-up.",
+  "audience": "B2B"
+ },
+ {
+  "id": "ciq-0186",
+  "question": "When you first looked at pricing for [product], what was clear, and what was not?",
+  "use_case": "pricing",
+  "stage": "core",
+  "intent": "Surface packaging and pricing-page confusion as a research finding.",
+  "follow_up_probe": "How did you try to figure out what you would actually pay?",
+  "bias_note": "Do not explain the pricing during the interview unless they are blocked.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0187",
+  "question": "Walk me through a time cost or plan choice came up in a real decision about [product] or a similar tool.",
+  "use_case": "pricing",
+  "stage": "core",
+  "intent": "Keep pricing talk tied to a past event.",
+  "follow_up_probe": "Who was in that conversation?",
+  "bias_note": "Do not ask them to pick a plan now.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0188",
+  "question": "What almost stopped you when you saw the price or the plan options?",
+  "use_case": "pricing",
+  "stage": "core",
+  "intent": "Find hesitation points: amount, uncertainty, period, extras, or trust.",
+  "follow_up_probe": "What did you do after that moment?",
+  "bias_note": "Do not offer a discount.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0189",
+  "question": "How did you compare cost across the options you considered, including doing it yourself?",
+  "use_case": "pricing",
+  "stage": "core",
+  "intent": "See the real comparison set and whether they compared like with like.",
+  "follow_up_probe": "What did you include in 'cost' besides the listed price?",
+  "bias_note": "Do not name competing prices.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0190",
+  "question": "What would make a price feel fair for this job, based on how you already spend time or money on it?",
+  "use_case": "pricing",
+  "stage": "core",
+  "intent": "Ground 'fair' in their current costs and outcomes, not a number you suggest.",
+  "follow_up_probe": "What would make it feel too high, in your situation?",
+  "bias_note": "Do not ask them to name a number first if they have not volunteered one. If they do, ask how they got there.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0191",
+  "question": "Tell me about a time you paid for a plan or add-on and then used less of it than you expected, or more.",
+  "use_case": "pricing",
+  "stage": "core",
+  "intent": "Learn about unused paid value and surprise usage.",
+  "follow_up_probe": "How did you notice, and what did you do?",
+  "bias_note": "Do not upsell or justify the plan they are on.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0192",
+  "question": "If you changed plans, downgraded, or cancelled for cost reasons, walk me through that decision.",
+  "use_case": "pricing",
+  "stage": "core",
+  "intent": "Study price-related churn without assuming price was the only factor.",
+  "follow_up_probe": "What else was going on besides the amount?",
+  "bias_note": "Do not ask if a lower price would have kept them until they have told the story.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0193",
+  "question": "How do you think about monthly versus yearly payment, in practice, not in theory?",
+  "use_case": "pricing",
+  "stage": "core",
+  "intent": "Understand cash flow, commitment comfort, and how term length affects decisions.",
+  "follow_up_probe": "Tell me about a time the billing period changed what you did.",
+  "bias_note": "Do not push annual billing.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0194",
+  "question": "Which parts of a plan feel like they belong together, and which feel like they should be separate?",
+  "use_case": "pricing",
+  "stage": "core",
+  "intent": "Research packaging: what is core, what is extra, what feels bundled badly.",
+  "follow_up_probe": "Have you paid for something in a bundle you did not need? Tell me about that.",
+  "bias_note": "Do not test a new SKU as a sales pitch.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0195",
+  "question": "What happens on your side when a price changes, or when you expect it might?",
+  "use_case": "pricing",
+  "stage": "core",
+  "intent": "See how teams and households react to increases, including review and churn risk.",
+  "follow_up_probe": "Tell me about a last time that happened with any product you use.",
+  "bias_note": "Do not announce or preview a price change in this interview.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0196",
+  "question": "Walk me through how a purchase like this would be approved, including who sees the price.",
+  "use_case": "pricing",
+  "stage": "core",
+  "intent": "Map the approval path and the story they need to tell about cost.",
+  "follow_up_probe": "What questions do approvers usually ask?",
+  "bias_note": "Do not ask them to get you a meeting with procurement.",
+  "audience": "B2B"
+ },
+ {
+  "id": "ciq-0197",
+  "question": "How do you explain the cost of a tool like this to a finance or operations partner?",
+  "use_case": "pricing",
+  "stage": "core",
+  "intent": "Hear the internal business case language, including metrics they must use.",
+  "follow_up_probe": "What evidence do they ask for?",
+  "bias_note": "Do not invent an ROI figure.",
+  "audience": "B2B"
+ },
+ {
+  "id": "ciq-0198",
+  "question": "What usage limits, seats, or overage rules have you had to think about, and how did that go?",
+  "use_case": "pricing",
+  "stage": "core",
+  "intent": "Study meter anxiety, surprise bills, and plan-fit problems.",
+  "follow_up_probe": "When did you first realize a limit might matter?",
+  "bias_note": "Do not defend the current limits.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0199",
+  "question": "If you use a free plan now, what has that been like, and what has made you consider paying or stay on free?",
+  "use_case": "pricing",
+  "stage": "core",
+  "intent": "Understand free-to-paid barriers from people already using the product.",
+  "follow_up_probe": "What would you need to be true before paying?",
+  "bias_note": "Do not pressure them to upgrade. Frank's Free plan is a real plan, not a trial pitch.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0200",
+  "question": "Tell me about a time a price was unclear until late, such as at checkout, at renewal, or after a usage spike.",
+  "use_case": "pricing",
+  "stage": "core",
+  "intent": "Find late price surprises that damage trust.",
+  "follow_up_probe": "What did you do when you found out?",
+  "bias_note": "Do not blame them for not reading the fine print.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0201",
+  "question": "What would you need to believe about the outcome before the cost felt easy to accept?",
+  "use_case": "pricing",
+  "stage": "core",
+  "intent": "Connect willingness to believed value, not to a made-up number.",
+  "follow_up_probe": "Have you reached that belief yet, or not? What is missing?",
+  "bias_note": "Do not ask 'would you pay X?'",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0202",
+  "question": "When you buy something like this for yourself, how do you weigh it against other things you could spend that money on?",
+  "use_case": "pricing",
+  "stage": "core",
+  "intent": "Place the purchase in a personal budget context.",
+  "follow_up_probe": "Tell me about a time you chose the other thing instead.",
+  "bias_note": "Do not compare the price to a consumer luxury for them.",
+  "audience": "B2C"
+ },
+ {
+  "id": "ciq-0203",
+  "question": "How do add-ons, overages, or optional paid pieces show up in your decision, if they do?",
+  "use_case": "pricing",
+  "stage": "core",
+  "intent": "See whether extras are expected, resented, or ignored.",
+  "follow_up_probe": "Which extras have you actually paid for, and why those?",
+  "bias_note": "Do not recommend an add-on.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0204",
+  "question": "If you asked for a quote, a discount, or a custom plan, what were you trying to solve?",
+  "use_case": "pricing",
+  "stage": "core",
+  "intent": "Understand the real need behind a pricing conversation, including predictability.",
+  "follow_up_probe": "What would have made the standard price acceptable?",
+  "bias_note": "Do not negotiate in this interview.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0205",
+  "question": "How do you think about cost per person, per project, or per month when you compare tools?",
+  "use_case": "pricing",
+  "stage": "core",
+  "intent": "Learn the unit they actually use to judge price, which may not match your packaging.",
+  "follow_up_probe": "When has a pricing unit made a comparison hard?",
+  "bias_note": "Do not propose a new pricing unit as if it is already decided.",
+  "audience": "B2B"
+ },
+ {
+  "id": "ciq-0206",
+  "question": "Tell me about a tool you kept paying for longer than you used it, or cancelled quickly. What happened?",
+  "use_case": "pricing",
+  "stage": "core",
+  "intent": "Study the relationship between price, habit, and perceived waste.",
+  "follow_up_probe": "What signaled that it was no longer worth it?",
+  "bias_note": "Do not use this as a retention offer.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0207",
+  "question": "What would make you want the cost to be more predictable, even if the amount stayed similar?",
+  "use_case": "pricing",
+  "stage": "core",
+  "intent": "Research predictability versus lowest price.",
+  "follow_up_probe": "Have you been surprised by a bill before? Tell me about that.",
+  "bias_note": "Do not promise predictable billing.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0208",
+  "question": "If this needed to go on a card versus an invoice or a contract, how would that change the decision?",
+  "use_case": "pricing",
+  "stage": "core",
+  "intent": "Catch buying-path constraints that look like price objections.",
+  "follow_up_probe": "What is allowed on your side, and what is not?",
+  "bias_note": "Do not push a payment method.",
+  "audience": "B2B"
+ },
+ {
+  "id": "ciq-0209",
+  "question": "When you look at a pricing page, what do you try to figure out first?",
+  "use_case": "pricing",
+  "stage": "core",
+  "intent": "Understand information-seeking order: total cost, limits, plan fit, period.",
+  "follow_up_probe": "What do you still have to guess at after reading it?",
+  "bias_note": "Do not ask them to critique typography or say the page is beautiful.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0210",
+  "question": "You mentioned a number or a feeling about cost. How did you arrive at that?",
+  "use_case": "pricing",
+  "stage": "probe",
+  "intent": "Unpack the reasoning behind a stated price reaction.",
+  "follow_up_probe": "What are you comparing it to?",
+  "bias_note": "Do not confirm or correct their number.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0211",
+  "question": "If the price were not listed, what would you look at to decide whether it was worth starting a conversation?",
+  "use_case": "pricing",
+  "stage": "probe",
+  "intent": "See proxy signals for value when the number is hidden or custom.",
+  "follow_up_probe": "What would make you walk away without asking?",
+  "bias_note": "Do not use this to justify hiding prices.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0212",
+  "question": "Walk me through the last checkout or approval moment, including any hesitation.",
+  "use_case": "pricing",
+  "stage": "probe",
+  "intent": "Get a close-to-the-payment story.",
+  "follow_up_probe": "What almost made you close the tab or pause the approval?",
+  "bias_note": "Do not complete a purchase in this interview.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0213",
+  "question": "What would finance or a manager say is missing from the way this is priced or packaged, based on conversations you have already had?",
+  "use_case": "pricing",
+  "stage": "probe",
+  "intent": "Bring absent stakeholders into the account without inventing their views. Stay with things already heard.",
+  "follow_up_probe": "If you have not had that conversation, what do you expect they would ask?",
+  "bias_note": "Do not treat your guess as their official position; mark it as a guess if it is one.",
+  "audience": "B2B"
+ },
+ {
+  "id": "ciq-0214",
+  "question": "If usage went up a lot, what would you want to happen to the price, and what would worry you?",
+  "use_case": "pricing",
+  "stage": "probe",
+  "intent": "Research scaling fairness and fear of runaway cost.",
+  "follow_up_probe": "Have you seen a usage jump like that before?",
+  "bias_note": "Do not describe a future pricing tier as a fact.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0215",
+  "question": "What would you need on a bill or a receipt to feel the cost was justified after the fact?",
+  "use_case": "pricing",
+  "stage": "probe",
+  "intent": "Understand post-purchase price justification and invoice clarity.",
+  "follow_up_probe": "When has a bill failed that test?",
+  "bias_note": "Do not ask them to praise the current invoice.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0216",
+  "question": "How do free minutes, a free plan, or a free tier change what you are willing to try before you pay?",
+  "use_case": "pricing",
+  "stage": "probe",
+  "intent": "See how free access is used as a proving ground, including what still blocks payment.",
+  "follow_up_probe": "What have you been able to prove to yourself on a free plan, and what have you not?",
+  "bias_note": "Do not claim people get results in a single day on a free plan.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0217",
+  "question": "When a sale, a promotion, or a time-limited price appears, how does that change your process, if at all?",
+  "use_case": "pricing",
+  "stage": "probe",
+  "intent": "Understand promotion effects without leading them toward a deal.",
+  "follow_up_probe": "Tell me about a time a promotion changed a decision, or failed to.",
+  "bias_note": "Do not pitch a sale.",
+  "audience": "B2C"
+ },
+ {
+  "id": "ciq-0218",
+  "question": "If you could change only one thing about how this kind of product is priced, based on your experience, what would it be?",
+  "use_case": "pricing",
+  "stage": "probe",
+  "intent": "Collect a single, prioritized pricing design insight.",
+  "follow_up_probe": "Is that based on a specific moment? Tell me about it.",
+  "bias_note": "Do not turn their idea into a commitment.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0219",
+  "question": "What about paying, being billed, or choosing a plan still feels unfinished in this conversation?",
+  "use_case": "pricing",
+  "stage": "wrap-up",
+  "intent": "Catch hidden fees, taxes, seats, or process issues the guide missed.",
+  "follow_up_probe": "What else about paying for this still stands out?",
+  "bias_note": "Do not introduce a new offer in the wrap-up.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0220",
+  "question": "What should a team designing pricing understand about how you actually buy and pay?",
+  "use_case": "pricing",
+  "stage": "wrap-up",
+  "intent": "Give them space for a final, practical message about buying reality.",
+  "follow_up_probe": "What do pricing pages usually get wrong in your world?",
+  "bias_note": "Do not ask them to design a full price list.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0221",
+  "question": "Looking ahead, what would make you revisit the plan you are on, or the decision not to pay yet?",
+  "use_case": "pricing",
+  "stage": "wrap-up",
+  "intent": "Learn future triggers for upgrades, downgrades, or first payment.",
+  "follow_up_probe": "When might that next look happen?",
+  "bias_note": "Do not schedule an upgrade call.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0222",
+  "question": "If you explained the cost of this to a colleague or a friend, what would you say it gets you?",
+  "use_case": "pricing",
+  "stage": "wrap-up",
+  "intent": "Hear value language they would actually use when justifying spend.",
+  "follow_up_probe": "What would you struggle to justify?",
+  "bias_note": "Do not request a quote for a landing page.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0223",
+  "question": "To start, tell me about the last time you tried to [job]. What were you trying to get done?",
+  "use_case": "jobs-to-be-done",
+  "stage": "warm-up",
+  "intent": "Open with a recent, specific attempt at the job, not a general opinion of the category.",
+  "follow_up_probe": "What started that attempt?",
+  "bias_note": "Do not mention your solution in the first half of the interview.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0224",
+  "question": "In your own words, what does a good day look like when [job] is going well?",
+  "use_case": "jobs-to-be-done",
+  "stage": "warm-up",
+  "intent": "Hear the desired outcome and context in their language.",
+  "follow_up_probe": "What does a bad day look like?",
+  "bias_note": "Do not recast their words as a job story for them.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0225",
+  "question": "How does [job] usually show up in your week? Walk me through a typical time it appears.",
+  "use_case": "jobs-to-be-done",
+  "stage": "warm-up",
+  "intent": "Understand frequency, triggers, and surrounding conditions.",
+  "follow_up_probe": "What else is going on when this comes up?",
+  "bias_note": "Do not assume the job is a daily priority.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0226",
+  "question": "Who else is affected when you do [job], or when you do not?",
+  "use_case": "jobs-to-be-done",
+  "stage": "warm-up",
+  "intent": "Map social and organizational context around the job.",
+  "follow_up_probe": "What do they need from the outcome?",
+  "bias_note": "Do not assume it is a solitary job.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0227",
+  "question": "When did you last actively look for a better way to do [job]?",
+  "use_case": "jobs-to-be-done",
+  "stage": "warm-up",
+  "intent": "Find whether the job is in an active search, a settled workaround, or both.",
+  "follow_up_probe": "What triggered that search, if there was one?",
+  "bias_note": "If they have not looked, accept that. Do not imply they should be looking.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0228",
+  "question": "What do you use now to get [job] done, including informal methods or nothing special?",
+  "use_case": "jobs-to-be-done",
+  "stage": "warm-up",
+  "intent": "Inventory the current stack without forcing it into a product category.",
+  "follow_up_probe": "What do you like about that, and what do you work around?",
+  "bias_note": "Do not label their workaround as makeshift.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0229",
+  "question": "Walk me through that last attempt step by step, from the moment you realized you needed to do [job].",
+  "use_case": "jobs-to-be-done",
+  "stage": "core",
+  "intent": "Get a full critical-incident narrative of a real attempt.",
+  "follow_up_probe": "What did you try first, and what did you try after that?",
+  "bias_note": "Do not skip the messy middle to jump to tools.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0230",
+  "question": "Where did you get stuck, or what took longer than you expected?",
+  "use_case": "jobs-to-be-done",
+  "stage": "core",
+  "intent": "Locate friction in the job, not in a product you have not mentioned yet.",
+  "follow_up_probe": "What did you do when that happened?",
+  "bias_note": "Do not suggest a cause for the delay.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0231",
+  "question": "What almost made you give up on that attempt?",
+  "use_case": "jobs-to-be-done",
+  "stage": "core",
+  "intent": "Find the near-abandonment point and what kept them going.",
+  "follow_up_probe": "What did you do instead of giving up?",
+  "bias_note": "Do not praise their persistence.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0232",
+  "question": "What did you expect to happen that did not?",
+  "use_case": "jobs-to-be-done",
+  "stage": "core",
+  "intent": "Uncover expectation gaps in the job itself.",
+  "follow_up_probe": "Where did that expectation come from?",
+  "bias_note": "Do not fill in what they should have expected.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0233",
+  "question": "If this problem disappeared tomorrow, what would change in your week?",
+  "use_case": "jobs-to-be-done",
+  "stage": "core",
+  "intent": "Gauge how central the job is by imagining its absence, in practical terms.",
+  "follow_up_probe": "What would you do with the time or attention that freed up?",
+  "bias_note": "Do not treat a small impact as a reason the job is unimportant without asking more.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0234",
+  "question": "What have you already tried that did not work, and what did you learn from that?",
+  "use_case": "jobs-to-be-done",
+  "stage": "core",
+  "intent": "Catalog failed solutions and the reasons they were abandoned.",
+  "follow_up_probe": "Why did you stop using that approach?",
+  "bias_note": "Do not use this to introduce your product as the thing that will work.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0235",
+  "question": "What would break if you lost your current way of doing [job] tomorrow?",
+  "use_case": "jobs-to-be-done",
+  "stage": "core",
+  "intent": "Measure dependence on the current workaround or tool.",
+  "follow_up_probe": "How would you cope in the first week?",
+  "bias_note": "Do not offer a replacement.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0236",
+  "question": "Tell me about a time [job] went badly. What happened, and what did it cost you?",
+  "use_case": "jobs-to-be-done",
+  "stage": "core",
+  "intent": "Get a negative critical incident, including consequences in their terms.",
+  "follow_up_probe": "Who else felt the impact?",
+  "bias_note": "Do not inflate the cost or suggest a dollar amount.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0237",
+  "question": "Tell me about a time [job] went unusually well. What was different?",
+  "use_case": "jobs-to-be-done",
+  "stage": "core",
+  "intent": "Find conditions of success that a product would need to support or not disrupt.",
+  "follow_up_probe": "Which of those conditions do you control, and which do you not?",
+  "bias_note": "Do not attribute the success to a tool they did not mention.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0238",
+  "question": "How do you decide that [job] is done well enough to stop?",
+  "use_case": "jobs-to-be-done",
+  "stage": "core",
+  "intent": "Learn the 'done' criteria, which often differ from official quality standards.",
+  "follow_up_probe": "What do you still worry about after you stop?",
+  "bias_note": "Do not impose a completeness checklist.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0239",
+  "question": "What parts of [job] do you put off, and what makes those parts easy to delay?",
+  "use_case": "jobs-to-be-done",
+  "stage": "core",
+  "intent": "See procrastinated sub-jobs, often the painful or uncertain ones.",
+  "follow_up_probe": "What finally makes you do them?",
+  "bias_note": "Do not call them lazy or disorganized.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0240",
+  "question": "When you cannot do [job] yourself, who do you hand it to, and how does that go?",
+  "use_case": "jobs-to-be-done",
+  "stage": "core",
+  "intent": "Understand delegation, hiring, and outsourcing as current solutions.",
+  "follow_up_probe": "What do you have to explain or redo?",
+  "bias_note": "Do not suggest they should hire or should not hire.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0241",
+  "question": "What rules, constraints, or policies shape how you are allowed to do [job]?",
+  "use_case": "jobs-to-be-done",
+  "stage": "core",
+  "intent": "Surface legal, brand, security, or household constraints.",
+  "follow_up_probe": "When has a constraint changed your approach?",
+  "bias_note": "Do not suggest they ignore a constraint.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0242",
+  "question": "How did you learn to do [job] the way you do it now?",
+  "use_case": "jobs-to-be-done",
+  "stage": "core",
+  "intent": "Find training, folklore, and copied habits that a new approach must compete with.",
+  "follow_up_probe": "What would be hard to unlearn?",
+  "bias_note": "Do not imply their method is outdated.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0243",
+  "question": "What information do you need before you can start [job], and where do you get it?",
+  "use_case": "jobs-to-be-done",
+  "stage": "core",
+  "intent": "Map inputs and upstream dependencies.",
+  "follow_up_probe": "What happens when that information is late or wrong?",
+  "bias_note": "Do not propose a dashboard.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0244",
+  "question": "What do you produce at the end of [job], and who uses that output?",
+  "use_case": "jobs-to-be-done",
+  "stage": "core",
+  "intent": "Map outputs and downstream consumers.",
+  "follow_up_probe": "What do they do with it, and what do they complain about?",
+  "bias_note": "Do not redesign the output for them.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0245",
+  "question": "If you could change only one thing about how you do [job] today, what would it be?",
+  "use_case": "jobs-to-be-done",
+  "stage": "core",
+  "intent": "Force a single priority without a feature list.",
+  "follow_up_probe": "Why that one, over the other frustrations?",
+  "bias_note": "Do not turn their answer into a product promise.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0246",
+  "question": "How do you feel at the start of [job], and how do you feel at the end, on a typical run?",
+  "use_case": "jobs-to-be-done",
+  "stage": "core",
+  "intent": "Capture emotional jobs alongside functional ones, in their words.",
+  "follow_up_probe": "When does that feeling change during the process?",
+  "bias_note": "Do not tell them how they should feel, and do not force an emotion if they stay practical.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0247",
+  "question": "How does [job] connect to a goal or metric your team is held to, if it does?",
+  "use_case": "jobs-to-be-done",
+  "stage": "core",
+  "intent": "Place the job in organizational incentives.",
+  "follow_up_probe": "What happens if the job is late or wrong, in terms of those goals?",
+  "bias_note": "Do not invent a KPI for them.",
+  "audience": "B2B"
+ },
+ {
+  "id": "ciq-0248",
+  "question": "Where are you usually, and what else is competing for your attention, when you do [job]?",
+  "use_case": "jobs-to-be-done",
+  "stage": "core",
+  "intent": "Ground a consumer job in place, device, and life context.",
+  "follow_up_probe": "How does that setting help or get in the way?",
+  "bias_note": "Do not assume a quiet, focused session.",
+  "audience": "B2C"
+ },
+ {
+  "id": "ciq-0249",
+  "question": "What workarounds have you built so that [job] gets done despite the gaps?",
+  "use_case": "jobs-to-be-done",
+  "stage": "core",
+  "intent": "Document compensating behaviors that reveal unmet needs.",
+  "follow_up_probe": "When did you start using that workaround?",
+  "bias_note": "Do not laugh at or dismiss a workaround.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0250",
+  "question": "How do you know it is time to do [job] again?",
+  "use_case": "jobs-to-be-done",
+  "stage": "core",
+  "intent": "Understand triggers: calendar, event, pain, request, season.",
+  "follow_up_probe": "What happens if you miss that moment?",
+  "bias_note": "Do not suggest a reminder feature yet; stay with the current trigger.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0251",
+  "question": "What do you refuse to automate or hand off in [job], and why is that part yours?",
+  "use_case": "jobs-to-be-done",
+  "stage": "core",
+  "intent": "Find the judgment or trust core of the job.",
+  "follow_up_probe": "What would someone or something need to earn before you would hand that part over?",
+  "bias_note": "Do not argue that it should be automated.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0252",
+  "question": "Tell me about a time you used a different method for [job] than you usually do. What was going on?",
+  "use_case": "jobs-to-be-done",
+  "stage": "core",
+  "intent": "See exceptions that reveal constraints and flex in the job.",
+  "follow_up_probe": "Would you use that method again?",
+  "bias_note": "Do not treat the exception as the real preference without asking.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0253",
+  "question": "What do you wish other people understood about what it takes to do [job] well?",
+  "use_case": "jobs-to-be-done",
+  "stage": "core",
+  "intent": "Hear hidden effort and misunderstood quality standards.",
+  "follow_up_probe": "Who usually misunderstands it?",
+  "bias_note": "Do not promise to educate those people.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0254",
+  "question": "If you had twice as much time for [job], what would you do with it? If you had half as much, what would you cut?",
+  "use_case": "jobs-to-be-done",
+  "stage": "core",
+  "intent": "Reveal quality levels and which steps they consider essential.",
+  "follow_up_probe": "Which cuts have you actually made when time was short?",
+  "bias_note": "Do not turn this into a hypothetical redesign of their week.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0255",
+  "question": "Go back to the moment you got stuck. What were you trying to do in that exact minute, and what got in the way?",
+  "use_case": "jobs-to-be-done",
+  "stage": "probe",
+  "intent": "Slow the critical incident to a minute-level view.",
+  "follow_up_probe": "What did you try next?",
+  "bias_note": "Do not solve the stuck moment for them.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0256",
+  "question": "You mentioned a workaround. Walk me through how you built it and what it still does not cover.",
+  "use_case": "jobs-to-be-done",
+  "stage": "probe",
+  "intent": "Understand the workaround as a designed solution, including its limits.",
+  "follow_up_probe": "What does it cost you to keep it going?",
+  "bias_note": "Do not offer to replace it in this conversation.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0257",
+  "question": "When you said a good outcome looks like [their words], how would a person who was not you recognize that it had happened?",
+  "use_case": "jobs-to-be-done",
+  "stage": "probe",
+  "intent": "Make success criteria observable and shareable.",
+  "follow_up_probe": "What evidence would you show them?",
+  "bias_note": "Do not replace their criteria with yours.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0258",
+  "question": "Who benefits if [job] is done well, and who is bothered if it is done poorly?",
+  "use_case": "jobs-to-be-done",
+  "stage": "probe",
+  "intent": "Map winners and losers around the job, which often explains resistance to change.",
+  "follow_up_probe": "How do those people give you feedback today?",
+  "bias_note": "Do not take sides.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0259",
+  "question": "What would have to be true for you to switch away from your current method?",
+  "use_case": "jobs-to-be-done",
+  "stage": "probe",
+  "intent": "Define the switching bar without pitching an alternative.",
+  "follow_up_probe": "Have you come close to switching before? What happened?",
+  "bias_note": "Do not name your product as the switch target.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0260",
+  "question": "How is [job] split across roles on your team, and where does the handoff break?",
+  "use_case": "jobs-to-be-done",
+  "stage": "probe",
+  "intent": "See the job as a system of roles, not a single user flow.",
+  "follow_up_probe": "Tell me about a recent broken handoff.",
+  "bias_note": "Do not propose a new org design.",
+  "audience": "B2B"
+ },
+ {
+  "id": "ciq-0261",
+  "question": "If you had to teach [job] to a new person in an hour, what would you make sure they understood?",
+  "use_case": "jobs-to-be-done",
+  "stage": "probe",
+  "intent": "Elicit the tacit knowledge and the true sequence of the job.",
+  "follow_up_probe": "What would you tell them they can ignore at first?",
+  "bias_note": "Do not turn this into a training-product pitch.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0262",
+  "question": "What nearby jobs tend to get tangled up with [job], so that you cannot do one without the other?",
+  "use_case": "jobs-to-be-done",
+  "stage": "probe",
+  "intent": "Find job clusters that a narrow solution would miss.",
+  "follow_up_probe": "Which of those do you wish you could separate?",
+  "bias_note": "Do not expand the scope of a product idea in the interview.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0263",
+  "question": "When you have to trade speed for quality on [job], how do you decide?",
+  "use_case": "jobs-to-be-done",
+  "stage": "probe",
+  "intent": "Understand real-world tradeoffs and who absorbs the cost.",
+  "follow_up_probe": "Tell me about a recent time you made that trade.",
+  "bias_note": "Do not tell them the 'right' tradeoff.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0264",
+  "question": "If you could change only one thing about how [job] works in your world, not only in a tool, what would it be?",
+  "use_case": "jobs-to-be-done",
+  "stage": "wrap-up",
+  "intent": "Allow a system-level wish, not only a software wish.",
+  "follow_up_probe": "What would that change unlock?",
+  "bias_note": "Do not reduce their answer to a feature request.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0265",
+  "question": "What part of doing [job] did we not touch on that a newcomer would be surprised by?",
+  "use_case": "jobs-to-be-done",
+  "stage": "wrap-up",
+  "intent": "Catch seasonal, rare, or politically sensitive parts of the job.",
+  "follow_up_probe": "What else still stands out from recent times you have done this?",
+  "bias_note": "Do not suggest missing steps.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0266",
+  "question": "What should someone designing a better way to do [job] understand first, before they build anything?",
+  "use_case": "jobs-to-be-done",
+  "stage": "wrap-up",
+  "intent": "Collect a caution or a first principle from a practitioner.",
+  "follow_up_probe": "What do newcomers to this job usually get wrong?",
+  "bias_note": "Do not ask them to spec a product.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0267",
+  "question": "Looking ahead, when will [job] next come up in a way that really matters?",
+  "use_case": "jobs-to-be-done",
+  "stage": "wrap-up",
+  "intent": "Find an upcoming high-stakes instance without assigning homework.",
+  "follow_up_probe": "What will be different about that time, if anything?",
+  "bias_note": "Do not ask to observe that future event unless they offer.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0268",
+  "question": "To start, tell me about the last time you considered buying from [brand] during this sale or just after a purchase. What were you trying to get?",
+  "use_case": "post-purchase-bfcm",
+  "stage": "warm-up",
+  "intent": "Recover the shopping or post-purchase job in their words, including sale and everyday contexts.",
+  "follow_up_probe": "What started that shopping trip or that follow-up?",
+  "bias_note": "This is not a sales call. Do not offer a new deal.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0269",
+  "question": "Walk me through that shopping trip in order, from the moment you first thought about it.",
+  "use_case": "post-purchase-bfcm",
+  "stage": "warm-up",
+  "intent": "Get a chronological Black Friday, Cyber Monday, or post-purchase shopping story.",
+  "follow_up_probe": "What else, if anything, were you considering at the same time?",
+  "bias_note": "Do not fill in sale names or product names they have not used.",
+  "audience": "B2C"
+ },
+ {
+  "id": "ciq-0270",
+  "question": "What were you hoping this purchase would help you do or solve?",
+  "use_case": "post-purchase-bfcm",
+  "stage": "warm-up",
+  "intent": "Connect the purchase to a job or occasion, not only to a discount.",
+  "follow_up_probe": "When did you first know you needed that?",
+  "bias_note": "Do not assume they bought because of the sale.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0271",
+  "question": "Had you bought from [brand] before, or was this new for you? Tell me about that history, briefly.",
+  "use_case": "post-purchase-bfcm",
+  "stage": "warm-up",
+  "intent": "Separate first-time and repeat buyers without leading either story.",
+  "follow_up_probe": "How did that history affect how you shopped this time?",
+  "bias_note": "Do not call them a loyal customer.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0272",
+  "question": "Where were you, and what device were you using, when you shopped or when the order arrived?",
+  "use_case": "post-purchase-bfcm",
+  "stage": "warm-up",
+  "intent": "Place the experience in a real context: phone in a queue, laptop at night, a porch delivery.",
+  "follow_up_probe": "How did that setting affect what you did?",
+  "bias_note": "Do not assume a desktop checkout.",
+  "audience": "B2C"
+ },
+ {
+  "id": "ciq-0273",
+  "question": "Besides you, who weighed in on this purchase, including after the order, and what mattered to them?",
+  "use_case": "post-purchase-bfcm",
+  "stage": "warm-up",
+  "intent": "Find household or team co-decision makers.",
+  "follow_up_probe": "How did that conversation go?",
+  "bias_note": "Do not assume a solo shopper.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0274",
+  "question": "If you completed a purchase, what made you go ahead and finish it?",
+  "use_case": "post-purchase-bfcm",
+  "stage": "core",
+  "intent": "Learn the closing reasons for completed orders, in their words.",
+  "follow_up_probe": "Can you walk me through the moment you decided to buy?",
+  "bias_note": "Do not ask if the discount was the reason.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0275",
+  "question": "If you added something to a cart but did not check out, what happened?",
+  "use_case": "post-purchase-bfcm",
+  "stage": "core",
+  "intent": "Learn abandonment stories without blame. Skip this path if they completed the purchase and it does not apply.",
+  "follow_up_probe": "At what point did you leave, and what was going on then?",
+  "bias_note": "Do not try to recover the cart in this interview.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0276",
+  "question": "What, if anything, almost stopped you or made you hesitate?",
+  "use_case": "post-purchase-bfcm",
+  "stage": "core",
+  "intent": "Find near-barriers for both buyers and abandoners.",
+  "follow_up_probe": "What did you do after that moment?",
+  "bias_note": "Do not suggest common barriers such as shipping cost unless they mention them.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0277",
+  "question": "How did the sale itself, if there was one, change what you looked at or when you decided?",
+  "use_case": "post-purchase-bfcm",
+  "stage": "core",
+  "intent": "Understand promotional influence without assuming it decided the purchase.",
+  "follow_up_probe": "What would you have done if there had been no sale?",
+  "bias_note": "Do not ask if they only came for the discount.",
+  "audience": "B2C"
+ },
+ {
+  "id": "ciq-0278",
+  "question": "What did you compare this with, including another brand, a later purchase, or not buying?",
+  "use_case": "post-purchase-bfcm",
+  "stage": "core",
+  "intent": "Map the real consideration set during or after the shopping trip.",
+  "follow_up_probe": "What made the comparison hard or easy?",
+  "bias_note": "Do not name competing brands.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0279",
+  "question": "Walk me through checkout, payment, and any account or login steps, if you reached them.",
+  "use_case": "post-purchase-bfcm",
+  "stage": "core",
+  "intent": "See process friction at the last mile.",
+  "follow_up_probe": "Where did you pause, if you did?",
+  "bias_note": "Do not apologize for or explain the checkout flow.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0280",
+  "question": "Tell me about shipping, pickup, or delivery, from what you were promised to what happened.",
+  "use_case": "post-purchase-bfcm",
+  "stage": "core",
+  "intent": "Capture fulfillment expectations and surprises, which often define post-purchase feeling.",
+  "follow_up_probe": "When did you first feel sure about when it would arrive?",
+  "bias_note": "Do not blame a carrier or promise a fix.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0281",
+  "question": "When the order arrived, or when you first used what you bought, what was that like?",
+  "use_case": "post-purchase-bfcm",
+  "stage": "core",
+  "intent": "Get the unboxing or first-use story, including disappointment or relief.",
+  "follow_up_probe": "What matched what you thought you had bought, and what did not?",
+  "bias_note": "Do not ask if they loved it.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0282",
+  "question": "If you needed to change, cancel, return, or ask a question after buying, walk me through that.",
+  "use_case": "post-purchase-bfcm",
+  "stage": "core",
+  "intent": "Study post-purchase service as part of the same journey.",
+  "follow_up_probe": "How did you decide to reach out, or not to?",
+  "bias_note": "Do not process a return during the interview.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0283",
+  "question": "What did you think the price, the discount, or the total would be, and how did that compare with the final amount?",
+  "use_case": "post-purchase-bfcm",
+  "stage": "core",
+  "intent": "Find total-cost surprises: fees, shipping, taxes, or advertised versus actual price.",
+  "follow_up_probe": "When did you first see the full total?",
+  "bias_note": "Do not defend the fees.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0284",
+  "question": "How did messages, emails, or reminders during the sale or after the order affect what you did, if at all?",
+  "use_case": "post-purchase-bfcm",
+  "stage": "core",
+  "intent": "See whether communications helped, pressured, or were ignored.",
+  "follow_up_probe": "Which message, if any, did you actually act on?",
+  "bias_note": "Do not ask them to subscribe to anything.",
+  "audience": "B2C"
+ },
+ {
+  "id": "ciq-0285",
+  "question": "If you bought more than one thing, or almost did, how did you decide what stayed in the order?",
+  "use_case": "post-purchase-bfcm",
+  "stage": "core",
+  "intent": "Understand basket construction and last-minute cuts.",
+  "follow_up_probe": "What got removed, and why then?",
+  "bias_note": "Do not suggest they should have bought more.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0286",
+  "question": "What would need to be true for you to shop with [brand] again after an experience like this?",
+  "use_case": "post-purchase-bfcm",
+  "stage": "core",
+  "intent": "Learn repurchase conditions based on this trip, not a generic loyalty claim.",
+  "follow_up_probe": "Is that based on something that happened this time? Tell me about that.",
+  "bias_note": "Do not ask them to promise a future purchase.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0287",
+  "question": "Tell me about any doubt you had after you had already paid.",
+  "use_case": "post-purchase-bfcm",
+  "stage": "core",
+  "intent": "Capture post-purchase dissonance, buyer's remorse, or confirmation seeking.",
+  "follow_up_probe": "What did you do with that doubt?",
+  "bias_note": "Do not try to reassure them into feeling good about the order.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0288",
+  "question": "How did you find the item or offer you were considering? Walk me through the path.",
+  "use_case": "post-purchase-bfcm",
+  "stage": "core",
+  "intent": "Learn discovery: search, a saved list, a message, a person, a store page.",
+  "follow_up_probe": "What almost made you lose the item or miss the offer?",
+  "bias_note": "Do not credit a channel they did not mention.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0289",
+  "question": "If you shopped over more than one day in the sale period, what made you come back or stay away?",
+  "use_case": "post-purchase-bfcm",
+  "stage": "core",
+  "intent": "Understand multi-day sale behavior and decision delay.",
+  "follow_up_probe": "What did you check when you came back?",
+  "bias_note": "Do not imply they missed out if they delayed.",
+  "audience": "B2C"
+ },
+ {
+  "id": "ciq-0290",
+  "question": "What did you need to know that was hard to find while you were deciding?",
+  "use_case": "post-purchase-bfcm",
+  "stage": "core",
+  "intent": "Surface missing information: sizing, stock, shipping time, return policy, ingredients, specs.",
+  "follow_up_probe": "How did you work around that?",
+  "bias_note": "Do not quiz them on policy details.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0291",
+  "question": "If stock, size, or timing was a concern, tell me how that played out.",
+  "use_case": "post-purchase-bfcm",
+  "stage": "core",
+  "intent": "Study scarcity, sold-out moments, and deadline pressure without inflating them.",
+  "follow_up_probe": "What did you do when something was unavailable, if it was?",
+  "bias_note": "Do not use urgency language to restage the sale.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0292",
+  "question": "How did the item or service fit into a plan you already had, such as a gift, a project, or a refill?",
+  "use_case": "post-purchase-bfcm",
+  "stage": "core",
+  "intent": "Place the purchase in a larger plan, which often explains timing.",
+  "follow_up_probe": "What would have happened if you had not bought it then?",
+  "bias_note": "Do not invent an occasion for them.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0293",
+  "question": "If this purchase was for work, how did approval, reimbursement, or a company card affect what you bought and when?",
+  "use_case": "post-purchase-bfcm",
+  "stage": "core",
+  "intent": "Catch work-purchase constraints during sales or post-order.",
+  "follow_up_probe": "What would have been different if you were buying only for yourself?",
+  "bias_note": "Do not ask them to break a company policy.",
+  "audience": "B2B"
+ },
+ {
+  "id": "ciq-0294",
+  "question": "Tell me about packing, instructions, or first-use guidance that came with the order, if anything did.",
+  "use_case": "post-purchase-bfcm",
+  "stage": "core",
+  "intent": "See whether the physical or account-side unboxing helped them succeed.",
+  "follow_up_probe": "What was missing that you needed?",
+  "bias_note": "Do not ask for a packaging compliment.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0295",
+  "question": "If you reviewed, rated, or told someone about the purchase, what made you do that, and what did you say?",
+  "use_case": "post-purchase-bfcm",
+  "stage": "core",
+  "intent": "Understand organic word of mouth and review triggers. Do not request a review.",
+  "follow_up_probe": "Who did you tell, if anyone?",
+  "bias_note": "Never ask them to leave a review or a rating as part of this interview.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0296",
+  "question": "How did this experience change how you feel about buying from [brand] next time, if it changed it at all?",
+  "use_case": "post-purchase-bfcm",
+  "stage": "core",
+  "intent": "Measure trust change without forcing a loyalty narrative.",
+  "follow_up_probe": "What moment did the most to change it, or to keep it the same?",
+  "bias_note": "Do not ask if they are now a fan.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0297",
+  "question": "If you used a gift, a code, or store credit, how did that change the trip?",
+  "use_case": "post-purchase-bfcm",
+  "stage": "core",
+  "intent": "See how incentives interact with the real decision.",
+  "follow_up_probe": "Would you have bought the same things without it?",
+  "bias_note": "Do not issue a new code in the interview.",
+  "audience": "B2C"
+ },
+ {
+  "id": "ciq-0298",
+  "question": "Go back to the hesitation moment. What were you looking at, and what were you unsure about?",
+  "use_case": "post-purchase-bfcm",
+  "stage": "probe",
+  "intent": "Slow down the pause before buy or abandon.",
+  "follow_up_probe": "What information would have helped in that exact moment?",
+  "bias_note": "Do not supply the missing information as a sales move.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0299",
+  "question": "If you left a cart, what did you do in the minutes and days after you left?",
+  "use_case": "post-purchase-bfcm",
+  "stage": "probe",
+  "intent": "Track post-abandonment behavior: comparison, delay, a later purchase elsewhere, or a return.",
+  "follow_up_probe": "Did you come back, and what brought you back or kept you away?",
+  "bias_note": "Do not retarget them.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0300",
+  "question": "When the package or access arrived, what was the first thing you checked?",
+  "use_case": "post-purchase-bfcm",
+  "stage": "probe",
+  "intent": "See first-inspection criteria: condition, correctness, a working login, a promised feature.",
+  "follow_up_probe": "What would have been a bad sign?",
+  "bias_note": "Do not tell them what they should have checked.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0301",
+  "question": "You mentioned the total or the offer. How did you decide that the number was acceptable, or not?",
+  "use_case": "post-purchase-bfcm",
+  "stage": "probe",
+  "intent": "Unpack price and promotion reasoning in a post-purchase setting.",
+  "follow_up_probe": "What were you comparing it with?",
+  "bias_note": "Do not justify the price.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0302",
+  "question": "If something was late, wrong, or different than described, walk me through how you found out and what you did.",
+  "use_case": "post-purchase-bfcm",
+  "stage": "probe",
+  "intent": "Get a service-recovery story, or learn that they stayed silent.",
+  "follow_up_probe": "What did you want to happen once you knew?",
+  "bias_note": "Do not process compensation here.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0303",
+  "question": "How did this trip compare with other sale periods or ordinary purchases you have made with [brand] or others?",
+  "use_case": "post-purchase-bfcm",
+  "stage": "probe",
+  "intent": "Put this BFCM or post-purchase event in a personal history.",
+  "follow_up_probe": "What was better or worse than a usual trip?",
+  "bias_note": "Do not name competing retailers.",
+  "audience": "B2C"
+ },
+ {
+  "id": "ciq-0304",
+  "question": "If you were buying this as a gift or for someone else, how did that change what you needed to know or do after the order?",
+  "use_case": "post-purchase-bfcm",
+  "stage": "probe",
+  "intent": "Understand gift and proxy purchases, including returns and surprise constraints.",
+  "follow_up_probe": "What was harder because it was not for you?",
+  "bias_note": "If it was not a gift, move on. Do not force that frame.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0305",
+  "question": "What would 'making this right' have looked like, if something had gone wrong, or did go wrong?",
+  "use_case": "post-purchase-bfcm",
+  "stage": "probe",
+  "intent": "Hear their standard for recovery, which is often more specific than a refund.",
+  "follow_up_probe": "Have you seen a company do that well before? What did they do?",
+  "bias_note": "Do not promise to make it right in this conversation.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0306",
+  "question": "Looking only at the hours after you bought, what communication did you want, and what did you get?",
+  "use_case": "post-purchase-bfcm",
+  "stage": "probe",
+  "intent": "Study confirmation, tracking, and silence in the anxious window after payment.",
+  "follow_up_probe": "What did you go looking for on your own?",
+  "bias_note": "Do not send them a tracking email during the interview.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0307",
+  "question": "If you were shopping with [brand] again after a sale or an order like this, what would need to be true for you to come back?",
+  "use_case": "post-purchase-bfcm",
+  "stage": "wrap-up",
+  "intent": "Close on repurchase conditions rooted in this experience.",
+  "follow_up_probe": "Is there a next occasion already in mind, or not?",
+  "bias_note": "Do not offer a coupon to come back.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0308",
+  "question": "Is there anything about that shopping trip or about what happened after the purchase that I should have asked?",
+  "use_case": "post-purchase-bfcm",
+  "stage": "wrap-up",
+  "intent": "Catch missing moments: payment holds, gift notes, damaged boxes, account mix-ups.",
+  "follow_up_probe": "What else from that period still stands out?",
+  "bias_note": "Do not suggest problems they did not raise.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0309",
+  "question": "What would you tell a friend who was about to buy from [brand] in a similar situation?",
+  "use_case": "post-purchase-bfcm",
+  "stage": "wrap-up",
+  "intent": "Hear peer advice, including cautions.",
+  "follow_up_probe": "What would you tell them to double-check?",
+  "bias_note": "Do not request a public review.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0310",
+  "question": "Looking back, what do you wish you had known before you paid, or before you left the cart?",
+  "use_case": "post-purchase-bfcm",
+  "stage": "wrap-up",
+  "intent": "Surface information and expectation gaps that are still actionable for the next cycle.",
+  "follow_up_probe": "When would that information have helped most?",
+  "bias_note": "Do not use this to close a sale they abandoned.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0311",
+  "question": "To start, tell me how [product] became part of your work or routine, and what you use it for today.",
+  "use_case": "product-market-fit",
+  "stage": "warm-up",
+  "intent": "Establish current use in their words before any fit questions.",
+  "follow_up_probe": "How often does it come up, in your own terms?",
+  "bias_note": "Do not ask if they cannot live without it.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0312",
+  "question": "What job or situation is [product] part of, from your point of view?",
+  "use_case": "product-market-fit",
+  "stage": "warm-up",
+  "intent": "Hear the category and job they actually place it in, which may not match yours.",
+  "follow_up_probe": "What else do you use around that same job?",
+  "bias_note": "Do not correct their category.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0313",
+  "question": "Walk me through a recent time you used [product] for something that mattered.",
+  "use_case": "product-market-fit",
+  "stage": "warm-up",
+  "intent": "Get a high-stakes or typical recent use as a baseline.",
+  "follow_up_probe": "What were you trying to finish?",
+  "bias_note": "Do not cherry-pick a success for them.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0314",
+  "question": "Who else uses [product] with you, or uses what you produce in it?",
+  "use_case": "product-market-fit",
+  "stage": "warm-up",
+  "intent": "Map the social unit of value, which often defines fit more than a single user does.",
+  "follow_up_probe": "What do they rely on you for?",
+  "bias_note": "Do not assume a single-player product.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0315",
+  "question": "How did you first find [product], and what were you looking for at the time?",
+  "use_case": "product-market-fit",
+  "stage": "warm-up",
+  "intent": "Recover the original search context, useful for later fit interpretation.",
+  "follow_up_probe": "What else were you considering then?",
+  "bias_note": "Do not name alternatives.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0316",
+  "question": "If you had to explain [product] to a colleague in a sentence, what would you say it is for?",
+  "use_case": "product-market-fit",
+  "stage": "warm-up",
+  "intent": "Capture positioning language from a user, not from a homepage.",
+  "follow_up_probe": "What would you tell them it is not for?",
+  "bias_note": "Do not ask for a tagline you can publish.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0317",
+  "question": "If you could no longer use [product], how would that affect your work or your day?",
+  "use_case": "product-market-fit",
+  "stage": "core",
+  "intent": "An open form of the disappointment question: learn dependence and substitution without forcing a three-box answer first.",
+  "follow_up_probe": "What would you use instead, if anything?",
+  "bias_note": "Do not prompt them to say they would be very disappointed.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0318",
+  "question": "Some people say they would be very disappointed, somewhat disappointed, or not disappointed if they could no longer use a product. Which of those is closest for you, and what makes that the right description?",
+  "use_case": "product-market-fit",
+  "stage": "core",
+  "intent": "A structured product-market fit question, always paired with an open explanation. Use it as one item in a conversation, not as a score on its own.",
+  "follow_up_probe": "Tell me about a recent time that explains your answer.",
+  "bias_note": "Do not celebrate a 'very disappointed' answer or coach them toward it. This is not a statistic to invent or to generalize from one interview.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0319",
+  "question": "What is the main benefit you get from [product], in your own words?",
+  "use_case": "product-market-fit",
+  "stage": "core",
+  "intent": "Hear primary value without a benefit list to pick from.",
+  "follow_up_probe": "When does that benefit show up most clearly?",
+  "bias_note": "Do not read them your value propositions.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0320",
+  "question": "Tell me about the last time [product] really helped you.",
+  "use_case": "product-market-fit",
+  "stage": "core",
+  "intent": "Get a concrete value incident.",
+  "follow_up_probe": "What would have happened if you had not had it that time?",
+  "bias_note": "If they cannot think of a time, accept that. Do not dig for a compliment.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0321",
+  "question": "What would you use instead if [product] went away, and what would be missing in that substitute?",
+  "use_case": "product-market-fit",
+  "stage": "core",
+  "intent": "Identify the replacement set and the unique gap.",
+  "follow_up_probe": "Have you already used that substitute for some of the same work?",
+  "bias_note": "Do not name substitutes for them.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0322",
+  "question": "Which parts of [product] do you actually use, and which parts do you ignore?",
+  "use_case": "product-market-fit",
+  "stage": "core",
+  "intent": "Distinguish core value from unused surface area, which informs fit and packaging.",
+  "follow_up_probe": "What would break if the parts you use disappeared?",
+  "bias_note": "Do not upsell unused features.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0323",
+  "question": "Who is [product] a particularly good fit for, from what you have seen, and who is it a poor fit for?",
+  "use_case": "product-market-fit",
+  "stage": "core",
+  "intent": "Collect user-generated segmentation and anti-personas.",
+  "follow_up_probe": "Where do you yourself sit on that spectrum?",
+  "bias_note": "Do not confirm their segment with your internal names.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0324",
+  "question": "What almost made you stop using [product] since you started?",
+  "use_case": "product-market-fit",
+  "stage": "core",
+  "intent": "Find fragility in current fit, even among people who still use it.",
+  "follow_up_probe": "What kept you using it?",
+  "bias_note": "Do not turn this into a save conversation.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0325",
+  "question": "How has your use of [product] changed since the first month?",
+  "use_case": "product-market-fit",
+  "stage": "core",
+  "intent": "See whether fit deepened, narrowed, or faded over time.",
+  "follow_up_probe": "What do you use it for now that you did not at the start?",
+  "bias_note": "Do not assume expansion is the healthy pattern.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0326",
+  "question": "What job did you hope [product] would do that it does not really do for you?",
+  "use_case": "product-market-fit",
+  "stage": "core",
+  "intent": "Surface misfit and unmet expectations among current users.",
+  "follow_up_probe": "How do you handle that job instead?",
+  "bias_note": "Do not put that job on a roadmap in the interview.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0327",
+  "question": "When you recommend [product], if you do, what situation do you recommend it for?",
+  "use_case": "product-market-fit",
+  "stage": "core",
+  "intent": "Understand if, when, and for whom they actually recommend it.",
+  "follow_up_probe": "When would you tell someone it is not the right choice?",
+  "bias_note": "Do not ask them to make a public recommendation.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0328",
+  "question": "What has to stay true in your work or life for [product] to keep being useful?",
+  "use_case": "product-market-fit",
+  "stage": "core",
+  "intent": "Find fragile conditions of fit: a role, a volume of work, a teammate, a workflow.",
+  "follow_up_probe": "What change would make it less useful?",
+  "bias_note": "Do not assume fit is permanent.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0329",
+  "question": "How does [product] show up in a team ritual, a report, or a decision, if it does?",
+  "use_case": "product-market-fit",
+  "stage": "core",
+  "intent": "See whether value is personal or institutionalized, a key PMF signal in B2B.",
+  "follow_up_probe": "What would happen to that ritual if it were gone?",
+  "bias_note": "Do not claim it is mission-critical for them.",
+  "audience": "B2B"
+ },
+ {
+  "id": "ciq-0330",
+  "question": "What do you still go elsewhere for, even though you use [product]?",
+  "use_case": "product-market-fit",
+  "stage": "core",
+  "intent": "Map the adjacent jobs that remain outside, which define the edges of fit.",
+  "follow_up_probe": "What would it take for you to bring one of those jobs here?",
+  "bias_note": "Do not pitch an expansion feature.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0331",
+  "question": "Tell me about a time [product] got in the way, or was more work than it was worth.",
+  "use_case": "product-market-fit",
+  "stage": "core",
+  "intent": "Balance the value stories with cost-of-use stories.",
+  "follow_up_probe": "How did you handle that?",
+  "bias_note": "Do not skip this because they seem like a fan.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0332",
+  "question": "If a friend in a similar role asked whether they should start using [product], what would you ask them first?",
+  "use_case": "product-market-fit",
+  "stage": "core",
+  "intent": "Reveal the conditions they think predict fit.",
+  "follow_up_probe": "What answer would make you say it is probably not for them?",
+  "bias_note": "Do not request a referral.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0333",
+  "question": "How do you measure, even informally, whether [product] is still worth it?",
+  "use_case": "product-market-fit",
+  "stage": "core",
+  "intent": "Learn their private success criteria and review cadence.",
+  "follow_up_probe": "When did you last have that kind of check-in with yourself or a team?",
+  "bias_note": "Do not introduce an ROI calculator.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0334",
+  "question": "Where does [product] sit among the other things you use in a normal week? Is it central, occasional, or easy to forget?",
+  "use_case": "product-market-fit",
+  "stage": "core",
+  "intent": "Get a habitual-importance reading in everyday consumer language.",
+  "follow_up_probe": "When do you remember it exists?",
+  "bias_note": "Do not prompt 'daily habit' language.",
+  "audience": "B2C"
+ },
+ {
+  "id": "ciq-0335",
+  "question": "What would a next version of [product] need to do for you to feel it still fits a year from now?",
+  "use_case": "product-market-fit",
+  "stage": "core",
+  "intent": "Hear the maintenance and evolution bar from current users.",
+  "follow_up_probe": "What change would actually put the fit at risk?",
+  "bias_note": "Do not preview the roadmap.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0336",
+  "question": "If the person who brought [product] in left the team, what would happen to its use?",
+  "use_case": "product-market-fit",
+  "stage": "core",
+  "intent": "Test whether fit is champion-dependent.",
+  "follow_up_probe": "Who else could keep it going today?",
+  "bias_note": "Do not ask them to appoint a backup admin in the interview.",
+  "audience": "B2B"
+ },
+ {
+  "id": "ciq-0337",
+  "question": "What surprised you about [product] after you had been using it for a while, in a good way or a bad way?",
+  "use_case": "product-market-fit",
+  "stage": "core",
+  "intent": "Find late discoveries that change perceived fit.",
+  "follow_up_probe": "When did you notice that?",
+  "bias_note": "Do not prompt only for pleasant surprises.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0338",
+  "question": "How would you feel about introducing [product] to a new team or a new part of your life? What would make you hesitate?",
+  "use_case": "product-market-fit",
+  "stage": "core",
+  "intent": "See portability of fit and the conditions they would not stretch it into.",
+  "follow_up_probe": "Where have you already decided not to bring it?",
+  "bias_note": "Do not ask them to expand usage.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0339",
+  "question": "What do people who only tried [product] briefly often miss, from your point of view?",
+  "use_case": "product-market-fit",
+  "stage": "core",
+  "intent": "Hear an experienced user's theory of delayed value or of early misfit.",
+  "follow_up_probe": "How long did it take you to see what you see now?",
+  "bias_note": "Do not claim value appears in a single day, and do not use their timeline as a universal fact.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0340",
+  "question": "If you had to cut half of the products you pay for or rely on, would [product] stay, and what would you weigh?",
+  "use_case": "product-market-fit",
+  "stage": "core",
+  "intent": "Force a relative-priority thought in a concrete way, after you already have use stories.",
+  "follow_up_probe": "What would barely make the cut alongside it, or instead of it?",
+  "bias_note": "Do not turn this into a threat about pricing.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0341",
+  "question": "You described how you would feel if it went away. Walk me through the first week without it.",
+  "use_case": "product-market-fit",
+  "stage": "probe",
+  "intent": "Make the disappointment or indifference concrete and sequential.",
+  "follow_up_probe": "What would break first?",
+  "bias_note": "Do not dramatize the loss for them.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0342",
+  "question": "When you named the main benefit, can you show me that benefit in a specific recent example?",
+  "use_case": "product-market-fit",
+  "stage": "probe",
+  "intent": "Prevent generic benefit language from standing in for evidence.",
+  "follow_up_probe": "What did you do before and after in that example?",
+  "bias_note": "Do not rephrase their benefit into marketing copy and read it back as if they said it.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0343",
+  "question": "If the substitute you mentioned already exists, why is [product] still in the mix?",
+  "use_case": "product-market-fit",
+  "stage": "probe",
+  "intent": "Test uniqueness against a real alternative they already know.",
+  "follow_up_probe": "What would make you move fully to the substitute?",
+  "bias_note": "Do not attack the substitute.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0344",
+  "question": "You mentioned people it is a poor fit for. What goes wrong when those people try it?",
+  "use_case": "product-market-fit",
+  "stage": "probe",
+  "intent": "Turn an anti-persona into observable failure modes.",
+  "follow_up_probe": "Have you seen that happen?",
+  "bias_note": "Do not agree in a way that mocks those users.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0345",
+  "question": "How does [product] change a decision, a deliverable, or a conversation on your team, when it is working?",
+  "use_case": "product-market-fit",
+  "stage": "probe",
+  "intent": "Connect fit to organizational outcomes, not only personal convenience.",
+  "follow_up_probe": "What does the team do differently because it exists?",
+  "bias_note": "Do not invent a productivity statistic.",
+  "audience": "B2B"
+ },
+ {
+  "id": "ciq-0346",
+  "question": "If you were honest about the work it takes to keep getting value from [product], what does that work look like?",
+  "use_case": "product-market-fit",
+  "stage": "probe",
+  "intent": "Account for maintenance, prompting, cleanup, or babysitting that official stories skip.",
+  "follow_up_probe": "What happens if you skip that work?",
+  "bias_note": "Do not call that work trivial.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0347",
+  "question": "What would a skeptic on your team or in your household still say is unproven about [product]?",
+  "use_case": "product-market-fit",
+  "stage": "probe",
+  "intent": "Invite the strongest internal counterargument.",
+  "follow_up_probe": "Which parts of that critique do you agree with?",
+  "bias_note": "Do not refute the skeptic.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0348",
+  "question": "Looking at the last 30 days, how many times did [product] actually matter, and for what?",
+  "use_case": "product-market-fit",
+  "stage": "probe",
+  "intent": "Ground frequency in a recent window rather than a vague 'all the time.'",
+  "follow_up_probe": "Which of those times were routine, and which were unusual?",
+  "bias_note": "Do not treat a low count as a failed interview.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0349",
+  "question": "If [product] were worse at one thing and better at another, which trade would you accept, and which would you not?",
+  "use_case": "product-market-fit",
+  "stage": "probe",
+  "intent": "Reveal the core of fit by forcing a tradeoff.",
+  "follow_up_probe": "Have you already made a trade like that with a past tool?",
+  "bias_note": "Do not propose a specific trade from your roadmap.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0350",
+  "question": "If you could tell the people who build [product] one thing about who it is really for, what would you say?",
+  "use_case": "product-market-fit",
+  "stage": "wrap-up",
+  "intent": "Close with a user-stated positioning insight.",
+  "follow_up_probe": "What do they seem to misunderstand about that?",
+  "bias_note": "Do not ask for a blurb.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0351",
+  "question": "Is there anything about how [product] fits, or does not fit, your work or life that I should have asked?",
+  "use_case": "product-market-fit",
+  "stage": "wrap-up",
+  "intent": "Catch edge uses, seasonal use, or quiet dissatisfaction.",
+  "follow_up_probe": "What else still stands out?",
+  "bias_note": "Do not suggest they might be disappointed.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0352",
+  "question": "What will you use, over the next few months, to decide whether to keep [product] at the center of this job?",
+  "use_case": "product-market-fit",
+  "stage": "wrap-up",
+  "intent": "Learn forward-looking fit criteria.",
+  "follow_up_probe": "What would make you reconsider?",
+  "bias_note": "Do not ask for a renewal commitment.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0353",
+  "question": "If you were describing your relationship with [product] to a peer, what would you say has settled, and what is still in flux?",
+  "use_case": "product-market-fit",
+  "stage": "wrap-up",
+  "intent": "Separate stable fit from experimental use.",
+  "follow_up_probe": "What would make the in-flux part settle?",
+  "bias_note": "Do not force a love-or-hate frame.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0354",
+  "question": "To start, tell me about the last time you had to deal with [problem]. What started it?",
+  "use_case": "concept-testing",
+  "stage": "warm-up",
+  "intent": "Ground a concept test in a real recent problem before any idea is described.",
+  "follow_up_probe": "What were you trying to get done?",
+  "bias_note": "Do not describe the concept until you have heard a real story. Do not show images, mockups, or clickable designs; this is a spoken interview.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0355",
+  "question": "How do you handle [problem] today, including workarounds or ignoring it?",
+  "use_case": "concept-testing",
+  "stage": "warm-up",
+  "intent": "Document the current approach so later reactions to a concept have a baseline.",
+  "follow_up_probe": "What is frustrating or slow about that?",
+  "bias_note": "Do not hint that there is a better way coming.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0356",
+  "question": "Who else is involved when [problem] comes up, and what do they care about?",
+  "use_case": "concept-testing",
+  "stage": "warm-up",
+  "intent": "Map stakeholders who would later have to accept a new approach.",
+  "follow_up_probe": "What would they resist changing?",
+  "bias_note": "Do not assume they can adopt a new idea alone.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0357",
+  "question": "When was the last time you looked for a different way to handle [problem]?",
+  "use_case": "concept-testing",
+  "stage": "warm-up",
+  "intent": "See whether they are already in a search or are settled.",
+  "follow_up_probe": "What did you look at, if you looked?",
+  "bias_note": "If they have not looked, stay with why the current way is good enough.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0358",
+  "question": "What would have to be true for a new approach to [problem] to be worth learning?",
+  "use_case": "concept-testing",
+  "stage": "warm-up",
+  "intent": "Set their switching bar before they hear a pitch.",
+  "follow_up_probe": "What would make you decline even a promising idea?",
+  "bias_note": "Do not start selling the concept here.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0359",
+  "question": "In your own words, how do you explain [problem] to someone who does not do your job?",
+  "use_case": "concept-testing",
+  "stage": "warm-up",
+  "intent": "Capture their language for the problem, which a concept description should later use or respect.",
+  "follow_up_probe": "What do people usually misunderstand about it?",
+  "bias_note": "Do not replace their wording with the concept's branding.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0360",
+  "question": "I am going to describe an idea in a few sentences, without a demo. After you hear it, tell me your first reaction in your own words. Here is the idea: [concept].",
+  "use_case": "concept-testing",
+  "stage": "core",
+  "intent": "Collect an unprompted first reaction to a spoken concept, not to a visual mockup.",
+  "follow_up_probe": "What part of that description stood out first?",
+  "bias_note": "Do not show images, mockups, clickable designs, or video. Do not ask if they love the idea. Keep the description short enough to hold in a voice interview.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0361",
+  "question": "In your own words, what do you think this idea is supposed to help someone do?",
+  "use_case": "concept-testing",
+  "stage": "core",
+  "intent": "Test whether the concept is understandable from a short spoken description.",
+  "follow_up_probe": "Who do you think it is for?",
+  "bias_note": "Do not correct their interpretation until you have heard it fully. This is not a comprehension quiz with a right answer you grade them on.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0362",
+  "question": "How does this idea compare with how you already handle [problem]?",
+  "use_case": "concept-testing",
+  "stage": "core",
+  "intent": "Force a comparison to the current method, not a yes-or-no appeal.",
+  "follow_up_probe": "What would you still need to do the old way?",
+  "bias_note": "Do not claim the idea is simpler than their current way.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0363",
+  "question": "If you tried this, what job would you first use it on, if any?",
+  "use_case": "concept-testing",
+  "stage": "core",
+  "intent": "See whether they can place the concept on a real piece of work.",
+  "follow_up_probe": "What job would you not use it on at first?",
+  "bias_note": "If they would not try it, accept that. Do not assign a pilot.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0364",
+  "question": "What would you need to believe, or to see happen, before you would rely on this for something that matters?",
+  "use_case": "concept-testing",
+  "stage": "core",
+  "intent": "Find the proof bar for a concept, in their context.",
+  "follow_up_probe": "What would be a safe first test, from your point of view?",
+  "bias_note": "Do not offer to build a clickable design in this conversation. These questions are for spoken concept tests, not visual design tests.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0365",
+  "question": "What about this idea is unclear, or easy to misunderstand, from the description you heard?",
+  "use_case": "concept-testing",
+  "stage": "core",
+  "intent": "Catch wording, scope, and mechanism confusion early.",
+  "follow_up_probe": "What question would you want to ask the person who thought of it?",
+  "bias_note": "Do not immediately re-explain and overwrite their confusion.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0366",
+  "question": "What concerns or risks come to mind if you imagine using this in your real situation?",
+  "use_case": "concept-testing",
+  "stage": "core",
+  "intent": "Surface trust, quality, privacy, policy, and social risks.",
+  "follow_up_probe": "Which of those would be a deal-breaker, and which could be worked through?",
+  "bias_note": "Do not dismiss a risk as unlikely.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0367",
+  "question": "Who else would need to agree before this could be used in your world, and what would they worry about?",
+  "use_case": "concept-testing",
+  "stage": "core",
+  "intent": "Map adoption and approval around a concept, not only personal interest.",
+  "follow_up_probe": "How would you explain it to them?",
+  "bias_note": "Do not ask them to sell it for you.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0368",
+  "question": "If this existed tomorrow as described, what would you stop doing, start doing, or keep doing the same?",
+  "use_case": "concept-testing",
+  "stage": "core",
+  "intent": "Translate a reaction into behavioral change, including 'nothing would change.'",
+  "follow_up_probe": "What makes you say that?",
+  "bias_note": "Do not prompt only for things they would start doing.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0369",
+  "question": "What would this have to do better than your current method to be worth switching, even partly?",
+  "use_case": "concept-testing",
+  "stage": "core",
+  "intent": "Define a practical superiority bar.",
+  "follow_up_probe": "What could it do worse and still be acceptable?",
+  "bias_note": "Do not accept 'it sounds useful' as a complete answer; ask for the bar.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0370",
+  "question": "Tell me about a past tool or process you tried that sounded similar. What happened?",
+  "use_case": "concept-testing",
+  "stage": "core",
+  "intent": "Use analog experience to predict reactions and scars.",
+  "follow_up_probe": "What would this idea need to do differently from that past attempt?",
+  "bias_note": "Do not name a competitor as the analog.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0371",
+  "question": "Which parts of the idea feel like they belong together, and which feel bolted on or missing?",
+  "use_case": "concept-testing",
+  "stage": "core",
+  "intent": "Test conceptual coherence and scope from the user's point of view.",
+  "follow_up_probe": "What did you expect to hear that you did not?",
+  "bias_note": "Do not add features live to please them.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0372",
+  "question": "If you had to explain this idea to a colleague after this conversation, what would you say, and what would you be unsure about?",
+  "use_case": "concept-testing",
+  "stage": "core",
+  "intent": "Test memorability and shareability of a spoken concept.",
+  "follow_up_probe": "What do you think you might get wrong in the retelling?",
+  "bias_note": "Do not hand them a script.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0373",
+  "question": "Where would this idea fail in your environment, if it failed?",
+  "use_case": "concept-testing",
+  "stage": "core",
+  "intent": "Invite a concrete failure scenario.",
+  "follow_up_probe": "Have you seen something fail in that way before?",
+  "bias_note": "Do not promise those failure points are already handled.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0374",
+  "question": "How would this idea have to show up in a trial, a review, or a security conversation to be taken seriously at work?",
+  "use_case": "concept-testing",
+  "stage": "core",
+  "intent": "Understand institutional proof needs around a concept.",
+  "follow_up_probe": "What would get it rejected early?",
+  "bias_note": "Do not claim compliance outcomes the concept does not have.",
+  "audience": "B2B"
+ },
+ {
+  "id": "ciq-0375",
+  "question": "If you came across this idea in an ordinary week, what would make you try it, ignore it, or be wary of it?",
+  "use_case": "concept-testing",
+  "stage": "core",
+  "intent": "Place a consumer concept in a busy, low-attention context.",
+  "follow_up_probe": "Where would you need to encounter it for it to make sense?",
+  "bias_note": "Do not describe ads or growth tactics as if they were already running.",
+  "audience": "B2C"
+ },
+ {
+  "id": "ciq-0376",
+  "question": "What would you want to control yourself if you used this, and what would you be willing to hand off?",
+  "use_case": "concept-testing",
+  "stage": "core",
+  "intent": "Find the delegation line around the concept.",
+  "follow_up_probe": "What mistake would make you take control back immediately?",
+  "bias_note": "Do not claim the idea stays under their control if that is unclear.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0377",
+  "question": "How does the way I described this idea match the words you use for [problem], and where does it sound off?",
+  "use_case": "concept-testing",
+  "stage": "core",
+  "intent": "Test language fit between the concept and the user's vocabulary.",
+  "follow_up_probe": "What would you call this, if you had to name it?",
+  "bias_note": "Do not test a brand name as if this were a trademark survey. One alternate name is enough to discuss.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0378",
+  "question": "If this idea were limited or incomplete at first, which part would still need to work for it to be worth trying?",
+  "use_case": "concept-testing",
+  "stage": "core",
+  "intent": "Find the must-have core of a concept versus nice-to-have extensions.",
+  "follow_up_probe": "Which part could wait?",
+  "bias_note": "Do not treat their must-have as a promise.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0379",
+  "question": "What existing habit, tool, or relationship would this idea have to fit into, or replace, to survive?",
+  "use_case": "concept-testing",
+  "stage": "core",
+  "intent": "See ecosystem fit, not only standalone appeal.",
+  "follow_up_probe": "What would be hard to displace?",
+  "bias_note": "Do not attack their current tool.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0380",
+  "question": "How would you judge, after a week or a month of use, whether this idea was working?",
+  "use_case": "concept-testing",
+  "stage": "core",
+  "intent": "Collect success criteria for a future trial, if one ever happens.",
+  "follow_up_probe": "What early sign would tell you it was not working?",
+  "bias_note": "Do not schedule that trial in this interview.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0381",
+  "question": "If I had described this idea badly, what do you think I might have left out that matters in real use?",
+  "use_case": "concept-testing",
+  "stage": "core",
+  "intent": "Invite missing requirements the concept author may have skipped.",
+  "follow_up_probe": "Which of those is easy to miss if you do not do this job?",
+  "bias_note": "Do not pad the concept with every suggestion on the spot.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0382",
+  "question": "What would a skeptical manager or a careful legal or security partner say after hearing the same description?",
+  "use_case": "concept-testing",
+  "stage": "core",
+  "intent": "Bring institutional skepticism into a concept test without those people in the room, clearly as a projection.",
+  "follow_up_probe": "Which of those concerns do you share?",
+  "bias_note": "Mark projected views as theirs-about-others, not as official legal advice.",
+  "audience": "B2B"
+ },
+ {
+  "id": "ciq-0383",
+  "question": "If this idea existed but required a change in how other people work with you, how realistic is that change?",
+  "use_case": "concept-testing",
+  "stage": "core",
+  "intent": "Test social feasibility, a common concept-test blind spot.",
+  "follow_up_probe": "Who would have to change first?",
+  "bias_note": "Do not assume they can mandate a change.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0384",
+  "question": "You said your first reaction was [their words]. What in the description produced that reaction?",
+  "use_case": "concept-testing",
+  "stage": "probe",
+  "intent": "Tie the reaction to specific claims or gaps in the spoken concept.",
+  "follow_up_probe": "If I had left that part out, how would your reaction change?",
+  "bias_note": "Do not re-pitch a warmer version mid-stream unless you are explicitly testing an alternate wording, and say so.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0385",
+  "question": "Walk me through using this idea on the last real instance of [problem] you told me about. Where does it help, and where does it not fit?",
+  "use_case": "concept-testing",
+  "stage": "probe",
+  "intent": "Apply the concept to their earlier critical incident.",
+  "follow_up_probe": "What would you still have to do by hand?",
+  "bias_note": "Do not invent a smoother story than their real instance allows.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0386",
+  "question": "If you would not use this, what kind of person or situation do you think it might be for, if any?",
+  "use_case": "concept-testing",
+  "stage": "probe",
+  "intent": "Collect an anti-persona and a possible-persona from a non-user, without forcing interest.",
+  "follow_up_probe": "What would have to change in your situation for it to become relevant?",
+  "bias_note": "Do not try to convince them they are the target.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0387",
+  "question": "What would make this idea feel untrustworthy, even if it appeared to work once?",
+  "use_case": "concept-testing",
+  "stage": "probe",
+  "intent": "Explore trust beyond first-use success: consistency, privacy, control, explainability.",
+  "follow_up_probe": "Have you lost trust in a similar idea before? What happened?",
+  "bias_note": "Do not guarantee trustworthiness.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0388",
+  "question": "If I described a more limited version, doing only [narrower job], how does that change your reaction?",
+  "use_case": "concept-testing",
+  "stage": "probe",
+  "intent": "Use this only as a clearly marked alternate description, still spoken, still short.",
+  "follow_up_probe": "Which version fits your world better, and why?",
+  "bias_note": "Do not present a long menu of variants in a voice interview; one alternate is enough.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0389",
+  "question": "What would you need to tell someone you work with or live with before you tried this?",
+  "use_case": "concept-testing",
+  "stage": "probe",
+  "intent": "Find social and consent constraints around trying a new approach.",
+  "follow_up_probe": "What would they need to hear to be comfortable?",
+  "bias_note": "Do not ask them to bring that person into a study. You invite your own participants.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0390",
+  "question": "How would this idea change a handoff, a record, or a responsibility on your team, if it worked as described?",
+  "use_case": "concept-testing",
+  "stage": "probe",
+  "intent": "Test organizational side effects of a concept.",
+  "follow_up_probe": "Who might lose a task they currently own, and how would they feel about that?",
+  "bias_note": "Do not treat job-change anxiety as irrational.",
+  "audience": "B2B"
+ },
+ {
+  "id": "ciq-0391",
+  "question": "What did you assume I meant, even though I did not actually say it?",
+  "use_case": "concept-testing",
+  "stage": "probe",
+  "intent": "Reveal hidden assumptions people fill in when they hear a short concept.",
+  "follow_up_probe": "Which of those assumptions would change your interest if they were wrong?",
+  "bias_note": "Do not confirm assumptions as facts if they are not part of the idea.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0392",
+  "question": "If this idea existed as a conversation you could have by voice, rather than as a form to fill in, how would that change whether you would try it?",
+  "use_case": "concept-testing",
+  "stage": "probe",
+  "intent": "Useful when the concept is itself an interview or research interaction. Stay neutral; do not pitch a vendor.",
+  "follow_up_probe": "When would a spoken conversation be worse than a form, for this job?",
+  "bias_note": "Do not name a product as the only way to do it, and do not claim chat or video modes.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0393",
+  "question": "After sitting with this idea for a few minutes, what is your most honest summary of whether it belongs in your world?",
+  "use_case": "concept-testing",
+  "stage": "wrap-up",
+  "intent": "Get a closing judgment after they have thought, not only the first reaction.",
+  "follow_up_probe": "What would you want to think about more before deciding?",
+  "bias_note": "Do not ask them to sign up for a waitlist in the wrap-up unless that was a pre-agreed, separate step.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0394",
+  "question": "Is there anything about the idea, or about [problem], that I should have asked or described more clearly?",
+  "use_case": "concept-testing",
+  "stage": "wrap-up",
+  "intent": "Catch missing concept details and missed problem context.",
+  "follow_up_probe": "What still feels unfinished in this conversation?",
+  "bias_note": "Do not add a late pitch.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0395",
+  "question": "What should the people developing this idea be careful not to get wrong?",
+  "use_case": "concept-testing",
+  "stage": "wrap-up",
+  "intent": "Collect a caution from a potential user or non-user.",
+  "follow_up_probe": "What do teams usually get wrong when they try to solve [problem]?",
+  "bias_note": "Do not promise they will get it right.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0396",
+  "question": "If we talk again after you have had more time to think, what will you have wanted to test or ask by then?",
+  "use_case": "concept-testing",
+  "stage": "wrap-up",
+  "intent": "Leave with their own next questions, which often reveal unresolved doubts.",
+  "follow_up_probe": "What would you look up, or whom would you ask?",
+  "bias_note": "Do not assign homework or a diary study unless that is a separate, consented study.",
+  "audience": "both"
+ },
+ {
+  "id": "ciq-0397",
+  "question": "To start, tell me about your role in buying or choosing tools like [category] on your team.",
+  "use_case": "b2b-buying",
+  "stage": "warm-up",
+  "intent": "Establish their place in the buying system: user, champion, approver, or influencer.",
+  "follow_up_probe": "What parts of the process do you own, and what do you only advise on?",
+  "bias_note": "Do not assume they are the economic buyer.",
+  "audience": "B2B"
+ },
+ {
+  "id": "ciq-0398",
+  "question": "Walk me through how a tool typically gets from a first look to actually being used on your team.",
+  "use_case": "b2b-buying",
+  "stage": "warm-up",
+  "intent": "Get the standard buying path before this specific deal.",
+  "follow_up_probe": "Where does that path usually stall?",
+  "bias_note": "Do not assume a formal procurement process.",
+  "audience": "B2B"
+ },
+ {
+  "id": "ciq-0399",
+  "question": "When was the last time your team bought, replaced, or decided not to buy something in this area?",
+  "use_case": "b2b-buying",
+  "stage": "warm-up",
+  "intent": "Anchor later questions in a recent real cycle.",
+  "follow_up_probe": "What started that cycle?",
+  "bias_note": "Do not turn this into a pitch for [product].",
+  "audience": "B2B"
+ },
+ {
+  "id": "ciq-0400",
+  "question": "Who usually has to say yes before a tool can be adopted, and who can say no?",
+  "use_case": "b2b-buying",
+  "stage": "warm-up",
+  "intent": "Map formal and informal power early.",
+  "follow_up_probe": "Has that list changed recently?",
+  "bias_note": "Do not ask for a personal introduction to those people in this interview.",
+  "audience": "B2B"
+ }
+]

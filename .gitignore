@@ -1,0 +1,25 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.streamlit/secrets.toml
+.hackathon/
+submission/.demo-work/
+*.egg-info/
+.DS_Store
+Thumbs.db
+# local debug scripts (one once held a key) and local logs
+scripts/_*.py
+demo_data/*.log
+# legacy shared corrections file: corrections now live in the per-session ledger
+demo_data/corrections.json
+# dossier zip
+SignalSift_Kiro_Dossier/.zip
+
+# judge and event research stays local
+SignalSift_Kiro_Dossier/
+docs/dossier/0*.md
+

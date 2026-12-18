@@ -1,0 +1,282 @@
+{
+  "corpus_label": "Demo corpus: 8 interviews reconstructed from public founder posts about investor updates (answers excerpted from the cited public sources; interviewer questions written by us; one turn deliberately contains PII to show local scrubbing). Not live interviews.",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "text": "Seed-stage founders spend more than 2 hours a month writing investor updates.",
+      "keywords": [
+        "spend",
+        "hours",
+        "writing",
+        "investor",
+        "update",
+        "prepare",
+        "preparing",
+        "time"
+      ],
+      "support_cues": [
+        "spend (about )?\\d+ (hours?|hrs?)",
+        "\\b(3|4|5|three|four|five) hours\\b",
+        "whole sunday",
+        "hours each month",
+        "hours preparing",
+        "most of an afternoon"
+      ],
+      "contradiction_cues": [
+        "\\b(15-20|15–20|30|40)\\s*minutes\\b",
+        "\\b(one|1)\\s*hour or less\\b",
+        "\\bno more than an hour\\b",
+        "\\b20 minute test\\b",
+        "\\bforty minutes\\b"
+      ],
+      "labels": [
+        [
+          "H1",
+          "Seed-stage founders spend more than 2 hours a month writing investor updates."
+        ]
+      ]
+    },
+    {
+      "id": "H2",
+      "text": "Founders would pay for a tool that writes investor updates for them.",
+      "keywords": [
+        "pay",
+        "tool",
+        "writes",
+        "writing",
+        "investor",
+        "updates",
+        "price",
+        "subscription"
+      ],
+      "support_cues": [
+        "would (probably |definitely |totally )?pay",
+        "i'?d (probably |definitely |totally )?pay",
+        "pay for (a|that|it|something)"
+      ],
+      "contradiction_cues": [
+        "(wouldn'?t|would not|won'?t|don'?t|not) pay",
+        "not pay for",
+        "another subscription",
+        "last thing i need"
+      ],
+      "labels": []
+    },
+    {
+      "id": "H3",
+      "text": "Founders waste time pulling metrics from scattered tools before they can write the update.",
+      "keywords": [
+        "waste",
+        "time",
+        "pull",
+        "metrics",
+        "scattered",
+        "tools",
+        "data",
+        "numbers",
+        "aggregate",
+        "dashboard",
+        "spreadsheet"
+      ],
+      "support_cues": [
+        "pull(ing)? .{0,25}(metrics|numbers|data)",
+        "aggregat",
+        "export",
+        "three different dashboard",
+        "reconcil",
+        "scattered",
+        "copy them into a spreadsheet"
+      ],
+      "contradiction_cues": [
+        "automatically ports",
+        "already (has|have) most of the formulas",
+        "in one place",
+        "takes (me )?(5|10) minutes to pull"
+      ],
+      "labels": []
+    },
+    {
+      "id": "H4",
+      "text": "Founders would send updates more often if drafting them were faster.",
+      "keywords": [
+        "send",
+        "often",
+        "faster",
+        "draft",
+        "drafting",
+        "cadence",
+        "frequency",
+        "monthly",
+        "quarterly"
+      ],
+      "support_cues": [
+        "send (it |them |updates )?more often",
+        "more frequent",
+        "if (it|drafting) (were|was) faster",
+        "if a tool (cut|saved)"
+      ],
+      "contradiction_cues": [
+        "not (about )?speed",
+        "isn'?t why i send",
+        "even if",
+        "nothing to report",
+        "no news",
+        "regardless of performance",
+        "still send it quarterly",
+        "speed changes the cadence",
+        "wouldn'?t change how often",
+        "don'?t send extra"
+      ],
+      "labels": []
+    }
+  ],
+  "interviews": [
+    {
+      "id": "I1",
+      "person": "P1 · Maya (pseudonym)",
+      "title": "Bootstrapped SaaS founder, 3 years, ~40 angel investors",
+      "segment": "bootstrapped SaaS",
+      "provenance": "reconstructed",
+      "provenance_label": "Reconstructed from public posts — not a live interview",
+      "source_urls": [
+        "https://mail.bigdeskenergy.com/p/monthly-investor-updates-2026",
+        "https://mail.bigdeskenergy.com/p/monthly-investor-updates"
+      ],
+      "sources": [
+        "bigdesk2026",
+        "bigdesk2025"
+      ],
+      "text": "Title: Bootstrapped SaaS founder, 3 years, ~40 angel investors\nPerson: P1 · Maya (pseudonym)\nSegment: bootstrapped SaaS\nProvenance: Reconstructed from public posts — NOT a live interview\nSources: https://mail.bigdeskenergy.com/p/monthly-investor-updates-2026 ; https://mail.bigdeskenergy.com/p/monthly-investor-updates\nConsent: Public posts only; no usernames stored; answers excerpted and lightly bridged.\n\nInterviewer: Thanks for making time. Walk me through the last investor update you sent — what did you actually do, start to finish?\nParticipant: I've sent an update every month for forty-something months, even when there was no news. Most months I block a Tuesday morning, export the numbers from three dashboards into one spreadsheet, and then write the update. I probably spend about 3 hours each month preparing it.\nInterviewer: What makes it take that long?\nParticipant: It requires a decent amount of time and effort to aggregate all of the data and contextualize everything occurring within the business. It's not a requirement from our investors, and there are no real consequences if I were to choose not to continue creating these. I truly believe it's one of the most valuable exercises I do.\nInterviewer: If a tool drafted the whole update from your metrics, would you pay for it?\nParticipant: That sounds amazing, I'd totally use it. I'd probably pay for something like that.\nInterviewer: What did you do the last time the numbers didn't line up?\nParticipant: Last month I spent an afternoon reconciling two revenue figures before I could send anything. I ended up building a small checklist in Notion so I don't forget a step.\nInterviewer: Most founders hate writing these and would pay to never do it again — that's true for you too, right?\nParticipant: I don't hate it, actually. It's a useful forcing function to step back and look at the business.\n"
+    },
+    {
+      "id": "I2",
+      "person": "P2 · Daniel (pseudonym)",
+      "title": "Seed-stage B2B AI startup, raised $2.1M, 14 angels + 1 fund",
+      "segment": "seed-stage B2B",
+      "provenance": "reconstructed",
+      "provenance_label": "Reconstructed from public posts — not a live interview",
+      "source_urls": [
+        "https://www.linkedin.com/pulse/10-hacks-have-happier-investors-jason-m-lemkin",
+        "https://www.foundersarx.com/guide/articles/monthly-investor-update-structure"
+      ],
+      "sources": [
+        "lemkin",
+        "arx"
+      ],
+      "text": "Title: Seed-stage B2B AI startup, raised $2.1M, 14 angels + 1 fund\nPerson: P2 · Daniel (pseudonym)\nSegment: seed-stage B2B\nProvenance: Reconstructed from public posts — NOT a live interview\nSources: https://www.linkedin.com/pulse/10-hacks-have-happier-investors-jason-m-lemkin ; https://www.foundersarx.com/guide/articles/monthly-investor-update-structure\nConsent: Public posts only; no usernames stored; answers excerpted and lightly bridged.\n\nInterviewer: Tell me about the last time you sent an investor update.\nParticipant: I pull the MRR, cash burn and NPS numbers from Stripe and a spreadsheet on the second business day of the month. A quick month-end update shouldn't take longer than 15-20 minutes to assemble, so I keep the format to a few bullets and one chart.\nInterviewer: Pulling those numbers from different tools is a real pain, right?\nParticipant: Honestly, it's not that bad — I have a spreadsheet that already has most of the formulas.\nInterviewer: Would you pay a small monthly fee for a tool that wrote the draft for you?\nParticipant: I'd probably pay a small monthly fee if it saved me the drafting time.\nInterviewer: When did you last change the format or content of your update?\nParticipant: Last quarter I added a hiring section after two investors asked for it. I don't send extra updates between months; I wait until the first week of the next month.\nInterviewer: How do you decide what goes in the update, and do you think founders would send more updates if it were faster?\nParticipant: I include wins, misses, cash and asks. And yes, if it were faster, I'd probably send more often, maybe weekly.\n"
+    },
+    {
+      "id": "I3",
+      "person": "P3 · Amina (pseudonym)",
+      "title": "Bootstrapped agency founder, 12-person studio, 2 advisors + 1 angel",
+      "segment": "agency / studio",
+      "provenance": "reconstructed",
+      "provenance_label": "Reconstructed from public posts — not a live interview",
+      "source_urls": [
+        "https://visible.vc/case-studies/laurel-hess-monthly-updates/",
+        "https://www.hustlefund.vc/post/angel-squad-investor-updates-the-one-thing-most-founders-skip-and-why-thats-a-huge-mistake"
+      ],
+      "sources": [
+        "visible",
+        "hustlefund"
+      ],
+      "text": "Title: Bootstrapped agency founder, 12-person studio, 2 advisors + 1 angel\nPerson: P3 · Amina (pseudonym)\nSegment: agency / studio\nProvenance: Reconstructed from public posts — NOT a live interview\nSources: https://visible.vc/case-studies/laurel-hess-monthly-updates/ ; https://www.hustlefund.vc/post/angel-squad-investor-updates-the-one-thing-most-founders-skip-and-why-thats-a-huge-mistake\nConsent: Public posts only; no usernames stored; answers excerpted and lightly bridged.\n\nInterviewer: Walk me through the last investor update you wrote.\nParticipant: I usually spend about 40 minutes pulling the key numbers from my account manager's spreadsheet. Then I write the update in Gmail from a template I built in Notion, and I send it to two advisors and one angel investor.\nInterviewer: Who else is involved when you put it together?\nParticipant: My account manager sends me the numbers, and I paste them into the template. I send it quarterly, not monthly, because my studio is small and 40 minutes is enough.\nInterviewer: You must hate writing these, right?\nParticipant: I don't hate it, actually. It's a useful forcing function to step back and look at the business.\nInterviewer: We're building a tool that drafts investor updates from your accounting data — would you use it?\nParticipant: That sounds amazing. I'd definitely try it if it worked with my spreadsheet.\nInterviewer: What did you do the last time a number was wrong in an update?\nParticipant: Last quarter I had to resend the update after I spotted a wrong revenue figure. I now double-check the spreadsheet the day before.\n"
+    },
+    {
+      "id": "I4",
+      "person": "P4 · Tomas (pseudonym)",
+      "title": "Bootstrapped micro-SaaS founder, 6 angel investors",
+      "segment": "bootstrapped SaaS",
+      "provenance": "reconstructed",
+      "provenance_label": "Reconstructed from public posts — not a live interview",
+      "source_urls": [
+        "https://mail.bigdeskenergy.com/p/monthly-investor-updates",
+        "https://www.foundersarx.com/guide/articles/monthly-investor-update-structure"
+      ],
+      "sources": [
+        "bigdesk2025",
+        "arx"
+      ],
+      "text": "Title: Bootstrapped micro-SaaS founder, 6 angel investors\nPerson: P4 · Tomas (pseudonym)\nSegment: bootstrapped SaaS\nProvenance: Reconstructed from public posts — NOT a live interview\nSources: https://mail.bigdeskenergy.com/p/monthly-investor-updates ; https://www.foundersarx.com/guide/articles/monthly-investor-update-structure\nConsent: Public posts only; no usernames stored; answers excerpted and lightly bridged.\n\nInterviewer: How did you put together last month's update?\nParticipant: Last month I spent about 5 hours preparing it. I pull numbers from three different dashboards, copy them into a spreadsheet, then write the update in Notion. I've done it that way every month for two years.\nInterviewer: If a tool pulled your metrics and drafted the update for you, would you use it?\nParticipant: Sounds amazing — I'd definitely try that. I think a lot of founders would pay for it.\nInterviewer: Tell me about the last time you sent an update later than planned, or skipped one.\nParticipant: I skipped one month in the spring because I didn't have anything new to report and I didn't want to send a boring update. Writing speed isn't why I send them; I send quarterly-ish when there's something worth saying.\nInterviewer: Our tool would auto-generate the update from your Stripe and Notion data and send it in one click — would you use it?\nParticipant: I'd probably try it, sure. It sounds useful.\nInterviewer: Tell me about the last time someone replied to one of your updates.\nParticipant: One investor introduced me to a potential customer after my January update. That's why I keep sending them even though the writing is painful.\n"
+    },
+    {
+      "id": "I5",
+      "person": "P5 · Priya (pseudonym)",
+      "title": "Seed-stage B2B fintech, raised $3M, 9 investors",
+      "segment": "seed-stage B2B",
+      "provenance": "reconstructed",
+      "provenance_label": "Reconstructed from public posts — not a live interview",
+      "source_urls": [
+        "https://mail.bigdeskenergy.com/p/monthly-investor-updates-2026",
+        "https://www.hustlefund.vc/post/angel-squad-investor-updates-the-one-thing-most-founders-skip-and-why-thats-a-huge-mistake"
+      ],
+      "sources": [
+        "bigdesk2026",
+        "hustlefund"
+      ],
+      "text": "Title: Seed-stage B2B fintech, raised $3M, 9 investors\nPerson: P5 · Priya (pseudonym)\nSegment: seed-stage B2B\nProvenance: Reconstructed from public posts — NOT a live interview\nSources: https://mail.bigdeskenergy.com/p/monthly-investor-updates-2026 ; https://www.hustlefund.vc/post/angel-squad-investor-updates-the-one-thing-most-founders-skip-and-why-thats-a-huge-mistake\nConsent: Public posts only; no usernames stored; answers excerpted and lightly bridged.\n\nInterviewer: Walk me through the last update you sent.\nParticipant: I usually spend about 3 hours each month preparing it. I block a recurring 90-minute slot near the end of the month. I keep a running note of customer wins and product changes during the month so I'm editing a record instead of searching my memory.\nInterviewer: Where do the numbers come from?\nParticipant: We pull the numbers from Stripe, QuickBooks and our product dashboard. Last month I spent 45 minutes reconciling the revenue figure with my accountant.\nInterviewer: You'd pay a few hundred dollars a month for something that did all of this for you, wouldn't you?\nParticipant: No, I wouldn't pay for that. We already have an accountant and a template; the last thing I need is another subscription.\nInterviewer: How do you decide when to send the update?\nParticipant: Monthly updates continue regardless of performance, good news or bad news, it all gets shared. Last month we had a bad month and I still sent it on the second business day.\nInterviewer: Have you ever built your own system for this?\nParticipant: Yes, I built a Notion template with our metrics so I don't have to gather things twice.\n"
+    },
+    {
+      "id": "I6",
+      "person": "P6 · Sam (pseudonym)",
+      "title": "Content agency founder, 8 people, 3 investors + 2 advisors",
+      "segment": "agency / studio",
+      "provenance": "reconstructed",
+      "provenance_label": "Reconstructed from public posts — not a live interview",
+      "source_urls": [
+        "https://www.linkedin.com/posts/spencer-jones-5a008672_this-is-a-simple-but-wildly-powerful-tactic-activity-7225110995264749568-D9_T",
+        "https://visible.vc/case-studies/laurel-hess-monthly-updates/"
+      ],
+      "sources": [
+        "spencer",
+        "visible"
+      ],
+      "text": "Title: Content agency founder, 8 people, 3 investors + 2 advisors\nPerson: P6 · Sam (pseudonym)\nSegment: agency / studio\nProvenance: Reconstructed from public posts — NOT a live interview\nSources: https://www.linkedin.com/posts/spencer-jones-5a008672_this-is-a-simple-but-wildly-powerful-tactic-activity-7225110995264749568-D9_T ; https://visible.vc/case-studies/laurel-hess-monthly-updates/\nConsent: Public posts only; no usernames stored; answers excerpted and lightly bridged.\n\nInterviewer: How long did last month's update take?\nParticipant: It takes 30 minutes to write and then I click one button to send it to everyone on the list. I've been doing that consistently for three years. I use Visible to manage my updates, and it automatically ports in the numbers I need for my charts each month so all I have to do is replicate the previous month's email.\nInterviewer: What do you get back from sending it?\nParticipant: I can get a very thoughtful email out in one hour or less, and it gives me so much more in return: intros to potential investors and advice on strategy.\nInterviewer: So you'd recommend a tool that writes it for you?\nParticipant: Definitely, I'd tell any founder to try something like that.\nInterviewer: If it took five minutes, would you send it weekly instead of monthly?\nParticipant: I don't think so. This takes 30 minutes to write, and the cadence works for my investors; making it faster wouldn't change how often I send it.\nInterviewer: Tell me about the last time you changed your update template.\nParticipant: About a year ago I switched from a Google Doc to Visible because copying numbers into charts manually was taking too long.\n"
+    },
+    {
+      "id": "I7",
+      "person": "P7 · Jonas (pseudonym)",
+      "title": "Solo founder, pre-launch, 3 angel investors",
+      "segment": "bootstrapped SaaS",
+      "provenance": "reconstructed",
+      "provenance_label": "Reconstructed from public posts — not a live interview",
+      "source_urls": [
+        "https://mail.bigdeskenergy.com/p/monthly-investor-updates",
+        "https://www.hustlefund.vc/post/angel-squad-investor-updates-the-one-thing-most-founders-skip-and-why-thats-a-huge-mistake"
+      ],
+      "sources": [
+        "bigdesk2025",
+        "hustlefund"
+      ],
+      "text": "Title: Solo founder, pre-launch, 3 angel investors\nPerson: P7 · Jonas (pseudonym)\nSegment: bootstrapped SaaS\nProvenance: Reconstructed from public posts — NOT a live interview\nSources: https://mail.bigdeskenergy.com/p/monthly-investor-updates ; https://www.hustlefund.vc/post/angel-squad-investor-updates-the-one-thing-most-founders-skip-and-why-thats-a-huge-mistake\nConsent: Public posts only; no usernames stored; answers excerpted and lightly bridged.\n\nInterviewer: Tell me about the last update you sent.\nParticipant: Last quarter I spent a whole Sunday afternoon, probably five hours, pulling metrics from Stripe, Excel and a Google Doc. Then I built a deck in Google Slides because I don't have a proper template. I keep telling myself I'll build one but I never do.\nInterviewer: What would have to change for you to send updates more often?\nParticipant: Honestly, not speed. I only send when I have something worth reporting; there's no point sending an update with nothing to report. Last year I had time to send monthly and I still skipped two months because there was nothing to report.\nInterviewer: Would you pay for a tool that does the whole thing for you?\nParticipant: I'd love that. If a tool existed that did it for me, I'd pay for it tomorrow.\nInterviewer: You must hate writing updates, right?\nParticipant: Yeah, I hate it, it's such a waste of time.\nInterviewer: Who else would you ask before paying for something like that?\nParticipant: My co-founder, but honestly we already pay for too many tools. I wouldn't pay for an update writer unless it replaced our bookkeeper.\n"
+    },
+    {
+      "id": "I8",
+      "person": "P8 · Elena (pseudonym)",
+      "title": "Seed-stage marketplace, raised $4M, 11 investors",
+      "segment": "seed-stage B2B",
+      "provenance": "reconstructed",
+      "provenance_label": "Reconstructed from public posts — not a live interview",
+      "source_urls": [
+        "https://mail.bigdeskenergy.com/p/monthly-investor-updates-2026",
+        "https://www.linkedin.com/pulse/10-hacks-have-happier-investors-jason-m-lemkin",
+        "https://visible.vc/case-studies/laurel-hess-monthly-updates/"
+      ],
+      "sources": [
+        "bigdesk2026",
+        "lemkin",
+        "visible"
+      ],
+      "text": "Title: Seed-stage marketplace, raised $4M, 11 investors\nPerson: P8 · Elena (pseudonym)\nSegment: seed-stage B2B\nProvenance: Reconstructed from public posts — NOT a live interview\nSources: https://mail.bigdeskenergy.com/p/monthly-investor-updates-2026 ; https://www.linkedin.com/pulse/10-hacks-have-happier-investors-jason-m-lemkin ; https://visible.vc/case-studies/laurel-hess-monthly-updates/\nConsent: Public posts only; no usernames stored; answers excerpted and lightly bridged.\n\nInterviewer: Walk me through last month's update process.\nParticipant: Last month I spent about 3 hours preparing it. Most of that time went into aggregating data from our payment provider, our analytics dashboard and the CRM, then writing it. You can reach me at elena@northstar-marketplace.example or +1 415 555 0132 if you want the checklist.\nInterviewer: Did anything about your last update cost you money?\nParticipant: We pay an accountant about $200 a month to prepare the monthly financial package I paste into the update. I also built a template in Notion and I've been using it for a year.\nInterviewer: If a tool cut that from three hours to ten minutes, you'd pay for it, wouldn't you?\nParticipant: That sounds amazing and I'd definitely use it. I'd probably pay for something like that.\nInterviewer: How often would you send updates if it were faster?\nParticipant: I don't think speed changes the cadence. I send monthly because investors expect it. Last month I had a slow month and I still sent it on the second business day.\nInterviewer: What metrics do you include, and how do you decide what to leave out?\nParticipant: I include MRR, cash burn, runway and one customer win. I leave out anything I can't explain in one sentence, because investors skim it.\n"
+    }
+  ],
+  "sources": {
+    "bigdesk2026": "https://mail.bigdeskenergy.com/p/monthly-investor-updates-2026",
+    "bigdesk2025": "https://mail.bigdeskenergy.com/p/monthly-investor-updates",
+    "lemkin": "https://www.linkedin.com/pulse/10-hacks-have-happier-investors-jason-m-lemkin",
+    "arx": "https://www.foundersarx.com/guide/articles/monthly-investor-update-structure",
+    "visible": "https://visible.vc/case-studies/laurel-hess-monthly-updates/",
+    "spencer": "https://www.linkedin.com/posts/spencer-jones-5a008672_this-is-a-simple-but-wildly-powerful-tactic-activity-7225110995264749568-D9_T",
+    "hustlefund": "https://www.hustlefund.vc/post/angel-squad-investor-updates-the-one-thing-most-founders-skip-and-why-thats-a-huge-mistake"
+  }
+}

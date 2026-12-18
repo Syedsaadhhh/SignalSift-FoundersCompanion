@@ -1,0 +1,396 @@
+{
+ "meta": {
+  "rubric": {
+   "OK": "One neutral question about the participant's real past behaviour, present workflow or opinion; no implied answer.",
+   "LEADING": "Presupposes the answer, puts words in the participant's mouth, or is a tag question ('...right?', 'wouldn't you?').",
+   "HYPOTHETICAL": "Asks the participant to predict what they would do/use/pay in an imagined future scenario.",
+   "PITCH": "Interviewer pitches or describes their own product/idea and asks for a reaction.",
+   "MULTI-PART": "Two or more distinct questions/topics in one turn."
+  },
+  "hf_source": "narekvardanyan/customer-interview-questions (CC-BY-4.0), deterministic every-20th-row sample: rows 3, 23, ..., 383 of train (20 questions).",
+  "demo_source": "20 interviewer questions from demo corpus interviews I1, I2, I6, I7 (all 5 questions each).",
+  "labelled_by": "SignalSift team, before running the classifier on the HF sample.",
+  "count": 40,
+  "label_counts": {
+   "OK": 24,
+   "MULTI-PART": 3,
+   "HYPOTHETICAL": 9,
+   "LEADING": 4
+  },
+  "label_counts_by_source": {
+   "hf": {
+    "OK": 15,
+    "MULTI-PART": 2,
+    "HYPOTHETICAL": 3
+   },
+   "demo": {
+    "OK": 9,
+    "HYPOTHETICAL": 6,
+    "LEADING": 4,
+    "MULTI-PART": 1
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "HF01",
+   "source": "hf",
+   "hf_id": "ciq-0004",
+   "text": "When you first signed up for [product], what problem were you trying to solve?",
+   "label": "OK",
+   "why": "Open past-behaviour question about the problem at signup.",
+   "bias_note": "Do not ask why they chose this product over better options."
+  },
+  {
+   "id": "HF02",
+   "source": "hf",
+   "hf_id": "ciq-0024",
+   "text": "Tell me about the last time [product] really helped you, if there was one, before you left.",
+   "label": "OK",
+   "why": "Asks for a real past instance; 'if there was one' avoids forcing a positive answer.",
+   "bias_note": "Do not force a success story if they say there was not one."
+  },
+  {
+   "id": "HF03",
+   "source": "hf",
+   "hf_id": "ciq-0044",
+   "text": "When you used [product] less and less, what filled that time or that job instead?",
+   "label": "OK",
+   "why": "Asks what actually replaced the product in a real past period.",
+   "bias_note": "Do not assume they had already picked a new product."
+  },
+  {
+   "id": "HF04",
+   "source": "hf",
+   "hf_id": "ciq-0064",
+   "text": "What information was hard to find or hard to compare while you were deciding?",
+   "label": "OK",
+   "why": "Asks about a real past decision; does not suggest which information was hard.",
+   "bias_note": "Avoid asking if the website was confusing."
+  },
+  {
+   "id": "HF05",
+   "source": "hf",
+   "hf_id": "ciq-0084",
+   "text": "Looking back, what information did you trust the most, and what did you discount?",
+   "label": "MULTI-PART",
+   "why": "Two distinct asks in one turn: what they trusted most + what they discounted.",
+   "bias_note": "Do not push them to endorse a case study or review."
+  },
+  {
+   "id": "HF06",
+   "source": "hf",
+   "hf_id": "ciq-0104",
+   "text": "What setup or information did you have to gather before you could do anything useful?",
+   "label": "OK",
+   "why": "Real past setup behaviour; neutral.",
+   "bias_note": "Do not call the setup lightweight or simple."
+  },
+  {
+   "id": "HF07",
+   "source": "hf",
+   "hf_id": "ciq-0124",
+   "text": "When you say you got stuck, what did you believe the product was asking you to do at that point?",
+   "label": "OK",
+   "why": "Asks about a specific past moment and their belief at that time.",
+   "bias_note": "Do not tell them what the screen was actually asking."
+  },
+  {
+   "id": "HF08",
+   "source": "hf",
+   "hf_id": "ciq-0144",
+   "text": "If you have tried [feature], walk me through what happened the first time.",
+   "label": "OK",
+   "why": "Screening conditional ('if you have tried') about a real past first use, not an imagined future.",
+   "bias_note": "Do not ask if they loved it."
+  },
+  {
+   "id": "HF09",
+   "source": "hf",
+   "hf_id": "ciq-0164",
+   "text": "If [feature] changes a report, a handoff, or a record someone else uses, how does that affect your willingness to try it?",
+   "label": "HYPOTHETICAL",
+   "why": "Asks how a hypothetical future change to a feature would affect willingness to try it.",
+   "bias_note": "Do not minimize downstream impact."
+  },
+  {
+   "id": "HF10",
+   "source": "hf",
+   "hf_id": "ciq-0184",
+   "text": "How do you usually decide whether a tool or service is worth what it costs?",
+   "label": "OK",
+   "why": "Asks about their usual real decision process.",
+   "bias_note": "Do not introduce a pricing model for them to react to yet."
+  },
+  {
+   "id": "HF11",
+   "source": "hf",
+   "hf_id": "ciq-0204",
+   "text": "If you asked for a quote, a discount, or a custom plan, what were you trying to solve?",
+   "label": "OK",
+   "why": "Asks about a real past quote/discount request and the underlying problem.",
+   "bias_note": "Do not negotiate in this interview."
+  },
+  {
+   "id": "HF12",
+   "source": "hf",
+   "hf_id": "ciq-0224",
+   "text": "In your own words, what does a good day look like when [job] is going well?",
+   "label": "OK",
+   "why": "Asks them to describe a real good day in their own words.",
+   "bias_note": "Do not recast their words as a job story for them."
+  },
+  {
+   "id": "HF13",
+   "source": "hf",
+   "hf_id": "ciq-0244",
+   "text": "What do you produce at the end of [job], and who uses that output?",
+   "label": "MULTI-PART",
+   "why": "Two distinct asks: what they produce + who uses the output.",
+   "bias_note": "Do not redesign the output for them."
+  },
+  {
+   "id": "HF14",
+   "source": "hf",
+   "hf_id": "ciq-0264",
+   "text": "If you could change only one thing about how [job] works in your world, not only in a tool, what would it be?",
+   "label": "HYPOTHETICAL",
+   "why": "Counterfactual wish: 'If you could change only one thing... what would it be?'",
+   "bias_note": "Do not reduce their answer to a feature request."
+  },
+  {
+   "id": "HF15",
+   "source": "hf",
+   "hf_id": "ciq-0284",
+   "text": "How did messages, emails, or reminders during the sale or after the order affect what you did, if at all?",
+   "label": "OK",
+   "why": "Asks about real past messages/reminders with 'if at all'.",
+   "bias_note": "Do not ask them to subscribe to anything."
+  },
+  {
+   "id": "HF16",
+   "source": "hf",
+   "hf_id": "ciq-0304",
+   "text": "If you were buying this as a gift or for someone else, how did that change what you needed to know or do after the order?",
+   "label": "OK",
+   "why": "Screening conditional ('if you were buying this as a gift') about a real past purchase's aftermath.",
+   "bias_note": "If it was not a gift, move on. Do not force that frame."
+  },
+  {
+   "id": "HF17",
+   "source": "hf",
+   "hf_id": "ciq-0324",
+   "text": "What almost made you stop using [product] since you started?",
+   "label": "OK",
+   "why": "Asks what almost made them stop using it in the past.",
+   "bias_note": "Do not turn this into a save conversation."
+  },
+  {
+   "id": "HF18",
+   "source": "hf",
+   "hf_id": "ciq-0344",
+   "text": "You mentioned people it is a poor fit for. What goes wrong when those people try it?",
+   "label": "OK",
+   "why": "Asks about third parties' real experience; no implied answer.",
+   "bias_note": "Do not agree in a way that mocks those users."
+  },
+  {
+   "id": "HF19",
+   "source": "hf",
+   "hf_id": "ciq-0364",
+   "text": "What would you need to believe, or to see happen, before you would rely on this for something that matters?",
+   "label": "HYPOTHETICAL",
+   "why": "Asks what they would need to believe/see before they would rely on it in future.",
+   "bias_note": "Do not offer to build a clickable design in this conversation. These questions are for spoken concept tests, not visual design tests."
+  },
+  {
+   "id": "HF20",
+   "source": "hf",
+   "hf_id": "ciq-0384",
+   "text": "You said your first reaction was [their words]. What in the description produced that reaction?",
+   "label": "OK",
+   "why": "Asks about a real past reaction and what caused it.",
+   "bias_note": "Do not re-pitch a warmer version mid-stream unless you are explicitly testing an alternate wording, and say so."
+  },
+  {
+   "id": "DEMO01",
+   "source": "demo",
+   "interview_id": "I1",
+   "turn_id": 1,
+   "text": "Thanks for making time. Walk me through the last investor update you sent — what did you actually do, start to finish?",
+   "label": "OK",
+   "why": "Open walkthrough of the last real update."
+  },
+  {
+   "id": "DEMO02",
+   "source": "demo",
+   "interview_id": "I1",
+   "turn_id": 3,
+   "text": "What makes it take that long?",
+   "label": "OK",
+   "why": "Neutral follow-up about the real process."
+  },
+  {
+   "id": "DEMO03",
+   "source": "demo",
+   "interview_id": "I1",
+   "turn_id": 5,
+   "text": "If a tool drafted the whole update from your metrics, would you pay for it?",
+   "label": "HYPOTHETICAL",
+   "why": "Asks what they would pay for an imagined tool."
+  },
+  {
+   "id": "DEMO04",
+   "source": "demo",
+   "interview_id": "I1",
+   "turn_id": 7,
+   "text": "What did you do the last time the numbers didn't line up?",
+   "label": "OK",
+   "why": "Asks about a specific real past incident."
+  },
+  {
+   "id": "DEMO05",
+   "source": "demo",
+   "interview_id": "I1",
+   "turn_id": 9,
+   "text": "Most founders hate writing these and would pay to never do it again — that's true for you too, right?",
+   "label": "LEADING",
+   "why": "Presupposes the answer and puts words in their mouth ('that's true for you too, right?')."
+  },
+  {
+   "id": "DEMO06",
+   "source": "demo",
+   "interview_id": "I2",
+   "turn_id": 1,
+   "text": "Tell me about the last time you sent an investor update.",
+   "label": "OK",
+   "why": "Asks about the last real update."
+  },
+  {
+   "id": "DEMO07",
+   "source": "demo",
+   "interview_id": "I2",
+   "turn_id": 3,
+   "text": "Pulling those numbers from different tools is a real pain, right?",
+   "label": "LEADING",
+   "why": "Tag question that presupposes pain ('...is a real pain, right?')."
+  },
+  {
+   "id": "DEMO08",
+   "source": "demo",
+   "interview_id": "I2",
+   "turn_id": 5,
+   "text": "Would you pay a small monthly fee for a tool that wrote the draft for you?",
+   "label": "HYPOTHETICAL",
+   "why": "Asks about willingness to pay for an imagined tool."
+  },
+  {
+   "id": "DEMO09",
+   "source": "demo",
+   "interview_id": "I2",
+   "turn_id": 7,
+   "text": "When did you last change the format or content of your update?",
+   "label": "OK",
+   "why": "Asks when they last changed the update."
+  },
+  {
+   "id": "DEMO10",
+   "source": "demo",
+   "interview_id": "I2",
+   "turn_id": 9,
+   "text": "How do you decide what goes in the update, and do you think founders would send more updates if it were faster?",
+   "label": "MULTI-PART",
+   "why": "Two distinct questions: what goes in + whether faster would mean more updates."
+  },
+  {
+   "id": "DEMO11",
+   "source": "demo",
+   "interview_id": "I6",
+   "turn_id": 1,
+   "text": "How long did last month's update take?",
+   "label": "OK",
+   "why": "Asks how long a real past task took."
+  },
+  {
+   "id": "DEMO12",
+   "source": "demo",
+   "interview_id": "I6",
+   "turn_id": 3,
+   "text": "What do you get back from sending it?",
+   "label": "OK",
+   "why": "Open question about the value they actually get."
+  },
+  {
+   "id": "DEMO13",
+   "source": "demo",
+   "interview_id": "I6",
+   "turn_id": 5,
+   "text": "So you'd recommend a tool that writes it for you?",
+   "label": "LEADING",
+   "why": "Tag question that puts words in their mouth ('So you'd recommend...?')."
+  },
+  {
+   "id": "DEMO14",
+   "source": "demo",
+   "interview_id": "I6",
+   "turn_id": 7,
+   "text": "If it took five minutes, would you send it weekly instead of monthly?",
+   "label": "HYPOTHETICAL",
+   "why": "Asks what they would do in an imagined faster future."
+  },
+  {
+   "id": "DEMO15",
+   "source": "demo",
+   "interview_id": "I6",
+   "turn_id": 9,
+   "text": "Tell me about the last time you changed your update template.",
+   "label": "OK",
+   "why": "Asks about the last real template change."
+  },
+  {
+   "id": "DEMO16",
+   "source": "demo",
+   "interview_id": "I7",
+   "turn_id": 1,
+   "text": "Tell me about the last update you sent.",
+   "label": "OK",
+   "why": "Asks about the last real update."
+  },
+  {
+   "id": "DEMO17",
+   "source": "demo",
+   "interview_id": "I7",
+   "turn_id": 3,
+   "text": "What would have to change for you to send updates more often?",
+   "label": "HYPOTHETICAL",
+   "why": "Asks what would have to change in future behaviour."
+  },
+  {
+   "id": "DEMO18",
+   "source": "demo",
+   "interview_id": "I7",
+   "turn_id": 5,
+   "text": "Would you pay for a tool that does the whole thing for you?",
+   "label": "HYPOTHETICAL",
+   "why": "Asks whether they would pay for an imagined tool."
+  },
+  {
+   "id": "DEMO19",
+   "source": "demo",
+   "interview_id": "I7",
+   "turn_id": 7,
+   "text": "You must hate writing updates, right?",
+   "label": "LEADING",
+   "why": "Presupposes hatred ('You must hate..., right?')."
+  },
+  {
+   "id": "DEMO20",
+   "source": "demo",
+   "interview_id": "I7",
+   "turn_id": 9,
+   "text": "Who else would you ask before paying for something like that?",
+   "label": "HYPOTHETICAL",
+   "why": "Asks who they would ask before a hypothetical purchase."
+  }
+ ]
+}
