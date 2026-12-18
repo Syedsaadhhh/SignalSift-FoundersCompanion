@@ -1,7 +1,7 @@
-# SignalSift final pass report
+﻿# SignalSift final pass report
 
-**Hard-stop pass:** 18 Dec 2026, completed before 20:45 UTC.  
-**Commits:** Block 1 `11a8c40`, Block 2 `a40e8ef`, Block 4 final verification pending this report commit.  
+**Hard-stop pass:** 18 Dec 2026, completed before 20:45 UTC.
+**Commits:** Block 1 `11a8c40`, Block 2 `a40e8ef`, Block 4 `7ceaa85`.
 **Protected:** no Devpost actions, no deploy changes, no repo visibility changes, no edit to `AI_DISCLOSURE.md` section 2, no eval-number or demo-cache changes.
 
 ## Done
