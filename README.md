@@ -2,7 +2,7 @@
 
 **Your customers said yes. Did you ask them to?**
 
-SignalSift holds founders to the rules they set before they saw the data. It discounts the yeses their own questions caused, proves every quote exists, and warns them when a conclusion rests on one friendly person. Then it helps them get a real commitment instead of another compliment.
+SignalSift holds founders to the rules they set before they saw the data. It discounts the yeses their own questions caused, checks every quote against the transcript (90% fuzzy match), and warns them when a conclusion rests on one friendly person. Then it helps them get a real commitment instead of another compliment.
 
 It is the decision step after the interviews: you bring 10 to 30 discovery-call transcripts and your hypotheses, and you leave with a decision you made yourself, its evidence trail, and drafted commitment asks you release by hand.
 
@@ -33,7 +33,7 @@ pip install -r requirements.txt
 streamlit run streamlit_app.py
 ```
 
-Optional live runs on your own transcripts: copy `.env.example` to `.env` and add a free Gemini or Groq key, or paste a key under "Advanced" on the start screen (kept in the browser session only). With no key the app uses offline rules and says so. Deploy steps: [docs/DEPLOY.md](docs/DEPLOY.md).
+Optional live runs on your own transcripts: paste a free Gemini or Groq key under "Advanced" on the start screen. It stays in this app's server-side session memory and is never written to disk or logs. With no key entered there, the visitor path uses offline rules even if the server has environment keys. Deploy steps: [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## The 8 steps
 
@@ -41,10 +41,10 @@ Optional live runs on your own transcripts: copy `.env.example` to `.env` and ad
 2. **Your rules (Kill Criteria Lock).** One sentence per hypothesis: "If fewer than 3 of 10 people show Past behaviour or higher by a date, I will Drop." Locked with a sha256 hash. Editing later is allowed and shows up as "Rule changed after seeing data".
 3. **Interviews.** Transcripts are parsed and scrubbed locally. Tag where each person came from (friend, warm intro, cold outreach, community, referral). Trust panel for the run.
 4. **What your questions did.** Each flagged question ("Suggested the answer", "Asked about the future", "Pitched your idea") with its reason, a better rewrite and the answers it affected. Un-flag re-scores at once, with no AI call.
-5. **Evidence.** One card per hypothesis: counter-evidence first, people counted once per level (Compliment, Opinion, Past behaviour, Spent time or money, Committed), segment split, the Stress Test (one-person check, strangers-only recount), polite-no chips and price checks. Every quote links to its transcript line.
+5. **Evidence.** One card per hypothesis: counter-evidence first, people counted once per level (Compliment, Opinion, Past behaviour, Spent time or money, Committed), segment split, the Stress Test (including the strangers-only recount when it changes the result), and polite-no chips. Every quote includes an inline source transcript reveal.
 6. **Decide.** Lock your prior and confidence first. Then: your own rule's result, stress warnings, counter-evidence, two questions back to you, three options with their evidence (Build for a segment, Re-test, Drop), and your one-line reason. Going against your rule or the evidence needs a written reason, which is logged.
-7. **Next move.** For each person whose best answer was a compliment or opinion, a drafted commitment ask. You approve, edit or reject each one. Approved asks are logged first, then released by copy or `mailto:`. You record the outcome; Accepted adds a Committed person. Export and re-import the Decision Ledger next round.
-8. **Memo.** `.md`, `.pdf`, run log and ledger, with your review time and the AI calls used.
+7. **Next move.** For each person whose best answer was a compliment or opinion, a drafted commitment ask. You approve, edit or reject each one. Approved asks are logged first, then released by copy or `mailto:`. You record the outcome; an accepted price, pilot or LOI ask adds a Committed person, while an accepted follow-up records a call booked at Past behaviour. Export and re-import the Decision Ledger next round.
+8. **Memo.** `.md`, `.pdf`, run log and ledger, with your active time in this session and the AI calls used.
 
 ## Eval numbers (from `python -m signalsift.eval`, no API calls)
 
@@ -75,7 +75,7 @@ How to read these honestly: the 40 question labels and 50 answer labels are smal
 | Transcript text is passed as delimited data; injection lines are flagged and can never become evidence | `signalsift/prompts.py`, `signalsift/preprocess.py`, test T10 |
 | No Committed level without a verified quote or a founder-recorded outcome | `signalsift/scoring.py`, `signalsift/nextmove.py`, test T10 |
 | Plan, then approve, then log, then release: two-phase Next Move; the log entry is written before release | `signalsift/nextmove.py`, test T8 |
-| Approval gate before any external action; the app never sends anything (copy or `mailto:` only) | `signalsift/nextmove.py` |
+| Approval gate before any external message; the app never sends messages (copy or `mailto:` only) | `signalsift/nextmove.py` |
 | The model never writes a verdict; scores, the lean rule, kill rules and override checks are plain Python | `signalsift/scoring.py`, `signalsift/rules.py`, `signalsift/checkpoint.py` |
 | Free providers only, with visible fallback: Gemini free tier, Groq free tier, offline rules; 429 handling | `signalsift/router.py`, test T11 |
 | Run log with calls, tokens, retries, schema repairs, fallbacks; no keys, prompts or transcript text | Trust panel, run log export |

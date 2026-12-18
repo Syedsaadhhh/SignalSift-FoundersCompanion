@@ -1,5 +1,8 @@
 ﻿"""Next Move: plan -> founder approves / edits / rejects -> log -> release by copy or mailto.
-The app never sends anything. Outcomes feed back into the evidence as recorded units."""
+The app never sends anything. Outcomes feed back into the evidence as recorded units.
+
+Drafts are persona-neutral templates: no invented price, spots or pilot size. The signature is
+the founder's name from the state (demo: the demo persona; own interviews: blank)."""
 from __future__ import annotations
 
 import re
@@ -9,16 +12,22 @@ from typing import Any
 
 PLAN, APPROVED, REJECTED, RELEASED = "planned", "approved", "rejected", "released"
 OUTCOMES = ["Accepted", "No reply", "Declined"]
+PREORDER, PILOT, FOLLOWUP = "Pre-order at a real price", "Pilot slot", "15-minute follow-up"
+COMMITMENT_ASKS = {PREORDER, PILOT, "Letter of intent"}  # Accepted -> Committed only for these
+STATUS_WORDS = {PLAN: "Drafted", APPROVED: "Approved", REJECTED: "Rejected", RELEASED: "Released by you"}
 
 
 def _now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def _first(person: str) -> str:
+def display_name(person: str, index: int = 0) -> str:
+    """A name fit for a greeting. Never an internal id like 'U1' or 'I3'."""
     parts = (person or "").split("·", 1)
-    n = parts[1] if len(parts) == 2 else parts[0]
-    return (n.split("(")[0].strip() or "there").split()[0]
+    n = (parts[1] if len(parts) == 2 else parts[0]).split("(")[0].strip()
+    if not n or re.fullmatch(r"[A-Z]{1,3}\d+", n):
+        return f"Participant {index}" if index else "there"
+    return n.split()[0]
 
 
 def _is_pay(text: str) -> bool:
@@ -26,27 +35,25 @@ def _is_pay(text: str) -> bool:
 
 
 def ask_type_for(level: int, hyp_text: str) -> str:
-    if level >= 1 and _is_pay(hyp_text):
-        return "Pre-order at a real price"
+    if _is_pay(hyp_text):
+        return PREORDER
     if level >= 1:
-        return "Pilot slot"
-    return "15-minute follow-up"
+        return PILOT
+    return FOLLOWUP
 
 
-def draft(ask_type: str, person: str, hyp_text: str, quote: str) -> str:
-    n = _first(person)
+TEMPLATES = {
+    PREORDER: "You said: \"{q}\". Would you be open to a paid pre-order for early access, billed only when it ships? A plain yes or no is a real help.",
+    PILOT: "You said: \"{q}\". Would you try a short pilot with me? I can set it up with you in one call.",
+    FOLLOWUP: "Thanks again for the call. You said: \"{q}\". Could we do 15 minutes next week where you walk me through the last time this came up? No pitch.",
+}
+
+
+def draft(ask_type: str, person: str, quote: str, founder: str = "", index: int = 0) -> str:
     q = (quote or "").strip()
     q = (q[:110] + "...") if len(q) > 110 else q.rstrip(".!")
-    if ask_type == "Pre-order at a real price":
-        body = ("You said: \"{q}\". I'm opening 10 early spots at 29 EUR a month, billed when it ships. "
-                "Would you like one? A plain yes or no is a real help.")
-    elif ask_type == "Pilot slot":
-        body = ("You said: \"{q}\". I'm running a 2-week pilot with 5 founders before your next update. "
-                "Can I book you a slot? It takes 20 minutes to set up.")
-    else:
-        body = ("Thanks again for the call. You said: \"{q}\". Could we do 15 minutes next week where you walk me "
-                "through the last update you actually sent? No pitch.")
-    return f"Hi {n},\n\n" + body.format(q=q) + "\n\nThanks,\nAmina"
+    sign = f"Thanks,\n{founder}" if founder else "Thanks,"
+    return f"Hi {display_name(person, index)},\n\n" + TEMPLATES[ask_type].format(q=q) + f"\n\n{sign}"
 
 
 def plan_asks(state: dict[str, Any], decisions: dict[str, Any]) -> list[dict[str, Any]]:
@@ -54,6 +61,8 @@ def plan_asks(state: dict[str, Any], decisions: dict[str, Any]) -> list[dict[str
     supporting evidence (clean or prompted) is Compliment or Opinion."""
     asks = []
     hyps = {h["id"]: h for h in state["hypotheses"]}
+    order = {iv["id"]: i + 1 for i, iv in enumerate(state["interviews"])}
+    founder = state.get("founder", "")
     for hid, d in decisions.items():
         if not d.get("saved") or d.get("choice") not in ("Build", "Re-test") or hid not in state["evidence"]:
             continue
@@ -72,7 +81,7 @@ def plan_asks(state: dict[str, Any], decisions: dict[str, Any]) -> list[dict[str
             asks.append({
                 "ask_id": f"{hid}-{iid}", "hypothesis_id": hid, "interview_id": iid, "person": c.get("person", iid),
                 "segment": c.get("segment", ""), "best_level": lvl, "ask_type": at,
-                "message": draft(at, c.get("person", iid), hyps[hid]["text"], q), "quote": q,
+                "message": draft(at, c.get("person", iid), q, founder, order.get(iid, 0)), "quote": q,
                 "status": PLAN, "edited": False, "outcome": None, "released_via": None,
             })
     seg_pref = {hid: d.get("segment") for hid, d in decisions.items()}
@@ -121,24 +130,39 @@ def release(ask: dict[str, Any], log: list, via: str = "copy") -> dict[str, Any]
     return {"text": ask["message"], "mailto": mailto(ask), "logged_at": entry["at"], "sent_by_app": False}
 
 
+def outcome_effect(ask_type: str, outcome: str) -> tuple[int, str, str] | None:
+    """(ladder, relation, words) for a recorded outcome, or None when it adds no evidence."""
+    if outcome == "No reply":
+        return None
+    if outcome == "Accepted":
+        if ask_type in COMMITMENT_ASKS:
+            return 4, "supports", "Committed"
+        return 2, "supports", "call booked"
+    return (2 if ask_type in COMMITMENT_ASKS else 1), "contradicts", "declined"
+
+
 def record_outcome(state: dict[str, Any], ask: dict[str, Any], outcome: str, log: list) -> None:
-    """Accepted -> a Committed unit for that person. Declined -> counter-evidence (Past behaviour).
-    No reply -> logged only."""
+    """Accepted on a pre-order, pilot or LOI -> a Committed unit. Accepted follow-up -> 'call booked'
+    (Past behaviour). Declined -> counter-evidence. No reply -> logged only."""
     if outcome not in OUTCOMES:
         raise ValueError(outcome)
     if ask["status"] != RELEASED:
         raise PermissionError("Record an outcome only after the ask was released.")
+    iv = next((x for x in state["interviews"] if x["id"] == ask.get("interview_id")), None)
+    if iv is None:
+        raise LookupError("This ask belongs to an interview that is not in the current run.")
     remove_outcome_unit(state, ask)
     ask["outcome"] = outcome
+    ask.pop("imported", None)
     log_event(log, "outcome", ask, outcome=outcome)
-    if outcome == "No reply":
+    eff = outcome_effect(ask["ask_type"], outcome)
+    if eff is None:
         return
-    iv = next(x for x in state["interviews"] if x["id"] == ask["interview_id"])
-    accepted = outcome == "Accepted"
+    ladder, relation, words = eff
     iv.setdefault("units", []).append({
         "unit_id": f"{iv['id']}-O-{ask['hypothesis_id']}", "interview_id": iv["id"], "turn_id": None,
-        "quote": f"Recorded outcome: {outcome} ({ask['ask_type'].lower()}).",
-        "ladder": 4 if accepted else 2, "relation": "supports" if accepted else "contradicts",
+        "quote": f"Recorded outcome: {outcome} ({ask['ask_type'].lower()}, {words}).",
+        "ladder": ladder, "relation": relation,
         "hypothesis_id": ask["hypothesis_id"], "verified": True, "verify_score": 100.0,
         "outcome": True, "source": "outcome", "ask_id": ask["ask_id"], "code": "commitment",
         "rationale": "Founder recorded this outcome after releasing an approved ask.",

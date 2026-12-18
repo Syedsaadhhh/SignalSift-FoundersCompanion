@@ -30,7 +30,7 @@ def build_final_memo(state: dict[str, Any], sess: dict[str, Any], stress_by_h: d
         L.append("")
     calls_line = (f"{trust['build_calls']} AI calls when the run was built ({', '.join(p.capitalize() for p in trust['providers']) or 'no'} free tier); "
                   f"{trust['session_calls']} AI calls in this review session")
-    L.append(f"- Founder review time (active, from first upload to memo): **{_fmt_time(sess.get('review_time_s', 0))}**")
+    L.append(f"- Active review time in this session (idle gaps over 90 s excluded): **{_fmt_time(sess.get('review_time_s', 0))}**")
     L.append(f"- {calls_line}; tokens {trust['prompt_tokens']:,} in and {trust['completion_tokens']:,} out")
     L.append(f"- Quotes verified: {trust['quotes_verified']}; quotes rejected: {trust['quotes_rejected']}")
     L.append("")
@@ -60,7 +60,8 @@ def build_final_memo(state: dict[str, Any], sess: dict[str, Any], stress_by_h: d
         L.append("")
         L.append(f"- Kill rule: {rule_sentence(rule)}")
         if rule and not rule.get("skipped"):
-            L.append(f"- Rule set at {rule.get('created_at', '')}; sha256 `{rule.get('sha256', '')[:16]}`; hash check {'ok' if verify_hash(rule) else 'FAILED'}")
+            timing = f"; edited at {rule.get('edited_at')}" if rule.get("edited_at") else ""
+            L.append(f"- Rule set at {rule.get('created_at', '')}{timing}; sha256 `{rule.get('sha256', '')[:16]}`; hash check {'ok' if verify_hash(rule) else 'FAILED'}")
         L.append(f"- Rule result: {rr['explanation']}")
         for ch in [c for c in sess.get("rule_changes", []) if c.get("hypothesis_id") == hid]:
             L.append(f"- **{ch['label']}** at {ch['changed_at']}: before \"{ch['before']}\" after \"{ch['after']}\"")
@@ -83,9 +84,10 @@ def build_final_memo(state: dict[str, Any], sess: dict[str, Any], stress_by_h: d
         if st.get("strangers_fragile_on") and len(st["strangers_fragile_on"]) == 1:
             notes.append("strangers only, rests on " + st["strangers_fragile_on"][0]["person"])
         L.append(f"- Stress test: {'; '.join(notes) if notes else 'no single person or source group carries the lean'}")
-        if d.get("questions"):
-            L.append("- Questions the agent asked you:")
-            for q in d["questions"]:
+        questions = d.get("questions_now") or d.get("questions")
+        if questions:
+            L.append("- Questions the agent asks now:")
+            for q in questions:
                 L.append(f"  - {q}")
         L.append("")
         L.append("Counter-evidence first:")

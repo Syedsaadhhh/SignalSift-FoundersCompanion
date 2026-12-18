@@ -212,7 +212,7 @@ def test_T8_only_approved_is_released_log_first_nothing_sent(demo):
     assert [x for x in asks if x["status"] == nm.RELEASED] == [c]
 
 
-def test_T9_accepted_moves_person_to_committed_and_survives_export_import(demo):
+def test_T9_accepted_moves_person_to_committed_but_import_is_history_only(demo):
     log = []
     asks = nm.plan_asks(demo, _decide_h2(demo))
     a = asks[0]
@@ -227,8 +227,8 @@ def test_T9_accepted_moves_person_to_committed_and_survives_export_import(demo):
     text = L.dumps(led)
     fresh = load_demo_state(ROOT)
     res = L.apply_ledger(fresh, L.loads(text))
-    assert fresh["evidence"]["H2"]["cells"][a["interview_id"]]["support_level"] == 4
-    assert any("moved to Committed" in x for x in res["changes"])
+    assert fresh["evidence"]["H2"]["cells"][a["interview_id"]]["support_level"] != 4
+    assert any("not counted as evidence" in x for x in res["changes"])
     with pytest.raises(ValueError):
         L.loads("{not json")
 

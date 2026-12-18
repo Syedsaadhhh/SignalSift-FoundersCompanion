@@ -43,7 +43,9 @@ def compute_lean(s2: int, s3: int, c2: int) -> tuple[str, str]:
         return "Refuted", f"{c2} people showed behaviour against it vs {s2} for it."
     if c2 >= 1 and c2 >= s2:
         return "Inconclusive", f"Mixed: {s2} people for it vs {c2} against, at past behaviour or more."
-    return "Inconclusive", f"Only {s2} people showed past behaviour and none spent time or money; too thin to lean on."
+    who = "person" if s2 == 1 else "people"
+    spent = "" if s3 else " and none spent time or money"
+    return "Inconclusive", f"Only {s2} {who} showed past behaviour or more{spent}; too thin to lean on."
 
 
 def _unit_brief(u: dict[str, Any], iv: dict[str, Any]) -> dict[str, Any]:

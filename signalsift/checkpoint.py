@@ -77,8 +77,13 @@ def options(hyp: dict[str, Any], ev: dict[str, Any], rule_res: dict[str, Any], s
     seg = best_segment(ev)
     segs = segment_support(ev)
     sd = segs.get(seg, {"past_plus": 0, "people": 0})
-    build_ev = [f"{ev.get('support_people_l2plus', 0)} people showed past behaviour or more, unprompted.",
-                f"Strongest segment: {seg} ({sd['past_plus']} of {sd['people']} people)."]
+    if not sd["past_plus"]:
+        seg = ALL_SEGMENTS  # never show a segment label that has no evidence behind it
+    build_ev = [f"{ev.get('support_people_l2plus', 0)} people showed past behaviour or more, unprompted."]
+    if sd["past_plus"]:
+        build_ev.append(f"Strongest segment: {seg} ({sd['past_plus']} of {sd['people']} people).")
+    else:
+        build_ev.append("No segment has past behaviour behind it yet.")
     if ev.get("top_support"):
         build_ev.append(f"Best quote: \u201c{ev['top_support']['quote'][:120]}\u201d")
     retest_ev = [f"{ev.get('contaminated_support_units', 0)} of {ev.get('total_support_units', 0)} supporting answers were prompted by your question."]
@@ -91,7 +96,7 @@ def options(hyp: dict[str, Any], ev: dict[str, Any], rule_res: dict[str, Any], s
     if ev.get("top_counter"):
         drop_ev.append(f"Strongest counter: \u201c{ev['top_counter']['quote'][:120]}\u201d")
     return [
-        {"choice": "Build", "title": f"Build for {seg}", "segment": seg, "evidence": build_ev},
+        {"choice": "Build", "title": f"Build for {seg}" if seg != ALL_SEGMENTS else "Build (no segment supported yet)", "segment": seg, "evidence": build_ev},
         {"choice": "Re-test", "title": "Re-test with new questions", "segment": seg, "evidence": retest_ev},
         {"choice": "Drop", "title": "Drop it", "segment": ALL_SEGMENTS, "evidence": drop_ev},
     ]
@@ -100,7 +105,10 @@ def options(hyp: dict[str, Any], ev: dict[str, Any], rule_res: dict[str, Any], s
 def decision_check(choice: str, segment: str, ev: dict[str, Any], rule_res: dict[str, Any]) -> dict[str, Any]:
     """Return whether an override reason is required, and why."""
     verdict = CHOICE_TO_VERDICT[choice]
-    ev_flag, ev_note = check_override(verdict, ev)
+    if ev.get("lean") == LEAN_NO_EVIDENCE and choice in ("Re-test", "Drop"):
+        ev_flag, ev_note = False, ""  # with no behavioural evidence, re-testing or dropping matches the evidence
+    else:
+        ev_flag, ev_note = check_override(verdict, ev)
     against_rule = False
     rule_note = ""
     act = rule_res.get("action") if rule_res.get("set") else None
@@ -109,7 +117,7 @@ def decision_check(choice: str, segment: str, ev: dict[str, Any], rule_res: dict
         ok = (act == "Drop" and choice == "Drop") or (act == "Re-test" and choice == "Re-test") or (act == "Narrow" and narrowed and choice != "Drop")
         if not ok:
             against_rule = True
-            rule_note = f"Your own rule says {act}. You chose {choice}."
+            rule_note = f"Your own rule says {act}, and you chose {choice}"
     notes = [n for n in (rule_note, ev_note) if n]
     return {"verdict": verdict, "override": bool(ev_flag or against_rule), "against_rule": against_rule,
             "against_evidence": bool(ev_flag), "note": "; ".join(notes),

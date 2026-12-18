@@ -1,4 +1,4 @@
-"""Measure T1 (LLM label agreement) and T2 (degraded/heuristic agreement) on 40 hand-labelled questions.
+﻿"""Measure T1 (LLM label agreement) and T2 (degraded/heuristic agreement) on 40 hand-labelled questions.
 
 Usage:
     .venv\\Scripts\\python.exe scripts\\measure_agreement.py            # uses cached_run.json for demo labels; live LLM for HF sample
@@ -79,7 +79,7 @@ def main() -> None:
     if not args.no_live:
         turns = [{"turn_id": i + 1, "speaker": "interviewer", "text": x["text"]} for i, x in enumerate(hf_items)]
         iv = {"id": "HF-EVAL", "title": "Hand-labelled HF question audit set", "segment": "evaluation"}
-        router = LLMRouter(mode=args.mode)
+        router = LLMRouter(mode=args.mode, use_env_keys=True)
         out, rec = router.call_json("extract", extraction_prompt(iv, turns), ExtractionOut, interview_id="HF-EVAL")
         run_info["hf_live"] = out is not None
         run_info["hf_call"] = {k: rec.get(k) for k in ("provider", "model", "ok", "latency_ms", "prompt_tokens", "completion_tokens", "error")}

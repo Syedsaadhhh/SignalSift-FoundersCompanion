@@ -103,10 +103,12 @@ class LLMRouter:
         max_retries: int = 2,
         repair_retries: int = 1,
         sleeper: Callable[[float], None] = time.sleep,
+        use_env_keys: bool = False,
     ):
         self.mode = (mode or "auto").lower()
-        self.gemini_key = (gemini_key or os.getenv("GEMINI_API_KEY", "")).strip()
-        self.groq_key = (groq_key or os.getenv("GROQ_API_KEY", "")).strip()
+        # Env keys are opt-in (owner scripts only). The app never uses server keys for a visitor's run.
+        self.gemini_key = (gemini_key or (os.getenv("GEMINI_API_KEY", "") if use_env_keys else "")).strip()
+        self.groq_key = (groq_key or (os.getenv("GROQ_API_KEY", "") if use_env_keys else "")).strip()
         g_models = [gemini_model.strip()] if gemini_model.strip() else []
         for m in DEFAULT_GEMINI_MODELS:
             if m not in g_models:

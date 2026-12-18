@@ -3,7 +3,7 @@
 8 steps: Start, Your rules, Interviews, What your questions did, Evidence, Decide, Next move, Memo.
 The demo replays demo_data/cached_run.json (built live on Groq free tier, 0 API calls on replay).
 The model labels, extracts, cites and argues the other side. Rules, scores and verdict checks are
-plain Python. The founder decides. The app never sends anything.
+plain Python. The founder decides. The app never sends messages.
 """
 from __future__ import annotations
 
@@ -21,12 +21,11 @@ from pathlib import Path
 from typing import Any
 
 import streamlit as st
-from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-load_dotenv(ROOT / ".env")
+# No .env loading here: a visitor's run only ever uses keys pasted in this session.
 
 st.set_page_config(page_title="SignalSift: did you ask them to say yes?", page_icon="◒", layout="wide", initial_sidebar_state="collapsed")
 
@@ -134,9 +133,10 @@ def video_mode() -> bool:
 
 def fmt_time(s: float) -> str:
     s = int(s or 0)
-    if video_mode():
-        return f"{max(1, round(s / 60))} min"
     return f"{s // 60} min {s % 60:02d} s"
+
+
+IDLE_CAP_S = 90  # gaps longer than this between interactions are not counted as active time
 
 
 def go(step: int) -> None:
@@ -184,14 +184,15 @@ def tick() -> None:
     if s["timer_started"] and not s["timer_frozen"]:
         now = time.time()
         gap = now - s["timer_last"]
-        if 0 < gap <= 300:  # idle gaps over 5 minutes are not counted as review time
+        if 0 < gap <= IDLE_CAP_S:
             s["review_time_s"] += gap
         s["timer_last"] = now
 
 
-def freeze_timer() -> None:
+def mark_export() -> None:
+    """Record the active time at memo export. The timer keeps running afterwards."""
     tick()
-    sess()["timer_frozen"] = True
+    sess()["exported_at_s"] = round(sess()["review_time_s"], 1)
 
 
 def load_demo() -> None:
@@ -313,10 +314,9 @@ def quote_row(state: dict, u: dict, key: str, allow_polite: bool = True) -> None
     c1, c2 = st.columns([1, 0.2])
     with c1:
         h(quote_html(u))
+        if u.get("turn_id") is not None:
+            h(f'<details class="ss-source-inline"><summary>Source transcript line {u.get("turn_id")}</summary><div><mark>{esc(u.get("quote", ""))}</mark></div></details>')
     with c2:
-        if u.get("turn_id") is not None and st.button("Source", key=f"src_{key}_{u['unit_id']}", width="stretch", help="Show this quote in its transcript"):
-            st.session_state["focus"][key] = u
-            st.rerun()
         if allow_polite and u.get("polite_no"):
             lbl = "Not a polite no" if not u.get("polite_no_overruled") else "Mark polite no"
             if st.button(lbl, key=f"pn_{key}_{u['unit_id']}", width="stretch", help="Overrule the polite-no cap. Saved in your ledger."):
@@ -370,7 +370,7 @@ def trust_panel(state: dict, compact: bool = False) -> None:
           f'provider fallbacks {tr["fallbacks"]} · schema repairs {esc(rep_txt)} · quotes found in transcript {tr["quotes_verified"]} · '
           f'<b>quotes rejected {tr["quotes_rejected"]}</b> (must match the participant\'s words at {QUOTE_THRESHOLD}% or more) · injection lines blocked {tr["injection_blocked"]}</div>')
         if tr["warnings"]:
-            h('<div class="ss-kicker" style="margin-top:.6rem;color:var(--accent)">Don\'t trust this run if you ignore these</div>'
+            h('<div class="ss-kicker" style="margin-top:.6rem;color:var(--accent)">Don\'t trust this run if any of these is true:</div>'
               + "".join(f'<div class="ss-small">• {esc(w)}</div>' for w in (tr["warnings"][:3] if compact else tr["warnings"])))
         else:
             h('<div class="ss-small" style="margin-top:.4rem">No warning rule fired.</div>')
@@ -379,14 +379,14 @@ def trust_panel(state: dict, compact: bool = False) -> None:
             with st.expander(f"Run log: every model call ({len(calls)})"):
                 if calls:
                     st.dataframe([{k: c.get(k) for k in ("step", "interview_id", "provider", "model", "ok", "attempts", "latency_ms", "prompt_tokens", "completion_tokens", "fallback_from", "error")} for c in calls], hide_index=True)
-                st.caption("The run log never contains API keys, prompts or transcript text.")
+                st.caption("This table excludes API keys, prompts and transcript text. The exported live-run log may include short rejected-quote and injection excerpts for audit.")
 
 
 # --------------------------------------------------------------------------- 1 Start
 def screen_start() -> None:
     h('<div class="ss-hero">Your customers said yes.<br><em>Did you ask them to?</em></div>')
     h('<div class="ss-sub" style="max-width:760px">SignalSift holds you to the rules you set before you saw the data. It discounts the yeses your own questions caused, '
-      "proves every quote exists, and warns you when a conclusion rests on one friendly person. Then it helps you get a real commitment instead of another compliment.</div>")
+      "checks every quote against the transcript (90% fuzzy match), and warns you when a conclusion rests on one friendly person. Then it helps you get a real commitment instead of another compliment.</div>")
     c1, c2, _ = st.columns([1.5, 1.2, 2])
     with c1:
         if st.button("Try with demo data, no key needed", type="primary", key="try_demo", width="stretch"):
@@ -407,7 +407,7 @@ def screen_start() -> None:
         k1, k2 = st.columns(2)
         k1.text_input("Gemini API key (free tier, optional)", key="gemini_key_in", type="password")
         k2.text_input("Groq API key (free tier, optional)", key="groq_key_in", type="password")
-        st.caption("Keys stay in this browser session. They are never written to disk, logs or exports. With no key, the run uses offline rules and says so. "
+        st.caption("Keys are kept in this app's server-side memory for this session. They are never written to disk, logs or exports. With no key entered here, your run uses offline rules; server environment keys are never used for a visitor's run. "
                    "Free tiers may use your data for training: use offline mode for sensitive calls.")
 
 
@@ -439,8 +439,8 @@ def screen_rules() -> None:
         h('<div class="ss-card-quiet"><div class="ss-small">Add at least one hypothesis above.</div></div>')
         return
     if flow == "demo":
-        h(f'<div class="ss-banner ss-banner-info">Demo: {esc("Amina")} is building UpdateKit, a tool that drafts investor updates. '
-          f"She wrote these rules on {esc(rule_time(DEMO_RULE_TIME))}, before analysing her 8 calls.</div>")
+        h(f'<div class="ss-banner ss-banner-info">Demo: {esc(state.get("founder", "the founder"))} is building {esc(state.get("product", "this product"))}. '
+          f"They wrote these rules on {esc(rule_time(DEMO_RULE_TIME))}, before analysing {len(state.get('interviews', []))} calls.</div>")
     segs = sorted({iv.get("segment", "general") for iv in (state or {}).get("interviews", [])}) or []
     rules = sess()["rules"]
     for hy in hyps:
@@ -467,7 +467,11 @@ def screen_rules() -> None:
             seg_opts = [ANY_SEGMENT] + segs
             seg = c[2].selectbox("people in", seg_opts, index=seg_opts.index(base["segment"]) if base["segment"] in seg_opts else 0, key=f"r_seg_{hid}")
             lvl = c[3].selectbox("show at least", [2, 3, 4], index=[2, 3, 4].index(int(base["min_level"])) if int(base["min_level"]) in (2, 3, 4) else 0, format_func=level_name, key=f"r_lvl_{hid}")
-            dl = c[4].date_input("by", value=dt.date.today() + dt.timedelta(days=14), key=f"r_dl_{hid}")
+            try:
+                deadline_value = dt.date.fromisoformat(base.get("deadline", ""))
+            except (TypeError, ValueError):
+                deadline_value = dt.date.today() + dt.timedelta(days=14)
+            dl = c[4].date_input("by", value=deadline_value, key=f"r_dl_{hid}")
             act = c[5].selectbox("I will", ACTIONS, index=ACTIONS.index(base["action"]), key=f"r_act_{hid}")
             b1, b2, _ = st.columns([1, 1, 3])
             if b1.button("Lock rule", type="primary", key=f"r_lock_{hid}"):
@@ -485,7 +489,7 @@ def screen_rules() -> None:
                     rules[hid] = make_rule(hid, thr, den, seg, lvl, str(dl), act) if not (r and r.get("skipped") and state is not None) else new
                 st.session_state[f"edit_rule_{hid}"] = False
                 st.rerun()
-            if b2.button("Skip", key=f"r_skip_{hid}"):
+            if b2.button("Skip", key=f"r_skip_{hid}", disabled=bool(r and not r.get("skipped")), help="A locked rule cannot be silently removed. Change it instead."):
                 rules[hid] = skipped_rule(hid)
                 st.session_state[f"edit_rule_{hid}"] = False
                 st.rerun()
@@ -589,8 +593,8 @@ def run_own() -> None:
         st.info("No API key found, so this run uses the offline rules. Results are lower quality and the Trust panel says so.")
     bar = st.progress(0.0, text="Scrubbing personal details locally...")
     try:
-        ivs = [build_interview(r["iid"], r["title"], r["text"], segment=r.get("segment") or "general", person=r["iid"],
-                               provenance="your upload", interviewer_label=r.get("interviewer_label")) for r in st.session_state["pending"]]
+        ivs = [build_interview(r["iid"], r["title"], r["text"], segment=r.get("segment") or "general", person=f"Participant {i + 1}",
+                               provenance="your upload", interviewer_label=r.get("interviewer_label")) for i, r in enumerate(st.session_state["pending"])]
 
         def cb(stage, i, n, info):
             bar.progress(min(0.95, 0.05 + 0.85 * (i / max(1, n))), text=f"{stage} {i}/{n}")
@@ -862,7 +866,7 @@ def screen_decide() -> None:
             onote = ""
             if chk.get("override"):
                 h(f'<div class="ss-rule"><b>{esc(chk["prompt"])}</b><div class="ss-small">{esc(chk["note"])}. You can still decide this. Your reason goes in the memo.</div></div>')
-                onote = st.text_area(chk["prompt"], key=f"onote_{hid}", height=70)
+                onote = st.text_area("Your reason (required)", key=f"onote_{hid}", height=70, placeholder=chk["prompt"])
             errs = []
             if not choice:
                 errs.append("pick an option")
@@ -898,8 +902,8 @@ def screen_next() -> None:
         locked("Decide at least one hypothesis first.", 5, "Go to decide")
         return
     header("Next move: turn a polite yes into a real commitment.",
-           "For each person whose best answer was a compliment or an opinion, the agent plans the cheapest real ask and drafts a message. "
-           "You approve, edit or reject each one. Approved asks are logged first, then you copy them or open them in your own email app. SignalSift never sends anything.")
+           "For each person whose best answer was a compliment or an opinion, SignalSift drafts the smallest real ask and a message. "
+           "You approve, edit or reject each one. Approved asks are logged first, then you copy them or open them in your own email app. SignalSift never sends messages.")
     sync_asks(state)
     s = sess()
     asks = s["asks"]
@@ -908,7 +912,7 @@ def screen_next() -> None:
     for a in asks:
         with st.container(border=True):
             h(f'<div>{pill(a["hypothesis_id"])} <b>{esc(name_of(a["person"]))}</b> <span class="ss-muted">· {esc(a["segment"])} · best answer: {esc(level_name(a["best_level"]))}</span> '
-              f'<span class="ss-chip">{esc(a["ask_type"])}</span> <span class="ss-chip ss-chip-n">{esc(a["status"])}{" · edited" if a.get("edited") else ""}</span></div>')
+              f'<span class="ss-chip">{esc(a["ask_type"])}</span> <span class="ss-chip ss-chip-n">{esc(nm.STATUS_WORDS.get(a["status"], a["status"]))}{" · edited" if a.get("edited") else ""}</span></div>')
             if a["status"] == nm.PLAN:
                 msg = st.text_area("Draft", value=a["message"], key=f"msg_{a['ask_id']}", height=130, label_visibility="collapsed")
                 c1, c2, c3, _ = st.columns([1, 1, 1, 2])
@@ -943,18 +947,27 @@ def screen_next() -> None:
                     if col.button(oc + (" ✓" if a.get("outcome") == oc else ""), key=f"out_{oc}_{a['ask_id']}"):
                         nm.record_outcome(state, a, oc, s["action_log"])
                         rescore_state(state)
+                        hid = a["hypothesis_id"]
+                        hy = next(hh for hh in state["hypotheses"] if hh["id"] == hid)
+                        rr = evaluate_rule(s["rules"].get(hid), state["evidence"][hid])
+                        stt = stress_test(state["evidence"][hid], s["sources"])
+                        if hid in s["decisions"]:
+                            s["decisions"][hid]["questions_now"] = socratic_questions(hy, state["evidence"][hid], rr, stt)
                         st.rerun()
                 if a.get("outcome") == "Accepted":
-                    ev = state["evidence"][a["hypothesis_id"]]
-                    n4 = sum(1 for c in ev["cells"].values() if c.get("support_level") == 4)
-                    h(f'<div class="ss-good-txt">{esc(a["hypothesis_id"])} now has {n4} Committed {"person" if n4 == 1 else "people"}.</div>')
+                    eff = nm.outcome_effect(a["ask_type"], "Accepted")
+                    if eff and eff[0] == 4:
+                        ev = state["evidence"][a["hypothesis_id"]]
+                        n4 = sum(1 for c in ev["cells"].values() if c.get("support_level") == 4)
+                        h(f'<div class="ss-good-txt">{esc(a["hypothesis_id"])} now has {n4} Committed {"person" if n4 == 1 else "people"}.</div>')
+                    else:
+                        h(f'<div class="ss-good-txt">Call booked. It counts as Past behaviour, not a commitment.</div>')
             else:
                 h('<div class="ss-muted">Rejected. Not released.</div>')
     st.markdown("")
-    h('<div class="ss-kicker">Decision ledger</div><div class="ss-small">Your rules, decisions, asks, outcomes and corrections in one file. Load it next round to see what changed. It stays with you; nothing is stored on the server.</div>')
+    h('<div class="ss-kicker">Decision ledger</div><div class="ss-small">Your rules, decisions, asks, outcomes and corrections in one file. There is no shared database: the ledger stays in this server-side session memory until you download it.</div>')
     c1, c2 = st.columns(2)
     with c1:
-        s["review_time_s"] = round(s["review_time_s"], 1)
         st.download_button("Download ledger.json", data=ledger_mod.dumps(ledger_mod.build_ledger(state, s)).encode("utf-8"),
                            file_name="signalsift_ledger.json", mime="application/json", key="dl_ledger")
     with c2:
@@ -979,7 +992,7 @@ def import_ledger(state: dict, raw: bytes) -> None:
     res = ledger_mod.apply_ledger(state, led)
     s = sess()
     s.update({"rules": res["rules"] or s["rules"], "rule_changes": res["rule_changes"], "sources": res["sources"] or s["sources"],
-              "asks": res["asks"], "action_log": res["action_log"], "corrections": res["corrections"]})
+              "asks": res["asks"], "action_log": res["action_log"], "corrections": res["corrections"], "decisions": res["decisions"]})
     s["prev_round"] = {"changes": res["changes"], "decisions": res["prev_decisions"]}
     rescore_state(state)
     st.rerun()
@@ -996,16 +1009,16 @@ def screen_memo() -> None:
     tr = current_trust(state)
     memo_md = build_final_memo(state, s, stress_all(state), tr)
     run_id = state.get("run_log", {}).get("run_id", "run")
-    header("Your decision memo.", f"Review time so far: {fmt_time(s['review_time_s'])}. "
+    header("Your decision memo.", f"Active time in this session (idle gaps over 90 s excluded): {fmt_time(s['review_time_s'])}. "
            f"{tr['build_calls']} AI calls when the run was built ({', '.join(p.capitalize() for p in tr['providers']) or 'none'} free tier), {tr['session_calls']} in this session.")
     undecided = [x["id"] for x in state["hypotheses"] if not get_dec(x["id"]).get("saved")]
     if undecided:
         h(f'<div class="ss-banner ss-banner-warn">Not decided yet: {esc(", ".join(undecided))}. They are listed as open in the memo.</div>')
     log_json = json.dumps({"app_version": VERSION, "mode": state.get("mode"), "run_id": run_id, "settings": state.get("settings"),
                            "run_log": state.get("run_log"), "trust": tr, "review_time_s": round(s["review_time_s"], 1),
-                           "note": "Contains no API keys, no prompts and no transcript text."}, indent=1, ensure_ascii=False)
+                           "note": "Contains no API keys or prompts. A live-run audit log can include short rejected-quote or injection excerpts."}, indent=1, ensure_ascii=False)
     c1, c2, c3, c4 = st.columns(4)
-    c1.download_button("Memo (.md)", memo_md.encode("utf-8"), file_name=f"signalsift_memo_{run_id}.md", mime="text/markdown", type="primary", key="dl_md", on_click=freeze_timer)
+    c1.download_button("Memo (.md)", memo_md.encode("utf-8"), file_name=f"signalsift_memo_{run_id}.md", mime="text/markdown", type="primary", key="dl_md", on_click=mark_export)
     pdf = None
     try:
         tmp = Path(tempfile.gettempdir()) / f"signalsift_memo_{hashlib.md5(memo_md.encode('utf-8')).hexdigest()[:10]}.pdf"
@@ -1014,7 +1027,7 @@ def screen_memo() -> None:
     except Exception:
         pdf = None
     if pdf:
-        c2.download_button("Memo (.pdf)", pdf, file_name=f"signalsift_memo_{run_id}.pdf", mime="application/pdf", key="dl_pdf", on_click=freeze_timer)
+        c2.download_button("Memo (.pdf)", pdf, file_name=f"signalsift_memo_{run_id}.pdf", mime="application/pdf", key="dl_pdf", on_click=mark_export)
     else:
         c2.button("PDF unavailable", disabled=True, key="dl_pdf_na")
     c3.download_button("Run log (.json)", log_json.encode("utf-8"), file_name=f"signalsift_run_log_{run_id}.json", mime="application/json", key="dl_log")
@@ -1029,7 +1042,7 @@ def topbar(state: dict | None) -> None:
     chips = ""
     if state is not None:
         chips += pill("Demo replay · 0 AI calls" if state.get("mode") == "cached" else ("Offline rules" if state.get("mode") == "heuristic" else "Live run"), "ss-pill-neutral")
-        chips += " " + pill(f"Review time {fmt_time(s['review_time_s'])}", "ss-pill-neutral")
+        chips += " " + pill(f"Active time {fmt_time(s['review_time_s'])}", "ss-pill-neutral")
     h(f'<div class="ss-topbar"><div class="ss-brand"><div class="ss-brand-mark" style="background:var(--accent)"></div>'
       f'<div><div class="ss-brand-name">SignalSift</div><div class="ss-brand-tag">The decision step after your discovery calls</div></div></div>'
       f'<div class="ss-chips">{chips}</div></div>')

@@ -1,4 +1,4 @@
-"""Build demo_data/cached_run.json by running the real pipeline on the demo corpus.
+﻿"""Build demo_data/cached_run.json by running the real pipeline on the demo corpus.
 
 Usage:
     .venv\\Scripts\\python.exe scripts\\build_demo_run.py            # live free models (keys from .env)
@@ -49,7 +49,7 @@ def main() -> None:
     ]
 
     mode = "offline" if args.offline else args.mode
-    router = LLMRouter(mode=mode)
+    router = LLMRouter(mode=mode, use_env_keys=True)
     print(f"mode={mode} providers={router.providers}", flush=True)
     t0 = time.time()
 

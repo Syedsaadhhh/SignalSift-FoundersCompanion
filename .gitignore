@@ -23,3 +23,20 @@ SignalSift_Kiro_Dossier/.zip
 SignalSift_Kiro_Dossier/
 docs/dossier/0*.md
 
+
+# private working papers, audits and empty hackathon templates
+docs/audit/
+docs/dossier/
+docs/plan/
+reviews/
+research/
+AGENTS.md
+PROGRESS.md
+HACKATHON_BRIEF.md
+ARCHITECTURE.md
+design/DIRECTION.md
+DECISION_LOG.md
+RISK_REGISTER.md
+IDEA_SCORECARD.md
+submission/
+docs/AUDIT_REPORT.md

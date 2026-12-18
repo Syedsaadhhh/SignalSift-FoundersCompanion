@@ -70,7 +70,7 @@ def test_T1_keyless_demo_full_flow_to_memo():
     assert not at.exception
     t = md_text(at)
     assert "11 AI calls when the run was built (Groq free tier), 0 in this session" in t  # beat 8
-    assert "Founder review time" in t
+    assert "Active review time" in t
     assert at.session_state["sess"]["session_calls"] == 0
 
 
@@ -108,6 +108,7 @@ def test_T8_next_move_reject_edit_approve_and_T9_accept_moves_to_committed():
     assert events.index(("approved", a1)) < events.index(("release_logged", a1))
     at.button(key=f"out_Accepted_{a1}").click().run()
     assert "now has 1 Committed person" in md_text(at)  # beat 7
+    assert at.session_state["sess"]["decisions"]["H2"].get("questions_now")
     ev = at.session_state["state"]["evidence"]["H2"]
     assert sum(1 for c in ev["cells"].values() if c.get("support_level") == 4) == 1
 

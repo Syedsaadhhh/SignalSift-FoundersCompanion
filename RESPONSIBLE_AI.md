@@ -9,8 +9,8 @@
 ## Privacy
 
 - Emails, phone numbers, links, handles and self-introduced names are scrubbed locally before any text could reach a model. Example from demo interview I8: "You can reach me at [EMAIL] or [PHONE] if you want the checklist."
-- Uploaded files are read in the browser session; nothing is written to a shared server file. The Decision Ledger is a file you download and keep.
-- API keys pasted in the app stay in the session; they are never written to disk, logs or exports.
+- Uploaded files are parsed in the app's server-side session memory. There is no shared database. The Decision Ledger is a file you download and keep. PDF export currently uses a short-lived server temp file before the bytes are returned.
+- API keys pasted in the app stay in server-side session memory; they are never written to disk, logs or exports. Anonymous visitor runs never use server environment keys.
 - **Free-tier caveat:** Gemini and Groq free tiers may use submitted text to improve their models. For sensitive calls use the offline mode (no AI), or run an open-weight model locally with Ollama (not wired into the deployed demo; see limits).
 
 ## Limits and bias

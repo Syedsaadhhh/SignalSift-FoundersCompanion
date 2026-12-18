@@ -1,4 +1,4 @@
-"""Kill Criteria Lock: the founder's own pre-registered rule, checked against verified,
+﻿"""Kill Criteria Lock: the founder's own pre-registered rule, checked against verified,
 discount-adjusted evidence. Pure Python, no LLM.
 
 Rule sentence: If fewer than [threshold] of [denominator] [segment] show [min_level] or higher
@@ -16,7 +16,7 @@ from .scoring import PROMPTED_WEIGHT
 
 ACTIONS = ["Drop", "Narrow", "Re-test"]
 ANY_SEGMENT = "any segment"
-RULE_FIELDS = ("hypothesis_id", "threshold", "denominator", "segment", "min_level", "deadline", "action", "created_at")
+RULE_FIELDS = ("hypothesis_id", "threshold", "denominator", "segment", "min_level", "deadline", "action", "created_at", "edited_at")
 
 
 def _now() -> str:
@@ -29,13 +29,13 @@ def rule_hash(rule: dict[str, Any]) -> str:
 
 
 def make_rule(hypothesis_id: str, threshold: int, denominator: int, segment: str, min_level: int,
-              deadline: str, action: str, created_at: str | None = None) -> dict[str, Any]:
+              deadline: str, action: str, created_at: str | None = None, edited_at: str = "") -> dict[str, Any]:
     if action not in ACTIONS:
         raise ValueError(f"action must be one of {ACTIONS}")
     rule = {
         "hypothesis_id": hypothesis_id, "threshold": int(threshold), "denominator": int(denominator),
         "segment": segment or ANY_SEGMENT, "min_level": int(min_level), "deadline": deadline or "",
-        "action": action, "created_at": created_at or _now(), "skipped": False, "locked": True,
+        "action": action, "created_at": created_at or _now(), "edited_at": edited_at or "", "skipped": False, "locked": True,
     }
     rule["sha256"] = rule_hash(rule)
     return rule
@@ -61,7 +61,7 @@ def edit_rule(old: dict[str, Any], changes: dict[str, Any], after_data: bool, ed
     base.update({k: v for k, v in changes.items() if k in RULE_FIELDS and k not in ("hypothesis_id", "created_at")})
     ts = edited_at or _now()
     new = make_rule(base["hypothesis_id"], base["threshold"], base["denominator"], base["segment"],
-                    base["min_level"], base["deadline"], base["action"], created_at=ts)
+                    base["min_level"], base["deadline"], base["action"], created_at=old.get("created_at") or ts, edited_at=ts)
     entry = {
         "hypothesis_id": old.get("hypothesis_id"), "changed_at": ts, "after_data": bool(after_data),
         "label": "Rule changed after seeing data" if after_data else "Rule changed before the run",
