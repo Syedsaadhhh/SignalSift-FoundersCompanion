@@ -47,7 +47,7 @@ def decide_h2(at: AppTest) -> AppTest:
     at.slider(key="conf_H2").set_value(80).run()
     at.button(key="lockprior_H2").click().run()
     t = md_text(at)
-    assert "Result: <b>0</b>" in t and "Your own rule says: Drop." in t  # beat 2
+    assert "Result: 0" in t and "Your own rule says: Drop" in t  # beat 2
     at.radio(key="choice_H2").set_value("Re-test").run()
     at.selectbox(key="seg_H2").select("agency / studio").run()
     at.text_area(key="reason_H2").input("Only agency owners came close; re-test with them using past-behaviour questions.").run()

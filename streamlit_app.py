@@ -27,7 +27,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 # No .env loading here: a visitor's run only ever uses keys pasted in this session.
 
-st.set_page_config(page_title="SignalSift: did you ask them to say yes?", page_icon="◒", layout="wide", initial_sidebar_state="collapsed")
+st.set_page_config(page_title="SignalSift: did you ask them to say yes?", page_icon=str(ROOT / "assets" / "favicon.svg"), layout="wide", initial_sidebar_state="collapsed")
 
 from signalsift.checkpoint import ALL_SEGMENTS, decision_check, options, socratic_questions  # noqa: E402
 from signalsift.constants import LEAN_NO_EVIDENCE, QUOTE_THRESHOLD, VERSION  # noqa: E402
@@ -51,58 +51,6 @@ NAV = [f"{i + 1} {s}" for i, s in enumerate(STEPS)]
 PRIOR_VERDICTS = ["Supported", "Inconclusive", "Refuted"]
 LEAN_TEXT = {"Supported": "Supported", "Refuted": "Refuted", "Inconclusive": "Inconclusive", LEAN_NO_EVIDENCE: "No behavioural evidence"}
 LEAN_PILL = {"Supported": "ss-pill-ok", "Refuted": "ss-pill-warn", "Inconclusive": "ss-pill-warn", LEAN_NO_EVIDENCE: "ss-pill-neutral"}
-
-DARK = r"""
-<style>
-:root {
-  --font-display: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --bg: #0d1526; --surface: #16223a; --surface-2: #1a2843; --surface-3: #22324f;
-  --border: #2a3a58; --border-strong: #3a4c6e;
-  --text: #e8edf5; --text-2: #9fb0c8; --text-3: #8496b0;
-  --accent: #f2b13c; --accent-2: #d99a28; --accent-soft: rgba(242,177,60,.12); --accent-line: rgba(242,177,60,.45);
-  --danger: #f2b13c; --danger-soft: rgba(242,177,60,.12); --warn: #f2b13c; --warn-soft: rgba(242,177,60,.12);
-  --info: #9fb0c8; --info-soft: rgba(159,176,200,.10); --purple: #9fb0c8; --purple-soft: rgba(159,176,200,.10);
-  --good: #7ee0a1;
-  --l0: #22324f; --l0-fg: #9fb0c8; --l1: #2f4163; --l1-fg: #e8edf5;
-  --l2: rgba(126,224,161,.30); --l2-fg: #e8edf5; --l3: rgba(126,224,161,.62); --l3-fg: #0d1526; --l4: #7ee0a1; --l4-fg: #0d1526;
-  --shadow: none; --shadow-sm: none;
-}
-[data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"], [data-testid="collapsedControl"] { display: none !important; }
-.ss-title { font-weight: 650; letter-spacing: -0.015em; }
-.ss-hero { font-size: 2.6rem; line-height: 1.12; font-weight: 700; letter-spacing: -0.02em; margin: 1.4rem 0 .6rem 0; }
-.ss-hero em { font-style: normal; color: var(--accent); }
-.ss-how { color: var(--text-2); font-size: .98rem; line-height: 1.8; margin: .8rem 0 1.2rem 0; }
-.ss-how b { color: var(--text); }
-.ss-steps8 { display: flex; gap: 4px; margin: .4rem 0 .2rem 0; }
-.ss-steps8 div { flex: 1; height: 5px; border-radius: 3px; background: var(--surface-3); }
-.ss-steps8 div.on { background: var(--accent); }
-.ss-steps8 div.done { background: var(--text-2); }
-.ss-stepname { font-size: .78rem; color: var(--text-2); margin-bottom: .3rem; }
-.ss-stepname b { color: var(--accent); }
-.ss-ask { border-left: 3px solid var(--accent); }
-.ss-rule { background: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: 10px; padding: .8rem 1rem; margin: .4rem 0 .6rem 0; }
-.ss-rule b { color: var(--accent); }
-.ss-good-txt { color: var(--good); font-weight: 600; }
-.ss-grey { color: var(--text-3) !important; text-decoration: line-through; text-decoration-color: rgba(159,176,200,.6); }
-.ss-yes { border: 1px solid var(--border); border-radius: 8px; padding: .5rem .7rem; margin: .3rem 0; font-size: .92rem; }
-.ss-yes.ss-prompted { opacity: .55; }
-.ss-chip { display: inline-block; font-size: .72rem; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--accent-line); color: var(--accent); margin-left: 6px; }
-.ss-chip-g { border-color: rgba(126,224,161,.5); color: var(--good); }
-.ss-chip-n { border-color: var(--border-strong); color: var(--text-2); }
-.ss-qcard { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: .8rem 1rem; margin: .5rem 0; }
-.ss-opt3 { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: .7rem .9rem; height: 100%; }
-.ss-opt3 h4 { margin: 0 0 .3rem 0; font-size: 1rem; }
-.ss-opt3 li { font-size: .84rem; color: var(--text-2); }
-.ss-turn-hi mark, mark { background: rgba(242,177,60,.35); color: var(--text); }
-.ss-levels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: .4rem 0 .6rem 0; }
-.ss-levels > div { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: .45rem .5rem; text-align: center; }
-.ss-levels .n { font-size: 1.3rem; font-weight: 700; }
-.ss-levels .l { font-size: .72rem; color: var(--text-2); }
-.ss-levels .strong .n { color: var(--good); }
-table.ss-tbl { width: 100%; border-collapse: collapse; font-size: .85rem; }
-table.ss-tbl td, table.ss-tbl th { padding: 5px 8px; border-bottom: 1px solid var(--border); text-align: left; }
-</style>
-"""
 
 
 # --------------------------------------------------------------------------- helpers
@@ -264,7 +212,12 @@ def quote_html(u: dict) -> str:
         price = f'<div class="ss-quote-meta">Price check: {esc(pc["note"])}{(" Source: " + esc(pc.get("source", ""))) if pc.get("hypothetical") else ""}</div>'
     verified = "recorded outcome" if u.get("outcome") else f"quote found in transcript ({float(u.get('verify_score', 100)):.0f}% match), line {u.get('turn_id', '?')}"
     reason = f' · {esc(u.get("contamination_reason", ""))}' if grey else ""
-    return (f'<div class="ss-quote"><div class="{qcls}">&ldquo;{esc(u.get("quote", ""))}&rdquo;</div>'
+    qclasses = ["ss-quote"]
+    if u.get("relation") == "contradicts":
+        qclasses.append("ss-quote-against")
+    if grey:
+        qclasses.append("ss-quote-prompted")
+    return (f'<div class="{" ".join(qclasses)}"><div class="{qcls}">&ldquo;{esc(u.get("quote", ""))}&rdquo;</div>'
             f'<div class="ss-quote-meta">{esc(name_of(u.get("person", "")))} · {chips} · {esc(counts_text(u))} · {verified}{reason}</div>{price}</div>')
 
 
@@ -342,7 +295,7 @@ def locked(msg: str, step: int, button: str) -> None:
 
 
 def header(title: str, sub: str = "") -> None:
-    h(f'<div style="margin-top:.4rem"><div class="ss-title" style="font-size:1.7rem">{esc(title)}</div>'
+    h(f'<div style="margin-top:.4rem"><h1 class="ss-title">{esc(title)}</h1>'
       + (f'<div class="ss-sub">{sub}</div>' if sub else "") + "</div>")
 
 
@@ -384,7 +337,7 @@ def trust_panel(state: dict, compact: bool = False) -> None:
 
 # --------------------------------------------------------------------------- 1 Start
 def screen_start() -> None:
-    h('<div class="ss-hero">Your customers said yes.<br><em>Did you ask them to?</em></div>')
+    h('<h1 class="ss-hero">Your customers said yes.<br><em>Did you ask them to?</em></h1>')
     h('<div class="ss-sub" style="max-width:760px">SignalSift holds you to the rules you set before you saw the data. It discounts the yeses your own questions caused, '
       "checks every quote against the transcript (90% fuzzy match), and warns you when a conclusion rests on one friendly person. Then it helps you get a real commitment instead of another compliment.</div>")
     c1, c2, _ = st.columns([1.5, 1.2, 2])
@@ -447,7 +400,7 @@ def screen_rules() -> None:
         hid = hy["id"]
         r = rules.get(hid)
         with st.container(border=True):
-            h(f'<div style="margin-bottom:.3rem">{pill(hid)} <b>{esc(hy["text"])}</b></div>')
+            h(f'<div style="margin-bottom:.3rem">{pill(hid)} <h2 style="display:inline">{esc(hy["text"])}</h2></div>')
             editing = st.session_state.get(f"edit_rule_{hid}", False)
             if r and not editing:
                 if r.get("skipped"):
@@ -745,7 +698,7 @@ def screen_evidence() -> None:
     ev = state["evidence"][hid]
     st_ = stress_all(state)[hid]
     with st.container(border=True):
-        h(f'<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">{pill(hid)}<span style="font-size:1.2rem;font-weight:650">{esc(hy["text"])}</span>'
+        h(f'<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">{pill(hid)}<h2>{esc(hy["text"])}</h2>'
           f'{pill(LEAN_TEXT[ev["lean"]], LEAN_PILL[ev["lean"]])}</div>'
           f'<div class="ss-small" style="margin-top:.3rem">{esc(ev["lean_reason"])}</div>')
         h(level_counts_html(ev))
@@ -807,7 +760,7 @@ def screen_decide() -> None:
         rr = evaluate_rule(sess()["rules"].get(hid), ev)
         stt = stress[hid]
         with st.container(border=True):
-            h(f'<div style="margin-bottom:.3rem">{pill(hid)} <b style="font-size:1.1rem">{esc(hy["text"])}</b></div>')
+            h(f'<div style="margin-bottom:.3rem">{pill(hid)} <h2 style="display:inline">{esc(hy["text"])}</h2></div>')
             if not d["prior_locked"]:
                 h('<div class="ss-small"><b>Step 1.</b> Before you see what the evidence shows: what do you believe now, and how sure are you?</div>')
                 c1, c2, c3 = st.columns([1.2, 1.4, 1.2])
@@ -820,8 +773,7 @@ def screen_decide() -> None:
             h(f'<div class="ss-prior">Your prior, locked before seeing this: <b>{esc(d["prior"])}, {d["confidence"]}% sure</b></div>')
             r = sess()["rules"].get(hid)
             if rr["set"]:
-                verdict_txt = f"<b>Your own rule says: {esc(rr['action'])}.</b>" if rr["action"] else "Your rule holds."
-                h(f'<div class="ss-rule">Your rule, set {esc(rule_time(r["created_at"]))}: {esc(rule_sentence(r))}<br>Result: <b>{esc(rr["value_text"])}</b>. {verdict_txt}</div>')
+                h(f'<div class="ss-rule ss-kill-rule">Your rule, set {esc(rule_time(r["created_at"]))}: {esc(rule_sentence(r))}<br>Result: <b>{esc(rr["value_text"])}. Your own rule says: {esc(rr["action"])}.</b></div>' if rr["action"] else f'<div class="ss-rule ss-kill-rule">Your rule, set {esc(rule_time(r["created_at"]))}: {esc(rule_sentence(r))}<br><b>Result: {esc(rr["value_text"])}. Your rule holds.</b></div>')
             else:
                 h('<div class="ss-card-quiet"><div class="ss-small">No rule set for this hypothesis.</div></div>')
             warns = []
@@ -1043,7 +995,7 @@ def topbar(state: dict | None) -> None:
     if state is not None:
         chips += pill("Demo replay · 0 AI calls" if state.get("mode") == "cached" else ("Offline rules" if state.get("mode") == "heuristic" else "Live run"), "ss-pill-neutral")
         chips += " " + pill(f"Active time {fmt_time(s['review_time_s'])}", "ss-pill-neutral")
-    h(f'<div class="ss-topbar"><div class="ss-brand"><div class="ss-brand-mark" style="background:var(--accent)"></div>'
+    h(f'<div class="ss-topbar"><div class="ss-brand"><div class="ss-brand-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#14161A"/><path d="M14 17h36L37 34v11l-10 5V34L14 17Z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M23 24h18" stroke="#B4690E" stroke-width="4" stroke-linecap="round"/></svg></div>'
       f'<div><div class="ss-brand-name">SignalSift</div><div class="ss-brand-tag">The decision step after your discovery calls</div></div></div>'
       f'<div class="ss-chips">{chips}</div></div>')
 
@@ -1072,7 +1024,6 @@ def main() -> None:
         st.session_state["nav"] = st.session_state.pop("_pending_nav")
     tick()
     st.markdown(CSS, unsafe_allow_html=True)
-    st.markdown(DARK, unsafe_allow_html=True)
     state = st.session_state.get("state")
     topbar(state)
     cur_label = st.pills("Steps", NAV, key="nav", label_visibility="collapsed") or NAV[0]
