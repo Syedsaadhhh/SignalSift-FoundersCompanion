@@ -748,7 +748,7 @@ def screen_decide() -> None:
     if state is None:
         locked("Run the demo or add interviews first.", 0, "Go to start")
         return
-    header("You decide. The agent asks first.", "Lock your prior before you see the evidence. Then read your own rule, the stress test and the counter-evidence, answer two questions, and pick one of three options.")
+    header("You decide. Your prior comes first.", "Lock what you believe before the evidence appears. Then read your rule, the stress test and counter-evidence, answer two questions, and choose one option.")
     hyps = state["hypotheses"]
     stress = stress_all(state)
     saved = sum(1 for x in hyps if get_dec(x["id"]).get("saved"))
@@ -1008,7 +1008,7 @@ def progress(cur: int) -> None:
 def footer() -> None:
     st.markdown("---")
     c1, c2, c3 = st.columns([5, 1.1, 1.1])
-    c1.caption(f"SignalSift v{VERSION} · every quote is checked against its transcript · the model never writes your verdict · nothing is sent for you · MIT licence")
+    c1.caption(f"SignalSift v{VERSION} · every quote is checked against its transcript · the model never writes your verdict · SignalSift never sends messages · MIT licence")
     if c2.button("Reset demo", key="reset_demo"):
         load_demo()
         go(1)

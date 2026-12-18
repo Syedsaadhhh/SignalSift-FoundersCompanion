@@ -1,4 +1,4 @@
-"""Single light visual system for SignalSift. No component-level theme override lives elsewhere."""
+﻿"""Single light visual system for SignalSift. No component-level theme override lives elsewhere."""
 from __future__ import annotations
 
 CSS = r"""
@@ -9,7 +9,7 @@ CSS = r"""
   --bg: #FAFAF7; --surface: #FFFFFF; --surface-2: #F3F2EE;
   --border: #E6E4DD; --border-strong: #C9C6BC;
   --text: #14161A; --text-2: #4A4F57; --text-3: #6B7079;
-  --accent: #B4690E; --accent-soft: #FDF3E3;
+  --accent: #B4690E; --accent-text: #9A5609; --accent-soft: #FDF3E3;
   --good: #1F7A4D; --good-soft: #E8F5EE;
   --danger: #B42318; --danger-soft: #FDECEA; --info: #2F5FA7;
   --radius: 14px; --shadow: 0 1px 2px rgba(20,22,26,.06);
@@ -29,7 +29,7 @@ h1, .ss-title { font-size: 40px; font-weight: 700; }
 h2 { font-size: 22px; font-weight: 650; }
 .ss-hero { font-size: 56px; font-weight: 700; margin: 48px 0 20px; max-width: 20ch; }
 .ss-hero em { color: var(--accent); font-style: normal; }
-.ss-kicker { color: var(--accent); font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 10px; }
+.ss-kicker { color: var(--accent-text); font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 10px; }
 .ss-topbar { display:flex; justify-content:space-between; align-items:center; gap:20px; padding: 8px 0 18px; border-bottom:1px solid var(--border); }
 .ss-brand { display:flex; align-items:center; gap:12px; }
 .ss-brand-mark { width:38px; height:38px; display:grid; place-items:center; color:var(--text); }
@@ -39,7 +39,7 @@ h2 { font-size: 22px; font-weight: 650; }
 .ss-chips { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
 .ss-pill, .ss-chip { display:inline-flex; align-items:center; border-radius:999px; padding:4px 10px; font-size:14px; font-weight:600; border:1px solid var(--border); background:var(--surface-2); color:var(--text-2); }
 .ss-pill-ok, .ss-chip-g { background:var(--good-soft); color:var(--good); border-color:#B8DDC9; }
-.ss-pill-warn { background:var(--accent-soft); color:var(--accent); border-color:#E8C997; }
+.ss-pill-warn { background:var(--accent-soft); color:var(--accent-text); border-color:#E8C997; }
 .ss-pill-neutral, .ss-chip-n { background:var(--surface-2); color:var(--text-2); }
 .ss-card, .ss-qcard, .ss-opt3, .ss-card-quiet, div[data-testid="stVerticalBlockBorderWrapper"] > div { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); padding:24px; }
 .ss-card, .ss-qcard, .ss-opt3, .ss-rule, .ss-saved { margin:0 0 24px; }
@@ -59,14 +59,14 @@ h2 { font-size: 22px; font-weight: 650; }
 .ss-quote-meta, .ss-qmeta { color:var(--text-3); font-size:14px; line-height:1.45; margin-top:8px; }
 .ss-grey { color:var(--text-3) !important; text-decoration:line-through; text-decoration-color:var(--text-3); }
 .ss-yes { border:1px solid var(--border); border-radius:10px; padding:14px 16px; margin:10px 0; background:var(--surface); }
-.ss-yes.ss-prompted { opacity:1; border-style:dashed; border-color:#D7A85D; background:var(--surface-2); }
-.ss-yes.ss-prompted::before { content:"prompted"; display:inline-flex; color:var(--accent); background:var(--accent-soft); border-radius:999px; padding:2px 8px; margin-right:8px; font-size:12px; font-weight:700; text-decoration:none; }
+.ss-yes.ss-prompted { opacity:1; border-style:dashed; border-color:#D7A85D; background:var(--surface); }
+.ss-yes.ss-prompted::before { content:"prompted"; display:inline-flex; color:var(--accent-text); background:var(--accent-soft); border-radius:999px; padding:2px 8px; margin-right:8px; font-size:12px; font-weight:700; text-decoration:none; }
 .ss-rewrite { background:var(--surface-2); color:var(--text-2); border-left:3px solid var(--accent); padding:12px 14px; margin-top:10px; border-radius:0 8px 8px 0; }
 .ss-qtext { font-size:18px; line-height:1.45; color:var(--text); margin-top:10px; }
 .ss-levels { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin:18px 0 24px; }
 .ss-levels > div { background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:14px 10px; text-align:center; }
 .ss-levels .n { font-size:28px; font-weight:700; font-variant-numeric:tabular-nums; }
-.ss-levels .l { color:var(--text-3); font-size:14px; margin-top:4px; }
+.ss-levels .l { color:var(--text-2); font-size:14px; margin-top:4px; }
 .ss-levels .strong .n { color:var(--good); }
 .ss-steps8 { display:flex; gap:6px; margin:20px 0 8px; }
 .ss-steps8 div { flex:1; height:5px; border-radius:3px; background:var(--border); }
@@ -86,6 +86,7 @@ h2 { font-size: 22px; font-weight: 650; }
 .ss-turn-int { background:var(--surface-2); }
 .ss-turn-hi { background:var(--accent-soft); }
 .ss-tbl { width:100%; border-collapse:collapse; font-size:14px; }
+.stMarkdown table { display:block; max-width:100%; overflow-x:auto; }
 .ss-tbl th, .ss-tbl td { border-bottom:1px solid var(--border); padding:10px; text-align:left; }
 .ss-tbl th { color:var(--text-2); font-weight:700; }
 mark { background:#F8DFB8; color:var(--text); padding:1px 2px; }
