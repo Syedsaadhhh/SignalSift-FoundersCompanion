@@ -935,7 +935,7 @@ def screen_next() -> None:
             elif a["status"] == nm.RELEASED:
                 rel = st.session_state["released"].get(a["ask_id"]) or {"text": a["message"], "mailto": nm.mailto(a), "logged_at": a.get("released_at", "")}
                 h(f'<div class="ss-muted">Logged at {esc(rel["logged_at"])}, before release. Copy it below or open it in your email app. You send it, not SignalSift.</div>')
-                st.code(rel["text"], language=None)
+                st.code(rel["text"], language=None, wrap_lines=True)
                 st.link_button("Open in my email app", rel["mailto"])
                 h('<div class="ss-small" style="margin-top:.3rem"><b>What happened?</b></div>')
                 cols = st.columns(4)

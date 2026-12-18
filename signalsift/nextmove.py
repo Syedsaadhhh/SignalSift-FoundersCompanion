@@ -1,4 +1,4 @@
-"""Next Move: plan -> founder approves / edits / rejects -> log -> release by copy or mailto.
+﻿"""Next Move: plan -> founder approves / edits / rejects -> log -> release by copy or mailto.
 The app never sends anything. Outcomes feed back into the evidence as recorded units."""
 from __future__ import annotations
 
@@ -36,7 +36,7 @@ def ask_type_for(level: int, hyp_text: str) -> str:
 def draft(ask_type: str, person: str, hyp_text: str, quote: str) -> str:
     n = _first(person)
     q = (quote or "").strip()
-    q = (q[:110] + "...") if len(q) > 110 else q
+    q = (q[:110] + "...") if len(q) > 110 else q.rstrip(".!")
     if ask_type == "Pre-order at a real price":
         body = ("You said: \"{q}\". I'm opening 10 early spots at 29 EUR a month, billed when it ships. "
                 "Would you like one? A plain yes or no is a real help.")

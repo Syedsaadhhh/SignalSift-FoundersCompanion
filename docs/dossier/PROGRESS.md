@@ -12,3 +12,15 @@
 - Passed: existing 15 tests, plus T18 (prompted Past behaviour weighs 0.5), T19 (extra field rejected, repaired once; or skipped with a note). pytest 18 passed.
 - Changed: `requirements.txt` (pinned), `LICENSE` (MIT), `.env.example`, `.gitignore`; `extra="forbid"` on all 10 schemas; router records schema repairs; R5 weights in the scorer (lean rule unchanged); plain-language wording in scorer and contamination reasons; `signalsift/labels.py`, `signalsift/checks.py`; `scripts/secrets_scan.py` (T13).
 - Next: P1 decision core and the UI rewrite (plain labels land with the new screens).
+
+### P1 to P4 decision core, loop, trust, extras (18:20 UTC)
+- Passed: T1, T2, T6 to T10, T12, T14 to T18, T20; pytest 36 passed.
+- Changed: new 8-step dark UI; `rules.py`, `stress.py`, `checkpoint.py`, `nextmove.py`, `ledger.py`, `trust.py`, `demo.py`, `intake.py`, `memo_final.py`. Corrections now live in the per-session ledger, not a shared file.
+- Cut or limited: beat 4 (price) and the one-person version of beat 3 need new demo data; asked the owner instead of rebuilding the cache.
+### P5 proof (18:24 UTC)
+- `python -m signalsift.eval`: 40 questions, 50 answers, verifier 10/10, injection pass, rules 7/7. CI added; first run green.
+### P6 docs (18:32 UTC)
+- README, AI_DISCLOSURE (build section for owner), TIME_SAVED_REPORT (empty tables), HUMAN_JUDGMENT, RESPONSIBLE_AI, docs/DEPLOY.md, docs/architecture.png.
+### Final (18:45 UTC)
+- Browser walk in video mode, 10 screenshots in docs/screens, two polish fixes (message wrap, quote punctuation). docs/FINAL_BUILD_REPORT.md written.
+- Next: owner deploys, measures the stopwatch baseline, decides on beat 4, writes the build disclosure.

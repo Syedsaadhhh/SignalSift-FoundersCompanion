@@ -1,4 +1,4 @@
-"""Decision memo for the 8-step flow. Plain markdown; no em dashes."""
+﻿"""Decision memo for the 8-step flow. Plain markdown; no em dashes."""
 from __future__ import annotations
 
 from typing import Any
@@ -28,7 +28,7 @@ def build_final_memo(state: dict[str, Any], sess: dict[str, Any], stress_by_h: d
     if state.get("mode") == "cached":
         L.append(f"Demo data: {state.get('corpus_label', '')}")
         L.append("")
-    calls_line = (f"{trust['build_calls']} AI calls when the run was built ({', '.join(trust['providers']) or 'none'} free tier); "
+    calls_line = (f"{trust['build_calls']} AI calls when the run was built ({', '.join(p.capitalize() for p in trust['providers']) or 'no'} free tier); "
                   f"{trust['session_calls']} AI calls in this review session")
     L.append(f"- Founder review time (active, from first upload to memo): **{_fmt_time(sess.get('review_time_s', 0))}**")
     L.append(f"- {calls_line}; tokens {trust['prompt_tokens']:,} in and {trust['completion_tokens']:,} out")
