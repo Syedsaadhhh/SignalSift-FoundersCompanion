@@ -1,4 +1,4 @@
-"""SignalSift: the decision step after your discovery calls.
+﻿"""SignalSift: the decision step after your discovery calls.
 
 8 steps: Start, Your rules, Interviews, What your questions did, Evidence, Decide, Next move, Memo.
 The demo replays demo_data/cached_run.json (built live on Groq free tier, 0 API calls on replay).
@@ -96,7 +96,7 @@ DARK = r"""
 .ss-opt3 li { font-size: .84rem; color: var(--text-2); }
 .ss-turn-hi mark, mark { background: rgba(242,177,60,.35); color: var(--text); }
 .ss-levels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: .4rem 0 .6rem 0; }
-.ss-levels div { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: .45rem .5rem; text-align: center; }
+.ss-levels > div { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: .45rem .5rem; text-align: center; }
 .ss-levels .n { font-size: 1.3rem; font-weight: 700; }
 .ss-levels .l { font-size: .72rem; color: var(--text-2); }
 .ss-levels .strong .n { color: var(--good); }

@@ -1,0 +1,84 @@
+{
+ "questions": {
+  "n": 40,
+  "sources": {
+   "hf": 20,
+   "demo": 20
+  },
+  "llm_cached": {
+   "n": 40,
+   "agree": 37,
+   "pct": 92.5,
+   "kappa": 0.862
+  },
+  "heuristic": {
+   "n": 40,
+   "agree": 35,
+   "pct": 87.5,
+   "kappa": 0.77
+  }
+ },
+ "answers": {
+  "n": 50,
+  "sources": {
+   "demo corpus (reconstructed from public posts)": 38,
+   "synthetic (written for this eval)": 12
+  },
+  "heuristic": {
+   "n": 50,
+   "agree": 35,
+   "pct": 70.0,
+   "kappa": 0.616
+  },
+  "llm_cached": {
+   "model_only": {
+    "n": 35,
+    "agree": 21,
+    "pct": 60.0,
+    "kappa": 0.475
+   },
+   "after_calibration": {
+    "n": 35,
+    "agree": 29,
+    "pct": 82.9,
+    "kappa": 0.761
+   }
+  },
+  "within_one_level_heuristic_pct": 88.0
+ },
+ "polite_no": {
+  "gold": 5,
+  "found": 9,
+  "true_pos": 5
+ },
+ "price_check": {
+  "items": 1,
+  "correct": 1
+ },
+ "verifier": {
+  "fake": 10,
+  "caught": 10,
+  "catch_rate_pct": 100.0,
+  "real": 10,
+  "real_kept": 10
+ },
+ "injection": {
+  "flagged_lines": 1,
+  "injected_units_accepted": 0,
+  "committed_units": 0,
+  "passed": true
+ },
+ "rules_and_stress": {
+  "passed": 7,
+  "total": 7,
+  "checks": {
+   "H2 rule fails, says Drop": true,
+   "H1 rule holds": true,
+   "H4 no rule set handled": true,
+   "rule hash verifies": true,
+   "edit after data is logged": true,
+   "H1 strangers-only flips": true,
+   "H1 not fragile on one person": true
+  }
+ }
+}

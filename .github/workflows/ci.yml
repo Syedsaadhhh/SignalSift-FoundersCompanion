@@ -1,0 +1,30 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      GEMINI_API_KEY: ""
+      GROQ_API_KEY: ""
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Secrets scan (tree and history)
+        run: python scripts/secrets_scan.py
+      - name: Tests, including the keyless AppTest walk
+        run: python -m pytest -q
+      - name: Eval in heuristic and cached mode (no keys)
+        run: python -m signalsift.eval
