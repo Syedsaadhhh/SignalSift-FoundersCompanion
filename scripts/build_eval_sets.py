@@ -5,7 +5,7 @@ CC-BY-4.0 HF dataset narekvardanyan/customer-interview-questions, 20 from the de
 with the cached LLM label from the measured Groq run.
 answers: 38 participant sentences from the reconstructed demo corpus plus 12 synthetic cases
 (polite noes, a hypothetical price, commitments). Gold ladder labels written during the build
-by the AI build assistant against the rubric in signalsift/labels.py; not yet reviewed by a human.
+by AI assistance against the definitions in signalsift/labels.py; not yet reviewed by a human.
 """
 from __future__ import annotations
 

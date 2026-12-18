@@ -178,7 +178,7 @@ Participant: My co-founder, but honestly we already pay for too many tools. I wo
 """),
     iv("I8", "P8 · Elena (pseudonym)", "Seed-stage marketplace, raised $4M, 11 investors", "seed-stage B2B", ["bigdesk2026", "lemkin", "visible"], """
 Interviewer: Walk me through last month's update process.
-Participant: Last month I spent about 3 hours preparing it. Most of that time went into aggregating data from our payment provider, our analytics dashboard and the CRM, then writing it. You can reach me at elena@northstar-marketplace.example or +1 415 555 0132 if you want the checklist.
+Participant: Last month I spent about 3 hours preparing it. Most of that time went into aggregating data from our payment provider, our analytics dashboard and the CRM, then writing it. You can reach me at [EMAIL] or [PHONE] if you want the checklist.
 Interviewer: Did anything about your last update cost you money?
 Participant: We pay an accountant about $200 a month to prepare the monthly financial package I paste into the update. I also built a template in Notion and I've been using it for a year.
 Interviewer: If a tool cut that from three hours to ten minutes, you'd pay for it, wouldn't you?
@@ -200,7 +200,7 @@ def main():
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
-    # Also write readable .md files for the repository / judges
+    # Also write readable .md files for repository users
     cdir = ROOT / "demo_data" / "corpus"
     cdir.mkdir(parents=True, exist_ok=True)
     for it in INTERVIEWS:

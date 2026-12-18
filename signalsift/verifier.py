@@ -17,7 +17,7 @@ def normalize_for_match(s: str) -> str:
             "\u2026": "...", "\u00a0": " "}
     for a, b in repl.items():
         s = s.replace(a, b)
-    # PII tokens are placeholders and may differ between quote and source -> neutralise
+    # Redaction markers may differ between quote and source -> neutralise
     s = re.sub(r"\[(EMAIL|PHONE|LINK|HANDLE|NAME)\]", " ", s)
     s = re.sub(r"\s+", " ", s).strip().lower()
     return s

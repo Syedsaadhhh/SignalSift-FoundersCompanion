@@ -358,7 +358,7 @@ def test_T8_override_prompt_and_logged_reason_in_memo():
     for h in state["hypotheses"]:
         e = state["evidence"][h["id"]]
         decisions[h["id"]] = {"prior": "Likely", "verdict": e["lean"] if e["lean"] != LEAN_NO_EVIDENCE else "Inconclusive",
-                              "reason": "Placeholder founder reasoning.", "override": False, "override_note": ""}
+                              "reason": "Founder reasoning for this test.", "override": False, "override_note": ""}
     hid = "H3"
     decisions[hid].update({
         "prior": "Very likely", "verdict": "Supported",

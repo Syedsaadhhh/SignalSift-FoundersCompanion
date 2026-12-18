@@ -16,12 +16,9 @@ scripts/_*.py
 demo_data/*.log
 # legacy shared corrections file: corrections now live in the per-session ledger
 demo_data/corrections.json
-# dossier zip
-SignalSift_Kiro_Dossier/.zip
-
-# judge and event research stays local
-SignalSift_Kiro_Dossier/
-docs/dossier/0*.md
+# private working material stays local
+SignalSift_*_Dossier/
+docs/dossier/
 
 
 # private working papers, audits and empty hackathon templates

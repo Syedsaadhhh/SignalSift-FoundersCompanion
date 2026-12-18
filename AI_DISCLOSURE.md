@@ -21,4 +21,4 @@ The eval's cached LLM question labels come from one earlier Groq `openai/gpt-oss
 
 ## 2. AI used to build SignalSift
 
-<!-- OWNER WRITES THIS -->
+AI used to build SignalSift. Claude Opus 5 was the main assistant for research, product design, specs, planning and writing. DeepSeek V4.1 Flash was used for UX and code review. Code was written with an AI coding agent and reviewed, tested and run by the team. The answer-level gold labels in eval/answers.jsonl were drafted with AI help and spot-checked by the team; the question-label set and the quote-verifier tests do not depend on them. The demo interviews are reconstructions from public posts, written with AI help, with the source link on every transcript.

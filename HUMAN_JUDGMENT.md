@@ -26,4 +26,4 @@ Annie Duke (*Quit*, 2022) recommends kill criteria: a state and a date, set in a
 
 ## What the scripted walkthrough demonstrates
 
-The visitor's prior and decision are always empty by default. In the scripted walkthrough, the presenter enters Supported at 80% on H2. The founder's own rule then says Drop because all 7 yeses followed a question that suggested the answer or asked about the future. The presenter chooses Re-test and writes why; the memo logs that this choice differs from the rule. These are presenter actions, not prefilled demo claims.
+The visitor's prior and decision are always empty by default. In the scripted walkthrough, the presenter enters Supported at 80% on H2. The founder's own rule then says Drop because all 7 yeses followed a question that suggested the answer or asked about the future. The presenter chooses Re-test and writes why; the memo logs that this choice differs from the rule. These are presenter actions, not values supplied with the demo.
